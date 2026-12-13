@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Multi-Intersection Corridor & Turning Flows traversing 2-3 consecutive traffic signals -->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" accel="2.4" decel="3.5" sigma="0.5" length="4.5" minGap="2.4" maxSpeed="13.89" emissionClass="HBEFA3/PC_G_EU4"/>
+    <vType id="bus" accel="1.5" decel="2.5" sigma="0.4" length="9.5" minGap="3.2" maxSpeed="11.11" guiShape="bus" emissionClass="HBEFA3/Bus"/>
+    <vType id="emergency" vClass="emergency" accel="3.2" decel="4.5" sigma="0.2" length="6.4" minGap="2.0" maxSpeed="19.44" guiShape="emergency" color="1,0,0" emissionClass="HBEFA3/LDV_D_EU5"/>
+
+    <!-- Straight 2-Intersection Arterial Corridors -->
+    <route id="r_W0_E0" edges="W0_J0 J0_J1 J1_E0"/>
+    <route id="r_E0_W0" edges="E0_J1 J1_J0 J0_W0"/>
+    <route id="r_W1_E1" edges="W1_J2 J2_J3 J3_E1"/>
+    <route id="r_E1_W1" edges="E1_J3 J3_J2 J2_W1"/>
+    <route id="r_N0_S0" edges="N0_J0 J0_J2 J2_S0"/>
+    <route id="r_S0_N0" edges="S0_J2 J2_J0 J0_N0"/>
+    <route id="r_N1_S1" edges="N1_J1 J1_J3 J3_S1"/>
+    <route id="r_S1_N1" edges="S1_J3 J3_J1 J1_N1"/>
+
+    <!-- Cross-Grid 3-Intersection Turning Routes (Creates strong inter-junction coupling) -->
+    <route id="r_W0_S1" edges="W0_J0 J0_J1 J1_J3 J3_S1"/>
+    <route id="r_N0_E1" edges="N0_J0 J0_J2 J2_J3 J3_E1"/>
+    <route id="r_S0_E0" edges="S0_J2 J2_J0 J0_J1 J1_E0"/>
+    <route id="r_E1_N0" edges="E1_J3 J3_J1 J1_J0 J0_N0"/>
+
+    <!-- Balanced & Asymmetric Arterial Demands -->
+    <flow id="f_W0_E0" type="car" route="r_W0_E0" begin="0" end="3600" vehsPerHour="340" departLane="best" departSpeed="max"/>
+    <flow id="f_E0_W0" type="car" route="r_E0_W0" begin="0" end="3600" vehsPerHour="290" departLane="best" departSpeed="max"/>
+    <flow id="f_W1_E1" type="car" route="r_W1_E1" begin="0" end="3600" vehsPerHour="310" departLane="best" departSpeed="max"/>
+    <flow id="f_E1_W1" type="car" route="r_E1_W1" begin="0" end="3600" vehsPerHour="270" departLane="best" departSpeed="max"/>
+    <flow id="f_N0_S0" type="car" route="r_N0_S0" begin="0" end="3600" vehsPerHour="360" departLane="best" departSpeed="max"/>
+    <flow id="f_S0_N0" type="car" route="r_S0_N0" begin="0" end="3600" vehsPerHour="320" departLane="best" departSpeed="max"/>
+    <flow id="f_N1_S1" type="car" route="r_N1_S1" begin="0" end="3600" vehsPerHour="300" departLane="best" departSpeed="max"/>
+    <flow id="f_S1_N1" type="car" route="r_S1_N1" begin="0" end="3600" vehsPerHour="280" departLane="best" departSpeed="max"/>
+
+    <!-- Cross-grid turning traffic -->
+    <flow id="f_W0_S1" type="car" route="r_W0_S1" begin="0" end="3600" vehsPerHour="120" departLane="best" departSpeed="max"/>
+    <flow id="f_N0_E1" type="car" route="r_N0_E1" begin="0" end="3600" vehsPerHour="120" departLane="best" departSpeed="max"/>
+    <flow id="f_S0_E0" type="car" route="r_S0_E0" begin="0" end="3600" vehsPerHour="110" departLane="best" departSpeed="max"/>
+    <flow id="f_E1_N0" type="car" route="r_E1_N0" begin="0" end="3600" vehsPerHour="110" departLane="best" departSpeed="max"/>
+
+    <!-- Arterial transit buses -->
+    <flow id="f_bus_EW" type="bus" route="r_W0_E0" begin="20" end="3600" period="110" departLane="0"/>
+    <flow id="f_bus_NS" type="bus" route="r_N0_S0" begin="40" end="3600" period="115" departLane="0"/>
+</routes>

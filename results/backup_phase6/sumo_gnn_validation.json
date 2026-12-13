@@ -1,0 +1,15 @@
+{
+  "trained": true,
+  "source": "sumo",
+  "in_channels": 5,
+  "hidden_dim": 24,
+  "out_dim": 8,
+  "samples": 239,
+  "epochs": 120,
+  "seed": 42,
+  "untrained_val_rmse": 0.38591,
+  "trained_val_rmse": 0.05835,
+  "untrained_test_rmse": 0.37721,
+  "trained_test_rmse": 0.05688,
+  "rmse_reduction_pct": 84.92
+}

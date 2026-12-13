@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Inter-intersection arterial links & perimeter approaches for 2x2 MARL+GNN Grid -->
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <!-- 8 Bidirectional Inter-Intersection Arterial Links (200m each, 2 lanes) -->
+    <edge id="J0_J1" from="J0" to="J1" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J1_J0" from="J1" to="J0" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J0_J2" from="J0" to="J2" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J2_J0" from="J2" to="J0" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J1_J3" from="J1" to="J3" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J3_J1" from="J3" to="J1" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J2_J3" from="J2" to="J3" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J3_J2" from="J3" to="J2" priority="3" numLanes="2" speed="13.89"/>
+
+    <!-- Perimeter Inbound Edges -->
+    <edge id="N0_J0" from="N0" to="J0" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="N1_J1" from="N1" to="J1" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="S0_J2" from="S0" to="J2" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="S1_J3" from="S1" to="J3" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="W0_J0" from="W0" to="J0" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="W1_J2" from="W1" to="J2" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="E0_J1" from="E0" to="J1" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="E1_J3" from="E1" to="J3" priority="2" numLanes="2" speed="13.89"/>
+
+    <!-- Perimeter Outbound Edges -->
+    <edge id="J0_N0" from="J0" to="N0" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="J1_N1" from="J1" to="N1" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="J2_S0" from="J2" to="S0" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="J3_S1" from="J3" to="S1" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="J0_W0" from="J0" to="W0" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="J2_W1" from="J2" to="W1" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="J1_E0" from="J1" to="E0" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="J3_E1" from="J3" to="E1" priority="2" numLanes="2" speed="13.89"/>
+</edges>

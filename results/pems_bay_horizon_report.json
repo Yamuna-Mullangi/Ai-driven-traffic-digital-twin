@@ -1,0 +1,340 @@
+{
+  "dataset": "PEMS-BAY (Highway Speed Sensors \u2014 strictly separated from SUMO intersection control)",
+  "num_sensors": 16,
+  "seq_len": 12,
+  "horizons_min": [
+    5,
+    15,
+    30,
+    60
+  ],
+  "seed": 42,
+  "splits": {
+    "train": 36457,
+    "val": 7793,
+    "test": 7794
+  },
+  "best_lstm_config": {
+    "lr": 0.001,
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "dropout": 0.15,
+    "batch_size": 128,
+    "patience": 7,
+    "best_epoch": 17,
+    "epochs_ran": 24,
+    "best_val_l1_norm": 0.23122
+  },
+  "tuning_trials": [
+    {
+      "lr": 0.001,
+      "hidden_dim": 64,
+      "num_layers": 2,
+      "best_epoch": 17,
+      "epochs_ran": 24,
+      "best_val_l1_norm": 0.23122
+    },
+    {
+      "lr": 0.002,
+      "hidden_dim": 64,
+      "num_layers": 2,
+      "best_epoch": 9,
+      "epochs_ran": 16,
+      "best_val_l1_norm": 0.23257
+    }
+  ],
+  "loss_history": {
+    "residual_lstm": {
+      "train_l1": [
+        0.21984,
+        0.20948,
+        0.20367,
+        0.19969,
+        0.19667,
+        0.19375,
+        0.19138,
+        0.18942,
+        0.18735,
+        0.18585,
+        0.18453,
+        0.18317,
+        0.18228,
+        0.18133,
+        0.18042,
+        0.17961,
+        0.179,
+        0.17815,
+        0.17757,
+        0.17707,
+        0.1766,
+        0.17481,
+        0.17439,
+        0.17419
+      ],
+      "val_l1": [
+        0.25459,
+        0.24708,
+        0.24311,
+        0.24145,
+        0.23984,
+        0.2386,
+        0.23761,
+        0.23578,
+        0.23532,
+        0.23399,
+        0.23356,
+        0.23202,
+        0.23199,
+        0.23213,
+        0.23252,
+        0.23174,
+        0.23122,
+        0.2313,
+        0.23223,
+        0.23236,
+        0.23238,
+        0.23187,
+        0.23232,
+        0.23297
+      ]
+    },
+    "gcn_lstm": {
+      "train_l1": [
+        0.22943,
+        0.22586,
+        0.22462,
+        0.22413,
+        0.22369,
+        0.22346,
+        0.22316,
+        0.22296,
+        0.22265,
+        0.22243,
+        0.22236,
+        0.22206,
+        0.22206,
+        0.22186,
+        0.22184,
+        0.22166,
+        0.2216,
+        0.22139,
+        0.22134,
+        0.22103,
+        0.22098,
+        0.22092,
+        0.22086,
+        0.22076,
+        0.22057,
+        0.22053,
+        0.22051,
+        0.22042,
+        0.22038,
+        0.22036,
+        0.22032,
+        0.22029
+      ],
+      "val_l1": [
+        0.267,
+        0.26558,
+        0.26442,
+        0.26403,
+        0.26348,
+        0.26312,
+        0.26313,
+        0.26312,
+        0.26292,
+        0.26253,
+        0.2625,
+        0.26281,
+        0.26291,
+        0.2631,
+        0.26234,
+        0.26269,
+        0.26267,
+        0.26278,
+        0.26285,
+        0.26216,
+        0.26253,
+        0.26251,
+        0.26214,
+        0.26244,
+        0.26188,
+        0.26185,
+        0.26194,
+        0.26202,
+        0.26194,
+        0.26179,
+        0.26203,
+        0.26223
+      ]
+    }
+  },
+  "per_horizon_test_metrics_mph": [
+    {
+      "horizon_min": 5,
+      "persistence": {
+        "mae": 1.0655,
+        "rmse": 1.9303,
+        "mape": 2.23,
+        "r2": 0.9732
+      },
+      "ma6": {
+        "mae": 1.6682,
+        "rmse": 3.6972,
+        "mape": 3.91,
+        "r2": 0.9016
+      },
+      "linear_ar": {
+        "mae": 1.0944,
+        "rmse": 1.8438,
+        "mape": 2.41,
+        "r2": 0.9755
+      },
+      "residual_lstm": {
+        "mae": 1.0549,
+        "rmse": 1.8622,
+        "mape": 2.27,
+        "r2": 0.975
+      },
+      "gcn_lstm": {
+        "mae": 1.0504,
+        "rmse": 1.8729,
+        "mape": 2.21,
+        "r2": 0.9748
+      },
+      "mape_diagnostics": {
+        "near_zero_count": 0,
+        "exact_zero_count": 0,
+        "total_points": 124704,
+        "lstm_mape_nonzero": 2.27
+      },
+      "best_model_by_mae": "gcn_lstm"
+    },
+    {
+      "horizon_min": 15,
+      "persistence": {
+        "mae": 1.8158,
+        "rmse": 3.9,
+        "mape": 4.11,
+        "r2": 0.8905
+      },
+      "ma6": {
+        "mae": 2.208,
+        "rmse": 5.0657,
+        "mape": 5.38,
+        "r2": 0.8153
+      },
+      "linear_ar": {
+        "mae": 1.9221,
+        "rmse": 3.5939,
+        "mape": 4.75,
+        "r2": 0.907
+      },
+      "residual_lstm": {
+        "mae": 1.7516,
+        "rmse": 3.563,
+        "mape": 4.18,
+        "r2": 0.9086
+      },
+      "gcn_lstm": {
+        "mae": 1.7852,
+        "rmse": 3.7851,
+        "mape": 4.1,
+        "r2": 0.8969
+      },
+      "mape_diagnostics": {
+        "near_zero_count": 0,
+        "exact_zero_count": 0,
+        "total_points": 124704,
+        "lstm_mape_nonzero": 4.18
+      },
+      "best_model_by_mae": "residual_lstm"
+    },
+    {
+      "horizon_min": 30,
+      "persistence": {
+        "mae": 2.5485,
+        "rmse": 5.7916,
+        "mape": 6.15,
+        "r2": 0.7586
+      },
+      "ma6": {
+        "mae": 2.8473,
+        "rmse": 6.5847,
+        "mape": 7.24,
+        "r2": 0.6879
+      },
+      "linear_ar": {
+        "mae": 2.6935,
+        "rmse": 5.0688,
+        "mape": 7.18,
+        "r2": 0.8151
+      },
+      "residual_lstm": {
+        "mae": 2.3445,
+        "rmse": 4.9131,
+        "mape": 6.03,
+        "r2": 0.8263
+      },
+      "gcn_lstm": {
+        "mae": 2.5079,
+        "rmse": 5.5779,
+        "mape": 6.23,
+        "r2": 0.7761
+      },
+      "mape_diagnostics": {
+        "near_zero_count": 0,
+        "exact_zero_count": 0,
+        "total_points": 124704,
+        "lstm_mape_nonzero": 6.03
+      },
+      "best_model_by_mae": "residual_lstm"
+    },
+    {
+      "horizon_min": 60,
+      "persistence": {
+        "mae": 3.6653,
+        "rmse": 8.2584,
+        "mape": 9.5,
+        "r2": 0.5091
+      },
+      "ma6": {
+        "mae": 3.9385,
+        "rmse": 8.8345,
+        "mape": 10.47,
+        "r2": 0.4382
+      },
+      "linear_ar": {
+        "mae": 3.6812,
+        "rmse": 6.6493,
+        "mape": 10.29,
+        "r2": 0.6818
+      },
+      "residual_lstm": {
+        "mae": 3.0302,
+        "rmse": 6.2817,
+        "mape": 8.16,
+        "r2": 0.716
+      },
+      "gcn_lstm": {
+        "mae": 3.5622,
+        "rmse": 7.7499,
+        "mape": 9.81,
+        "r2": 0.5677
+      },
+      "mape_diagnostics": {
+        "near_zero_count": 0,
+        "exact_zero_count": 0,
+        "total_points": 124704,
+        "lstm_mape_nonzero": 8.16
+      },
+      "best_model_by_mae": "residual_lstm"
+    }
+  ],
+  "recommended_horizon_aware_selector": {
+    "5m": "gcn_lstm",
+    "15m": "residual_lstm",
+    "30m": "residual_lstm",
+    "60m": "residual_lstm"
+  }
+}

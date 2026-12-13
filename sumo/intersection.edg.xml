@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <!-- Inbound 2-lane corridors to central traffic light J0 -->
+    <edge id="N_in" from="N1" to="J0" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="S_in" from="S1" to="J0" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="E_in" from="E1" to="J0" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="W_in" from="W1" to="J0" priority="2" numLanes="2" speed="13.89"/>
+
+    <!-- Outbound 2-lane corridors -->
+    <edge id="N_out" from="J0" to="N1" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="S_out" from="J0" to="S1" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="E_out" from="J0" to="E1" priority="2" numLanes="2" speed="13.89"/>
+    <edge id="W_out" from="J0" to="W1" priority="2" numLanes="2" speed="13.89"/>
+</edges>

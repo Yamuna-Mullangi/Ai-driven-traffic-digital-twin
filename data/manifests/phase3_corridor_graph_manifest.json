@@ -1,0 +1,60 @@
+{
+  "generated_at_utc": "2026-11-28T18:29:25.563874+00:00",
+  "source_full_graph": "data/processed/phase1_pems_bay_sensor_graph.npz",
+  "num_nodes": 16,
+  "sensor_ids": [
+    400001,
+    400017,
+    400030,
+    400040,
+    400045,
+    400052,
+    400057,
+    400059,
+    400065,
+    400069,
+    400073,
+    400084,
+    400085,
+    400088,
+    400096,
+    400097
+  ],
+  "sensor_to_node_index": {
+    "400001": 0,
+    "400017": 1,
+    "400030": 2,
+    "400040": 3,
+    "400045": 4,
+    "400052": 5,
+    "400057": 6,
+    "400059": 7,
+    "400065": 8,
+    "400069": 9,
+    "400073": 10,
+    "400084": 11,
+    "400085": 12,
+    "400088": 13,
+    "400096": 14,
+    "400097": 15
+  },
+  "directed_edges_excl_self": 90,
+  "node_feature_names": [
+    "last_speed_norm",
+    "delta_5m_norm",
+    "rolling_mean_6_norm",
+    "rolling_std_6_norm"
+  ],
+  "edge_index_shape": [
+    2,
+    90
+  ],
+  "edge_weight_shape": [
+    90
+  ],
+  "weighted_adj_shape": [
+    16,
+    16
+  ],
+  "output_npz": "data/processed/phase3_corridor_graph_16.npz"
+}

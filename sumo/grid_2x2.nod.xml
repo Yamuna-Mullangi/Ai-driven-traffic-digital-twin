@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 2x2 Multi-Intersection Coordinated Urban Grid (4 Signalized Junctions: J0, J1, J2, J3) -->
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <!-- 4 Signalized Intersections (200m arterial spacing) -->
+    <node id="J0" x="0.0"   y="200.0" type="traffic_light"/>
+    <node id="J1" x="200.0" y="200.0" type="traffic_light"/>
+    <node id="J2" x="0.0"   y="0.0"   type="traffic_light"/>
+    <node id="J3" x="200.0" y="0.0"   type="traffic_light"/>
+
+    <!-- 8 Perimeter Boundary Nodes -->
+    <node id="N0" x="0.0"    y="340.0"  type="priority"/>
+    <node id="N1" x="200.0"  y="340.0"  type="priority"/>
+    <node id="S0" x="0.0"    y="-140.0" type="priority"/>
+    <node id="S1" x="200.0"  y="-140.0" type="priority"/>
+    <node id="W0" x="-140.0" y="200.0"  type="priority"/>
+    <node id="W1" x="-140.0" y="0.0"    type="priority"/>
+    <node id="E0" x="340.0"  y="200.0"  type="priority"/>
+    <node id="E1" x="340.0"  y="0.0"    type="priority"/>
+</nodes>

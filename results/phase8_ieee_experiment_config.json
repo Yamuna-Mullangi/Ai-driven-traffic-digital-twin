@@ -1,0 +1,137 @@
+{
+  "experiment_source": "simulation_generated_sumo_traci_plus_pems_bay_70_10_20",
+  "software_versions": {
+    "python": "3.13.7",
+    "torch": "2.15.0+cpu",
+    "torch_geometric": "2.8.1",
+    "gymnasium": "1.4.0",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sumo": "Eclipse SUMO sumo 1.27.1"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "torch_device": "cpu",
+    "torch_num_threads": 10
+  },
+  "datasets": {
+    "pems_bay": {
+      "policy": "70/10/20 strict chronological",
+      "window_counts": {
+        "train": 36458,
+        "val": 5189,
+        "test": 10400
+      },
+      "raw_row_counts": {
+        "train": 36481,
+        "val": 5212,
+        "test": 10423
+      },
+      "train_range": [
+        "2017-01-01 00:00:00",
+        "2017-05-07 17:00:00"
+      ],
+      "val_range": [
+        "2017-05-07 17:05:00",
+        "2017-05-25 19:20:00"
+      ],
+      "test_range": [
+        "2017-05-25 19:25:00",
+        "2017-06-30 23:55:00"
+      ]
+    },
+    "sumo_network": "sumo/intersection.net.xml (4-way J0, 2 lanes/edge, 13.89 m/s, HBEFA3)",
+    "sumo_routes": "sumo/intersection.rou.xml (420/400/360/350 vph cars + buses)"
+  },
+  "hyperparameters": {
+    "phase2_lstm": {
+      "hidden_dim": 96,
+      "num_layers": 2,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "best_epoch": 4,
+      "epochs_ran": 10,
+      "best_val_mse_norm": 0.390855,
+      "seq_len": 12,
+      "horizons_min": [
+        5,
+        15,
+        30,
+        60
+      ],
+      "num_sensors": 16,
+      "seed": 42,
+      "optimizer": "Adam",
+      "loss_fn": "MSELoss",
+      "batch_size": 128,
+      "patience": 6
+    },
+    "phase3_gcn": {
+      "trained": true,
+      "model_type": "gcn",
+      "dataset": "PEMS-BAY (70/10/20)",
+      "seq_len": 12,
+      "num_nodes": 16,
+      "in_features": 4,
+      "hidden_dim": 64,
+      "dropout": 0.15,
+      "seed": 42,
+      "best_epoch": 5,
+      "best_val_mse_norm": 0.417117
+    },
+    "phase3_lstm_gcn": {
+      "trained": true,
+      "model_type": "lstm_gcn",
+      "dataset": "PEMS-BAY (70/10/20)",
+      "seq_len": 12,
+      "num_nodes": 16,
+      "gnn_dim": 32,
+      "lstm_hidden": 64,
+      "num_layers": 2,
+      "dropout": 0.15,
+      "seed": 42,
+      "best_epoch": 16,
+      "best_val_mse_norm": 0.354608
+    },
+    "phase4_dqn": {
+      "episodes": 24,
+      "lr": 0.001,
+      "gamma": 0.96,
+      "hidden_dim": 64,
+      "state_dim": 11
+    },
+    "phase5_ppo_variants": {
+      "episodes": 24,
+      "lr": 0.0005,
+      "gamma": 0.96,
+      "gae_lambda": 0.95,
+      "clip_eps": 0.2,
+      "entropy_coef": 0.02,
+      "decision_interval_sec": 3.0
+    },
+    "signal_safety": {
+      "min_green_sec": 8.0,
+      "max_green_sec": 45.0,
+      "yellow_sec": 3.0,
+      "all_red_sec": 1.0
+    }
+  },
+  "seeds": {
+    "main_comparison_5seeds": [
+      42,
+      108,
+      256,
+      512,
+      1024
+    ],
+    "generalization_3seeds": [
+      42,
+      108,
+      256
+    ]
+  },
+  "phase8_eval_wall_sec": 1040.95
+}

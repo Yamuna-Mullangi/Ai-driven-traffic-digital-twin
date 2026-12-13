@@ -1,0 +1,115 @@
+{
+  "scenario": {
+    "id": "peak_emergency",
+    "label": "8. Peak + Emergency",
+    "demandMultiplier": 1.55,
+    "nsEwRatio": 0.6,
+    "weather": "clear",
+    "emergencyAtSec": 42,
+    "pedestrianDemand": "medium"
+  },
+  "rows": [
+    {
+      "variantId": "A",
+      "label": "A. RL Only (No Prediction / GNN)",
+      "components": {
+        "rl": true,
+        "lstm": false,
+        "gnn": false,
+        "weather": false,
+        "emergency": false
+      },
+      "waitingTimeMean": 1.85,
+      "waitingTimeStd": 0.26,
+      "queueMean": 3.69,
+      "co2KgMean": 5.346,
+      "emergencyDelayMean": 1.6,
+      "throughputMean": 62.2
+    },
+    {
+      "variantId": "B",
+      "label": "B. RL + LSTM Prediction",
+      "components": {
+        "rl": true,
+        "lstm": true,
+        "gnn": false,
+        "weather": false,
+        "emergency": false
+      },
+      "waitingTimeMean": 1.85,
+      "waitingTimeStd": 0.26,
+      "queueMean": 3.69,
+      "co2KgMean": 5.346,
+      "emergencyDelayMean": 1.6,
+      "throughputMean": 62.2
+    },
+    {
+      "variantId": "C",
+      "label": "C. RL + GNN Spatial Encoder",
+      "components": {
+        "rl": true,
+        "lstm": false,
+        "gnn": true,
+        "weather": false,
+        "emergency": false
+      },
+      "waitingTimeMean": 1.88,
+      "waitingTimeStd": 0.21,
+      "queueMean": 3.69,
+      "co2KgMean": 5.348,
+      "emergencyDelayMean": 1.8,
+      "throughputMean": 62
+    },
+    {
+      "variantId": "D",
+      "label": "D. RL + LSTM + GNN",
+      "components": {
+        "rl": true,
+        "lstm": true,
+        "gnn": true,
+        "weather": false,
+        "emergency": false
+      },
+      "waitingTimeMean": 1.85,
+      "waitingTimeStd": 0.26,
+      "queueMean": 3.69,
+      "co2KgMean": 5.346,
+      "emergencyDelayMean": 1.6,
+      "throughputMean": 62.2
+    },
+    {
+      "variantId": "E",
+      "label": "E. RL + LSTM + GNN + Weather",
+      "components": {
+        "rl": true,
+        "lstm": true,
+        "gnn": true,
+        "weather": true,
+        "emergency": false
+      },
+      "waitingTimeMean": 1.85,
+      "waitingTimeStd": 0.26,
+      "queueMean": 3.69,
+      "co2KgMean": 5.346,
+      "emergencyDelayMean": 1.6,
+      "throughputMean": 62.2
+    },
+    {
+      "variantId": "F",
+      "label": "F. Full System (+ Emergency Priority)",
+      "components": {
+        "rl": true,
+        "lstm": true,
+        "gnn": true,
+        "weather": true,
+        "emergency": true
+      },
+      "waitingTimeMean": 1.79,
+      "waitingTimeStd": 0.32,
+      "queueMean": 3.54,
+      "co2KgMean": 5.379,
+      "emergencyDelayMean": 0.5,
+      "throughputMean": 62.8
+    }
+  ]
+}

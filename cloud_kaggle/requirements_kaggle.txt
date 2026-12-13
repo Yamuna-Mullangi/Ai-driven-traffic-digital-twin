@@ -1,0 +1,12 @@
+# Kaggle-Compatible Python Requirements for NexusTwin ITS
+# NOTE: Do NOT reinstall torch/numpy/pandas/scipy/scikit-learn/matplotlib so Kaggle's
+# pre-installed CUDA PyTorch and scientific stack remain intact.
+# Eclipse SUMO binary is installed via `eclipse-sumo` or `apt-get install sumo sumo-tools`
+# inside `kaggle_bootstrap.py` / `00_kaggle_setup.ipynb`.
+torch-geometric>=2.5.0
+traci>=1.20.0
+sumolib>=1.20.0
+gymnasium>=1.0.0
+pyyaml>=6.0.2
+h5py>=3.11.0
+psutil>=5.9.0

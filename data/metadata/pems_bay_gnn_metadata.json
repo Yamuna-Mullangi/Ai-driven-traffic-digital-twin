@@ -1,0 +1,15 @@
+{
+  "num_nodes": 325,
+  "directed_nonzero_edges_excl_self": 38614,
+  "avg_degree_excl_self": 118.81,
+  "sigma_km": 3.5,
+  "radius_km": 8.0,
+  "static_feature_names": [
+    "Latitude_norm",
+    "Longitude_norm",
+    "Abs_PM_norm",
+    "Length_norm",
+    "Lanes_norm"
+  ],
+  "sensor_order_matches_pems_csv": true
+}

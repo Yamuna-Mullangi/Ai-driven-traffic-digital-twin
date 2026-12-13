@@ -1,0 +1,88 @@
+{
+  "feature_columns": [
+    "ns_count",
+    "ew_count",
+    "ns_queue",
+    "ew_queue",
+    "avg_speed_mps",
+    "phase_ns",
+    "weather_code"
+  ],
+  "target_columns": [
+    "total_vehicles",
+    "ns_queue",
+    "ew_queue",
+    "avg_speed_kmh"
+  ],
+  "horizons_sec": [
+    5,
+    15,
+    30
+  ],
+  "seq_len": 6,
+  "seed": 42,
+  "best_config": {
+    "hidden_dim": 64,
+    "lr": 0.002,
+    "weight_decay": 0.0002,
+    "best_epoch": 21,
+    "epochs_ran": 36,
+    "patience": 15
+  },
+  "tuning_trials": [
+    {
+      "hidden_dim": 48,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "best_epoch": 48,
+      "epochs_ran": 63,
+      "best_val_mse_norm": 0.20841
+    },
+    {
+      "hidden_dim": 48,
+      "lr": 0.003,
+      "weight_decay": 0.0001,
+      "best_epoch": 20,
+      "epochs_ran": 35,
+      "best_val_mse_norm": 0.21268
+    },
+    {
+      "hidden_dim": 64,
+      "lr": 0.002,
+      "weight_decay": 0.0002,
+      "best_epoch": 21,
+      "epochs_ran": 36,
+      "best_val_mse_norm": 0.20541
+    }
+  ],
+  "x_mean": [
+    3.9777328968048096,
+    3.5101211071014404,
+    1.0080970525741577,
+    0.9439949989318848,
+    8.32240104675293,
+    0.5,
+    0.3805670142173767
+  ],
+  "x_std": [
+    1.629325032234192,
+    1.4501080513000488,
+    1.3245110511779785,
+    1.2134950160980225,
+    1.6029759645462036,
+    0.5000010132789612,
+    0.4060629904270172
+  ],
+  "y_mean": [
+    7.510121822357178,
+    1.0148450136184692,
+    0.9622129797935486,
+    29.375133514404297
+  ],
+  "y_std": [
+    1.7591789960861206,
+    1.3300420045852661,
+    1.203315019607544,
+    5.3363800048828125
+  ]
+}

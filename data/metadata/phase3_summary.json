@@ -1,0 +1,148 @@
+{
+  "pems_bay": {
+    "raw_shape": [
+      52116,
+      325
+    ],
+    "time_range": [
+      "2017-01-01 00:00:00",
+      "2017-06-30 23:55:00"
+    ],
+    "sampling_interval": "5 min (52,114 steps) + 1 DST gap (01:05:00 at 2017-03-12 03:00:00)",
+    "irregular_gaps": {
+      "2017-03-12 03:00:00": "0 days 01:05:00"
+    },
+    "duplicate_timestamps": 0,
+    "duplicate_meta_sensor_ids": 0,
+    "raw_missing_values": 0,
+    "zero_speed_anomalies_repaired": 521,
+    "sensors_with_zero_anomalies": 270,
+    "meta_order_reindexed_to_csv": true,
+    "splits_rows": {
+      "train": 36481,
+      "val": 7817,
+      "test": 7818
+    },
+    "splits_dates": {
+      "train": [
+        "2017-01-01 00:00:00",
+        "2017-05-07 17:00:00"
+      ],
+      "val": [
+        "2017-05-07 17:05:00",
+        "2017-06-03 20:25:00"
+      ],
+      "test": [
+        "2017-06-03 20:30:00",
+        "2017-06-30 23:55:00"
+      ]
+    },
+    "lstm_window_shapes": {
+      "X_train": [
+        36457,
+        12,
+        16
+      ],
+      "y_train": [
+        36457,
+        16,
+        4
+      ],
+      "X_val": [
+        7793,
+        12,
+        16
+      ],
+      "y_val": [
+        7793,
+        16,
+        4
+      ],
+      "X_test": [
+        7794,
+        12,
+        16
+      ],
+      "y_test": [
+        7794,
+        16,
+        4
+      ]
+    },
+    "gnn_graph_shape": {
+      "adj_spatial": [
+        325,
+        325
+      ],
+      "edges_excl_self": 38614
+    },
+    "train_mean_global_mph": 62.7379,
+    "train_std_global_mph": 8.3783
+  },
+  "microscopic_weather": {
+    "rows_merged": 260,
+    "columns_merged": 28,
+    "ts_exact_match": true,
+    "weather_exact_match": true,
+    "sampling_interval_s": 2.0,
+    "time_range_s": [
+      0.3,
+      518.3
+    ],
+    "weather_distribution": {
+      "clear": 149,
+      "rain": 66,
+      "fog": 45
+    },
+    "splits": {
+      "train": 182,
+      "val": 39,
+      "test": 39
+    }
+  },
+  "sumo_traci": {
+    "vehicle_trajectories_shape": [
+      6728,
+      18
+    ],
+    "unique_vehicles": 156,
+    "intersection_telemetry_shape": [
+      188,
+      20
+    ],
+    "sumo_lstm_windows": {
+      "X_train": [
+        98,
+        6,
+        7
+      ],
+      "X_val": [
+        21,
+        6,
+        7
+      ],
+      "X_test": [
+        21,
+        6,
+        7
+      ]
+    },
+    "sumo_gnn_snapshots": {
+      "X_train": [
+        128,
+        5,
+        5
+      ],
+      "X_val": [
+        28,
+        5,
+        5
+      ],
+      "X_test": [
+        28,
+        5,
+        5
+      ]
+    }
+  }
+}

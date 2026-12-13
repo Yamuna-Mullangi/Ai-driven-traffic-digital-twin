@@ -1,0 +1,80 @@
+{
+  "dataset": "Microscopic Trajectories + Weather Aligned (70/10/20 Chronological Phase 1)",
+  "raw_files": [
+    "data/dataset_b_microscopic_trajectories.csv",
+    "data/dataset_c_weather_aligned.csv"
+  ],
+  "sampling_interval_sec": 2.0,
+  "split_ratios": {
+    "train": 0.7,
+    "val": 0.1,
+    "test": 0.2
+  },
+  "row_counts": {
+    "total": 260,
+    "train": 182,
+    "val": 26,
+    "test": 52
+  },
+  "split_time_bounds_s": {
+    "train": [
+      0.3,
+      362.3
+    ],
+    "val": [
+      364.3,
+      414.3
+    ],
+    "test": [
+      416.3,
+      518.3
+    ]
+  },
+  "feature_count": 22,
+  "feature_names": [
+    "demand_mult",
+    "active_vehicles",
+    "ns_queue",
+    "ew_queue",
+    "total_queue",
+    "avg_speed_kmh",
+    "avg_wait_s",
+    "occupancy_pct",
+    "throughput_vph",
+    "co2_rate_gps",
+    "fuel_rate_mlps",
+    "weather_code",
+    "signal_phase_code",
+    "precipitation_mm_h",
+    "visibility_m",
+    "temperature_c",
+    "humidity_pct",
+    "wind_speed_ms",
+    "speed_limit_factor",
+    "decel_factor",
+    "headway_factor",
+    "emission_factor"
+  ],
+  "window_shapes": {
+    "seq_len": 6,
+    "X_train": [
+      176,
+      6,
+      22
+    ],
+    "X_val": [
+      20,
+      6,
+      22
+    ],
+    "X_test": [
+      46,
+      6,
+      22
+    ]
+  },
+  "outputs": [
+    "data/processed/phase1_microscopic_weather_splits.npz",
+    "data/processed/phase1_microscopic_weather_windows.npz"
+  ]
+}

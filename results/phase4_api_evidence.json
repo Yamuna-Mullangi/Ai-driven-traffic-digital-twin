@@ -1,0 +1,951 @@
+{
+  "network_and_routes": {
+    "intersection_net": {
+      "path": "sumo\\intersection.net.xml",
+      "edge_ids": [
+        "E_in",
+        "E_out",
+        "N_in",
+        "N_out",
+        "S_in",
+        "S_out",
+        "W_in",
+        "W_out"
+      ],
+      "node_ids": [
+        "E1",
+        "J0",
+        "N1",
+        "S1",
+        "W1"
+      ],
+      "tls_ids": [
+        "J0"
+      ],
+      "j0_controlled_link_count": 20
+    },
+    "grid_2x2_net": {
+      "path": "sumo\\grid_2x2.net.xml",
+      "edge_count": 24,
+      "node_count": 12,
+      "tls_ids": [
+        "J0",
+        "J1",
+        "J2",
+        "J3"
+      ]
+    },
+    "routes": {
+      "path": "sumo\\intersection.rou.xml",
+      "vtypes": [
+        "car",
+        "bus",
+        "emergency"
+      ],
+      "routes": {
+        "r_NS": "N_in S_out",
+        "r_SN": "S_in N_out",
+        "r_EW": "E_in W_out",
+        "r_WE": "W_in E_out"
+      },
+      "flows": [
+        {
+          "id": "f_NS_car",
+          "type": "car",
+          "route": "r_NS",
+          "begin": "0",
+          "end": "3600",
+          "vehsPerHour": "420",
+          "departLane": "best",
+          "departSpeed": "max"
+        },
+        {
+          "id": "f_SN_car",
+          "type": "car",
+          "route": "r_SN",
+          "begin": "0",
+          "end": "3600",
+          "vehsPerHour": "400",
+          "departLane": "best",
+          "departSpeed": "max"
+        },
+        {
+          "id": "f_EW_car",
+          "type": "car",
+          "route": "r_EW",
+          "begin": "0",
+          "end": "3600",
+          "vehsPerHour": "360",
+          "departLane": "best",
+          "departSpeed": "max"
+        },
+        {
+          "id": "f_WE_car",
+          "type": "car",
+          "route": "r_WE",
+          "begin": "0",
+          "end": "3600",
+          "vehsPerHour": "350",
+          "departLane": "best",
+          "departSpeed": "max"
+        },
+        {
+          "id": "f_NS_bus",
+          "type": "bus",
+          "route": "r_NS",
+          "begin": "30",
+          "end": "3600",
+          "period": "90",
+          "departLane": "0"
+        },
+        {
+          "id": "f_EW_bus",
+          "type": "bus",
+          "route": "r_EW",
+          "begin": "45",
+          "end": "3600",
+          "period": "105",
+          "departLane": "0"
+        }
+      ]
+    },
+    "sumocfg": {
+      "begin": "0",
+      "end": "3600",
+      "step-length": "0.1"
+    }
+  },
+  "sumo_gui_screenshots": {
+    "attempted": true,
+    "timeout_sec": 35,
+    "note": "sumo-gui subprocess timed out: Command '['D:\\\\nexustwin-its-\u2014-ai-driven-traffic-digital-twin (1)\\\\.venv\\\\Scripts\\\\python.exe', '-c', '\\nimport json, sys, time\\nfrom pathlib import Path\\nROOT = Path.cwd()\\nsys.path.insert(0, str(ROOT))\\nimport traci\\nfrom backend.sumo_controller import SUMOTraCIController\\n\\nshot1 = ROOT / \"plots\" / \"sumo_gui_ns_green.png\"\\nshot2 = ROOT / \"plots\" / \"sumo_gui_ew_green_rain.png\"\\ncmd = [\\n    \"sumo-gui\", \"-c\", \"sumo/intersection.sumocfg\",\\n    \"--seed\", \"42\", \"--scale\", \"1.200\",\\n    \"--no-step-log\", \"true\", \"--waiting-time-memory\", \"1000\",\\n    \"--start\", \"--quit-on-end\", \"--window-size\", \"1024,720\",\\n]\\ninfo = {\"attempted\": True, \"views\": [], \"screenshots\": {}}\\nctrl = SUMOTraCIController(use_gui=True, seed=42, require_trained_gnn=False)\\ntry:\\n    traci.start(cmd)\\n    ctrl.started = True\\n    ctrl.tls_len = max(4, len(traci.trafficlight.getRedYellowGreenState(ctrl.tls_id)))\\n    ctrl._apply_ryg_for_phase()\\n    ctrl.apply_weather(\"clear\")\\n    views = list(traci.gui.getIDList())\\n    info[\"views\"] = views\\n    view_id = views[0] if views else \"View #0\"\\n    try:\\n        traci.gui.setSchema(view_id, \"real world\")\\n        traci.gui.setOffset(view_id, 120.0, 120.0)\\n        traci.gui.setZoom(view_id, 220.0)\\n    except Exception:\\n        pass\\n\\n    for _ in range(180):\\n        ctrl.step()\\n    traci.gui.screenshot(view_id, str(shot1))\\n    ctrl.step()\\n    time.sleep(0.25)\\n\\n    ctrl.apply_weather(\"rain\")\\n    ctrl.request_phase_switch()\\n    for _ in range(45):\\n        frame = ctrl.step()\\n    info[\"ew_phase_after_switch\"] = frame[\"signal\"][\"phase\"]\\n    traci.gui.screenshot(view_id, str(shot2))\\n    ctrl.step()\\n    time.sleep(0.25)\\nfinally:\\n    ctrl.stop()\\n\\nfor name, path in [(\"ns_green\", shot1), (\"ew_green_rain\", shot2)]:\\n    info[\"screenshots\"][name] = {\\n        \"path\": str(path.relative_to(ROOT)),\\n        \"exists\": path.exists(),\\n        \"bytes\": path.stat().st_size if path.exists() else 0,\\n    }\\nprint(json.dumps(info))\\n']' timed out after 50 seconds",
+    "screenshots": {
+      "ns_green": {
+        "path": "plots\\sumo_gui_ns_green.png",
+        "exists": true,
+        "bytes": 4531
+      },
+      "ew_green_rain": {
+        "path": "plots\\sumo_gui_ew_green_rain.png",
+        "exists": false,
+        "bytes": 0
+      }
+    }
+  },
+  "telemetry_and_probe": {
+    "csv_path": "results\\phase4_sample_telemetry.csv",
+    "csv_rows": 180,
+    "snapshot_plot_path": "plots\\phase4_sumo_telemetry_snapshot.png",
+    "probe_vehicle_id": "phase4_probe_car",
+    "probe_observations": [
+      {
+        "sim_time_s": 5.0,
+        "x": -1.6,
+        "z": -115.4,
+        "speed_kmh": 47.41,
+        "lane": 1,
+        "waiting_time_s": 0.0
+      },
+      {
+        "sim_time_s": 6.0,
+        "x": -1.6,
+        "z": -102.29,
+        "speed_kmh": 47.05,
+        "lane": 1,
+        "waiting_time_s": 0.0
+      },
+      {
+        "sim_time_s": 7.0,
+        "x": -1.6,
+        "z": -89.16,
+        "speed_kmh": 47.38,
+        "lane": 1,
+        "waiting_time_s": 0.0
+      },
+      {
+        "sim_time_s": 8.0,
+        "x": -1.6,
+        "z": -76.07,
+        "speed_kmh": 46.98,
+        "lane": 1,
+        "waiting_time_s": 0.0
+      },
+      {
+        "sim_time_s": 9.0,
+        "x": -1.6,
+        "z": -62.95,
+        "speed_kmh": 47.05,
+        "lane": 1,
+        "waiting_time_s": 0.0
+      }
+    ],
+    "safety_events": {
+      "switch_1_requested_at_25s": true,
+      "switch_2_requested_at_95s": true
+    },
+    "final_status": {
+      "started": true,
+      "sumo_cfg": "sumo/intersection.sumocfg",
+      "tls_id": "J0",
+      "seed": 42,
+      "step_count": 1800,
+      "sim_time": 180.0,
+      "phase_state": "NS_GREEN",
+      "phase_timer": 28.1,
+      "min_green_sec": 8.0,
+      "max_green_sec": 49.0,
+      "yellow_sec": 3.0,
+      "all_red_sec": 1.0,
+      "weather": "rain",
+      "demand_scale": 1.0,
+      "active_vehicles": 13,
+      "throughput_total": 69,
+      "executed_switches": 4,
+      "yellow_transitions": 4,
+      "all_red_transitions": 4
+    },
+    "final_row": {
+      "sim_time_s": 180.0,
+      "phase_state": "NS_GREEN",
+      "weather": "rain",
+      "active_vehicles": 13,
+      "n_count": 1,
+      "s_count": 1,
+      "e_count": 5,
+      "w_count": 4,
+      "n_queue": 0,
+      "s_queue": 0,
+      "e_queue": 4,
+      "w_queue": 3,
+      "avg_speed_kmh": 15.0,
+      "avg_wait_s": 7.59,
+      "avg_travel_time_s": 35.72,
+      "throughput_total": 69,
+      "co2_rate_gps": 40.06,
+      "fuel_rate_mlps": 17.24,
+      "cumulative_co2_kg": 7.9112,
+      "cumulative_fuel_l": 3.4048
+    },
+    "observation_sample": {
+      "engineSource": "external_sumo_traci",
+      "simTime": 120.0,
+      "observationVector18d_len": 18,
+      "observationVector18d": [
+        0.3125,
+        0.0,
+        0.21653,
+        0.0,
+        0.45743,
+        0.0,
+        0.43061,
+        0.42,
+        0.38,
+        0.35,
+        0.31,
+        0.68,
+        0.0405,
+        -0.3848,
+        -0.3916,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "gnnSpatialVector": [
+        0.68,
+        0.0405,
+        -0.3848,
+        -0.3916
+      ],
+      "metricsSummary": {
+        "activeVehicles": 11,
+        "totalQueue": 5,
+        "avgSpeedKmh": 18.9,
+        "avgWaitingTimeSec": 4.15,
+        "throughputTotal": 44,
+        "throughputVph": 1680,
+        "congestionIndex": 37.8,
+        "avgTravelTimeSec": 32.87
+      },
+      "emissions": {
+        "co2RateGps": 23.73,
+        "fuelRateMlps": 10.23,
+        "noxRateMgps": 10.0,
+        "coRateMgps": 905.4,
+        "hcRateMgps": 4.7,
+        "pmxRateMgps": 0.46,
+        "cumulativeCo2Kg": 4.5764,
+        "cumulativeFuelL": 1.9698,
+        "idleVehicleRatio": 36.4
+      }
+    }
+  },
+  "fastapi_lifecycle": {
+    "start": {
+      "status_code": 200,
+      "ok": true,
+      "sim_status": {
+        "started": true,
+        "sumo_cfg": "sumo/intersection.sumocfg",
+        "tls_id": "J0",
+        "seed": 42,
+        "step_count": 1,
+        "sim_time": 0.1,
+        "phase_state": "NS_GREEN",
+        "phase_timer": 0.1,
+        "min_green_sec": 8.0,
+        "max_green_sec": 45.0,
+        "yellow_sec": 3.0,
+        "all_red_sec": 1.0,
+        "weather": "clear",
+        "demand_scale": 1.0,
+        "active_vehicles": 4,
+        "throughput_total": 0,
+        "executed_switches": 0,
+        "yellow_transitions": 0,
+        "all_red_transitions": 0
+      }
+    },
+    "status_running": {
+      "status_code": 200,
+      "body": {
+        "status": {
+          "started": true,
+          "sumo_cfg": "sumo/intersection.sumocfg",
+          "tls_id": "J0",
+          "seed": 42,
+          "step_count": 1,
+          "sim_time": 0.1,
+          "phase_state": "NS_GREEN",
+          "phase_timer": 0.1,
+          "min_green_sec": 8.0,
+          "max_green_sec": 45.0,
+          "yellow_sec": 3.0,
+          "all_red_sec": 1.0,
+          "weather": "clear",
+          "demand_scale": 1.0,
+          "active_vehicles": 4,
+          "throughput_total": 0,
+          "executed_switches": 0,
+          "yellow_transitions": 0,
+          "all_red_transitions": 0
+        },
+        "config": {
+          "controller": "gnn_ppo",
+          "weather": "clear",
+          "demandMultiplier": 1.0,
+          "nsEwRatio": 0.54,
+          "pedestrianDemand": "low",
+          "emergencyPriorityEnabled": true,
+          "running": true,
+          "speedMultiplier": 1,
+          "seed": 42
+        },
+        "loaded_rl_agents": [
+          "dqn",
+          "full_ppo",
+          "gnn_ppo",
+          "lstm_gnn_ppo",
+          "lstm_ppo",
+          "ppo"
+        ],
+        "gnn_verified": true,
+        "lstm_trained": true
+      }
+    },
+    "observation": {
+      "status_code": 200,
+      "engineSource": "external_sumo_traci",
+      "observationVector18d_len": 18,
+      "signal": {
+        "phase": "NS_GREEN",
+        "phaseTimer": 0.1,
+        "minGreenSec": 8.0,
+        "maxGreenSec": 45.0,
+        "canSwitch": false,
+        "nsColor": "green",
+        "ewColor": "red"
+      },
+      "metricsSummary": {
+        "activeVehicles": 4,
+        "totalQueue": 0,
+        "avgSpeedKmh": 47.9,
+        "avgWaitingTimeSec": 0.0,
+        "throughputTotal": 0,
+        "throughputVph": 0,
+        "congestionIndex": 1.9,
+        "avgTravelTimeSec": 0.0
+      }
+    },
+    "config_update": {
+      "status_code": 200,
+      "config": {
+        "controller": "full_ppo",
+        "weather": "rain",
+        "demandMultiplier": 1.0,
+        "nsEwRatio": 0.54,
+        "pedestrianDemand": "low",
+        "emergencyPriorityEnabled": true,
+        "running": true,
+        "speedMultiplier": 1,
+        "seed": 42
+      }
+    },
+    "emergency_dispatch": {
+      "status_code": 200,
+      "body": {
+        "vehicle_id": "EV-1-1",
+        "approach": "E",
+        "frame": {
+          "engineSource": "external_sumo_traci",
+          "simTime": 0.1,
+          "stepCount": 1,
+          "weather": "clear",
+          "weatherCode": 0.0,
+          "weatherPhysics": {
+            "condition": "rain",
+            "label": "Heavy Rainfall (Wet Asphalt)",
+            "precipitationMmH": 14.2,
+            "visibilityMeters": 1800.0,
+            "temperatureC": 16.8,
+            "humidityPct": 89.0,
+            "windSpeedMs": 7.4,
+            "speedLimitFactor": 0.78,
+            "decelFactor": 0.72,
+            "headwayFactor": 1.32,
+            "emissionFactor": 1.14
+          },
+          "vehicles": [
+            {
+              "id": "f_NS_car.0",
+              "type": "car",
+              "approach": "N",
+              "roadId": "N_in",
+              "lane": 0,
+              "x": -4.8,
+              "z": -115.4,
+              "heading": 0.0,
+              "speed": 13.17,
+              "maxSpeed": 13.17,
+              "acceleration": 0.0,
+              "waitingTime": 0.0,
+              "distanceToStopLine": 101.0,
+              "co2RateGps": 2.28,
+              "fuelRateMlps": 0.98,
+              "colorHex": "#334155"
+            },
+            {
+              "id": "f_SN_car.0",
+              "type": "car",
+              "approach": "S",
+              "roadId": "S_in",
+              "lane": 0,
+              "x": 4.8,
+              "z": 115.4,
+              "heading": 3.1416,
+              "speed": 13.89,
+              "maxSpeed": 13.89,
+              "acceleration": 0.0,
+              "waitingTime": 0.0,
+              "distanceToStopLine": 101.0,
+              "co2RateGps": 2.34,
+              "fuelRateMlps": 1.01,
+              "colorHex": "#334155"
+            },
+            {
+              "id": "f_EW_car.0",
+              "type": "car",
+              "approach": "E",
+              "roadId": "E_in",
+              "lane": 0,
+              "x": 115.4,
+              "z": -4.8,
+              "heading": -1.5708,
+              "speed": 13.89,
+              "maxSpeed": 13.89,
+              "acceleration": 0.0,
+              "waitingTime": 0.0,
+              "distanceToStopLine": 101.0,
+              "co2RateGps": 2.34,
+              "fuelRateMlps": 1.01,
+              "colorHex": "#334155"
+            },
+            {
+              "id": "f_WE_car.0",
+              "type": "car",
+              "approach": "W",
+              "roadId": "W_in",
+              "lane": 0,
+              "x": -115.4,
+              "z": 4.8,
+              "heading": 1.5708,
+              "speed": 12.24,
+              "maxSpeed": 12.24,
+              "acceleration": 0.0,
+              "waitingTime": 0.0,
+              "distanceToStopLine": 101.0,
+              "co2RateGps": 2.21,
+              "fuelRateMlps": 0.95,
+              "colorHex": "#334155"
+            }
+          ],
+          "approaches": {
+            "N": {
+              "count": 1.0,
+              "queue": 0.0,
+              "avg_speed": 13.17,
+              "avg_wait": 0.0,
+              "approach": "N",
+              "vehicleCount": 1,
+              "queueLength": 0,
+              "avgSpeedKmh": 47.4,
+              "avgWaitingTimeSec": 0.0,
+              "occupancyPct": 3.6,
+              "inflowVph": 433,
+              "signalColor": "green"
+            },
+            "S": {
+              "count": 1.0,
+              "queue": 0.0,
+              "avg_speed": 13.89,
+              "avg_wait": 0.0,
+              "approach": "S",
+              "vehicleCount": 1,
+              "queueLength": 0,
+              "avgSpeedKmh": 50.0,
+              "avgWaitingTimeSec": 0.0,
+              "occupancyPct": 3.6,
+              "inflowVph": 456,
+              "signalColor": "green"
+            },
+            "E": {
+              "count": 1.0,
+              "queue": 0.0,
+              "avg_speed": 13.89,
+              "avg_wait": 0.0,
+              "approach": "E",
+              "vehicleCount": 1,
+              "queueLength": 0,
+              "avgSpeedKmh": 50.0,
+              "avgWaitingTimeSec": 0.0,
+              "occupancyPct": 3.6,
+              "inflowVph": 456,
+              "signalColor": "red"
+            },
+            "W": {
+              "count": 1.0,
+              "queue": 0.0,
+              "avg_speed": 12.24,
+              "avg_wait": 0.0,
+              "approach": "W",
+              "vehicleCount": 1,
+              "queueLength": 0,
+              "avgSpeedKmh": 44.1,
+              "avgWaitingTimeSec": 0.0,
+              "occupancyPct": 3.6,
+              "inflowVph": 402,
+              "signalColor": "red"
+            }
+          },
+          "summary": {
+            "activeVehicles": 4,
+            "totalQueue": 0,
+            "avgSpeedKmh": 47.9,
+            "avgWaitingTimeSec": 0.0,
+            "throughputTotal": 0,
+            "throughputVph": 0,
+            "congestionIndex": 1.9,
+            "avgTravelTimeSec": 0.0
+          },
+          "graphNodeFeatures": [
+            [
+              0.125,
+              0.0,
+              0.949821412563324,
+              0.0,
+              1.0
+            ],
+            [
+              0.10000000149011612,
+              0.0,
+              0.9407142996788025,
+              0.0,
+              1.0
+            ],
+            [
+              0.10000000149011612,
+              0.0,
+              0.9921428561210632,
+              0.0,
+              1.0
+            ],
+            [
+              0.10000000149011612,
+              0.0,
+              0.9921428561210632,
+              0.0,
+              0.0
+            ],
+            [
+              0.10000000149011612,
+              0.0,
+              0.8742856979370117,
+              0.0,
+              0.0
+            ]
+          ],
+          "gnnNodeEmbeddings": [
+            [
+              4.0674,
+              -0.0447,
+              -0.0661,
+              -0.037,
+              -0.0535,
+              3.7582,
+              1.3856,
+              -0.0765
+            ],
+            [
+              3.4936,
+              -0.0365,
+              -0.0545,
+              -0.0336,
+              -0.047,
+              3.2322,
+              1.2178,
+              -0.0667
+            ],
+            [
+              3.4936,
+              -0.0365,
+              -0.0545,
+              -0.0336,
+              -0.047,
+              3.2322,
+              1.2178,
+              -0.0667
+            ],
+            [
+              2.8393,
+              -0.034,
+              -0.0489,
+              -0.0252,
+              -0.0368,
+              2.6287,
+              1.0011,
+              -0.0544
+            ],
+            [
+              2.8393,
+              -0.034,
+              -0.0489,
+              -0.0252,
+              -0.0368,
+              2.6287,
+              1.0011,
+              -0.0544
+            ]
+          ],
+          "gnnSpatialVector": [
+            0.8587,
+            0.0839,
+            -0.4605,
+            -0.4171
+          ],
+          "gnnNextQueuePred": [
+            0.0166,
+            0.0166,
+            0.0324,
+            0.0324
+          ],
+          "gnnCheckpointVerified": true,
+          "emergency": {
+            "active": false,
+            "approach": null,
+            "waitSec": 0.0
+          },
+          "emergencyActive": null,
+          "emergencyHistory": [],
+          "signal": {
+            "phase": "NS_GREEN",
+            "phaseTimer": 0.1,
+            "phaseElapsedSec": 0.1,
+            "phaseTargetSec": 45.0,
+            "canSwitch": false,
+            "nsColor": "green",
+            "ewColor": "red",
+            "pedestrianCrossingActive": false,
+            "rawPhase": "NS_GREEN"
+          },
+          "signalDiagnostics": {
+            "requestedSwitches": 0,
+            "executedSwitches": 0,
+            "blockedEarlySwitches": 0,
+            "yellowTransitions": 0,
+            "allRedTransitions": 0,
+            "switchesPerMin": 0.0
+          },
+          "emissions": {
+            "co2RateGps": 9.16,
+            "fuelRateMlps": 3.95,
+            "noxRateMgps": 2.8,
+            "coRateMgps": 2.5,
+            "hcRateMgps": 0.1,
+            "pmxRateMgps": 0.04,
+            "cumulativeCo2Kg": 0.0009,
+            "cumulativeFuelL": 0.0004,
+            "idleVehicleRatio": 0.0
+          },
+          "throughputTotal": 0,
+          "avgTravelTimeSec": 0.0,
+          "config": {
+            "controller": "full_ppo",
+            "weather": "rain",
+            "demandMultiplier": 1.0,
+            "nsEwRatio": 0.54,
+            "pedestrianDemand": "low",
+            "emergencyPriorityEnabled": true,
+            "running": true,
+            "speedMultiplier": 1,
+            "seed": 42
+          },
+          "gnn": {
+            "nodes": [
+              {
+                "id": "J0",
+                "label": "Central Junction J0",
+                "x": 50,
+                "y": 50,
+                "features": {
+                  "vehicleCount": 4,
+                  "queueLength": 0,
+                  "avgSpeedKmh": 47.9,
+                  "waitingTimeSec": 0.0,
+                  "signalPhaseNum": 1
+                },
+                "embedding": [
+                  4.067,
+                  -0.045,
+                  -0.066,
+                  -0.037
+                ],
+                "attentionScore": 0.35
+              },
+              {
+                "id": "N_in",
+                "label": "North Approach",
+                "x": 50,
+                "y": 12,
+                "features": {
+                  "vehicleCount": 1,
+                  "queueLength": 0,
+                  "avgSpeedKmh": 47.4,
+                  "waitingTimeSec": 0.0,
+                  "signalPhaseNum": 1
+                },
+                "embedding": [
+                  3.494,
+                  -0.036,
+                  -0.054,
+                  -0.034
+                ],
+                "attentionScore": 0.25
+              },
+              {
+                "id": "S_in",
+                "label": "South Approach",
+                "x": 50,
+                "y": 88,
+                "features": {
+                  "vehicleCount": 1,
+                  "queueLength": 0,
+                  "avgSpeedKmh": 50.0,
+                  "waitingTimeSec": 0.0,
+                  "signalPhaseNum": 1
+                },
+                "embedding": [
+                  3.494,
+                  -0.036,
+                  -0.054,
+                  -0.034
+                ],
+                "attentionScore": 0.25
+              },
+              {
+                "id": "E_in",
+                "label": "East Approach",
+                "x": 88,
+                "y": 50,
+                "features": {
+                  "vehicleCount": 1,
+                  "queueLength": 0,
+                  "avgSpeedKmh": 50.0,
+                  "waitingTimeSec": 0.0,
+                  "signalPhaseNum": 0
+                },
+                "embedding": [
+                  2.839,
+                  -0.034,
+                  -0.049,
+                  -0.025
+                ],
+                "attentionScore": 0.25
+              },
+              {
+                "id": "W_in",
+                "label": "West Approach",
+                "x": 12,
+                "y": 50,
+                "features": {
+                  "vehicleCount": 1,
+                  "queueLength": 0,
+                  "avgSpeedKmh": 44.1,
+                  "waitingTimeSec": 0.0,
+                  "signalPhaseNum": 0
+                },
+                "embedding": [
+                  2.839,
+                  -0.034,
+                  -0.049,
+                  -0.025
+                ],
+                "attentionScore": 0.25
+              }
+            ],
+            "edges": [
+              {
+                "id": "N_in-J0",
+                "source": "N_in",
+                "target": "J0",
+                "roadLengthM": 110,
+                "capacityVph": 1800,
+                "trafficFlowVph": 433,
+                "travelTimeSec": 8.4,
+                "congestionRatio": 0.0
+              },
+              {
+                "id": "S_in-J0",
+                "source": "S_in",
+                "target": "J0",
+                "roadLengthM": 110,
+                "capacityVph": 1800,
+                "trafficFlowVph": 456,
+                "travelTimeSec": 7.9,
+                "congestionRatio": 0.0
+              },
+              {
+                "id": "E_in-J0",
+                "source": "E_in",
+                "target": "J0",
+                "roadLengthM": 110,
+                "capacityVph": 1800,
+                "trafficFlowVph": 456,
+                "travelTimeSec": 7.9,
+                "congestionRatio": 0.0
+              },
+              {
+                "id": "W_in-J0",
+                "source": "W_in",
+                "target": "J0",
+                "roadLengthM": 110,
+                "capacityVph": 1800,
+                "trafficFlowVph": 402,
+                "travelTimeSec": 9.0,
+                "congestionRatio": 0.0
+              }
+            ],
+            "nsSpatialScore": 0.8587,
+            "ewSpatialScore": 0.0839,
+            "networkCongestionIndex": 1.9,
+            "inferenceTimeMs": 0.0
+          },
+          "marlNetwork": null,
+          "lstmLiveForecasts": [
+            {
+              "horizonMin": 0.1,
+              "predictedTotalVehicles": 5.4,
+              "predictedNsQueue": 1.5,
+              "predictedEwQueue": 0.1,
+              "predictedAvgSpeedKmh": 37.3
+            },
+            {
+              "horizonMin": 0.25,
+              "predictedTotalVehicles": 5.2,
+              "predictedNsQueue": 0.0,
+              "predictedEwQueue": 0.9,
+              "predictedAvgSpeedKmh": 35.2
+            },
+            {
+              "horizonMin": 0.5,
+              "predictedTotalVehicles": 4.8,
+              "predictedNsQueue": 0.8,
+              "predictedEwQueue": 0.4,
+              "predictedAvgSpeedKmh": 35.2
+            }
+          ],
+          "latestDecision": null
+        }
+      }
+    },
+    "reset": {
+      "status_code": 200,
+      "ok": true,
+      "sim_status": {
+        "started": true,
+        "sumo_cfg": "sumo/intersection.sumocfg",
+        "tls_id": "J0",
+        "seed": 7,
+        "step_count": 1,
+        "sim_time": 0.1,
+        "phase_state": "NS_GREEN",
+        "phase_timer": 0.1,
+        "min_green_sec": 8.0,
+        "max_green_sec": 49.0,
+        "yellow_sec": 3.0,
+        "all_red_sec": 1.0,
+        "weather": "rain",
+        "demand_scale": 1.0,
+        "active_vehicles": 4,
+        "throughput_total": 0,
+        "executed_switches": 0,
+        "yellow_transitions": 0,
+        "all_red_transitions": 0
+      }
+    },
+    "status_after_reset": {
+      "status_code": 200,
+      "started": true,
+      "seed": 7
+    },
+    "stop": {
+      "status_code": 200,
+      "body": {
+        "ok": true,
+        "status": {
+          "started": false,
+          "sumo_cfg": "sumo/intersection.sumocfg",
+          "tls_id": "J0",
+          "seed": 7,
+          "step_count": 1,
+          "sim_time": 0.1,
+          "phase_state": "NS_GREEN",
+          "phase_timer": 0.1,
+          "min_green_sec": 8.0,
+          "max_green_sec": 49.0,
+          "yellow_sec": 3.0,
+          "all_red_sec": 1.0,
+          "weather": "rain",
+          "demand_scale": 1.0,
+          "active_vehicles": 4,
+          "throughput_total": 0,
+          "executed_switches": 0,
+          "yellow_transitions": 0,
+          "all_red_transitions": 0
+        }
+      }
+    },
+    "status_after_stop": {
+      "status_code": 200,
+      "started": false
+    }
+  }
+}

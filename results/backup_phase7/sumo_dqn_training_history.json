@@ -1,0 +1,282 @@
+[
+  {
+    "episode": 1,
+    "agent": "dqn",
+    "weather": "clear",
+    "demand_scale": 1.0,
+    "total_reward": 84.32,
+    "avg_wait_sec": 1.91,
+    "avg_queue": 2.71,
+    "diagnostics": {
+      "executed_switches": 8,
+      "yellow_transitions": 8,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 2,
+    "agent": "dqn",
+    "weather": "clear",
+    "demand_scale": 1.25,
+    "total_reward": 104.31,
+    "avg_wait_sec": 1.31,
+    "avg_queue": 3.01,
+    "diagnostics": {
+      "executed_switches": 8,
+      "yellow_transitions": 8,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 3,
+    "agent": "dqn",
+    "weather": "rain",
+    "demand_scale": 1.15,
+    "total_reward": 93.61,
+    "avg_wait_sec": 0.99,
+    "avg_queue": 2.71,
+    "diagnostics": {
+      "executed_switches": 10,
+      "yellow_transitions": 10,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 4,
+    "agent": "dqn",
+    "weather": "fog",
+    "demand_scale": 0.95,
+    "total_reward": 63.27,
+    "avg_wait_sec": 1.6,
+    "avg_queue": 3.11,
+    "diagnostics": {
+      "executed_switches": 9,
+      "yellow_transitions": 9,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 5,
+    "agent": "dqn",
+    "weather": "clear",
+    "demand_scale": 1.0,
+    "total_reward": 91.68,
+    "avg_wait_sec": 0.94,
+    "avg_queue": 2.07,
+    "diagnostics": {
+      "executed_switches": 11,
+      "yellow_transitions": 11,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 6,
+    "agent": "dqn",
+    "weather": "clear",
+    "demand_scale": 1.25,
+    "total_reward": 109.54,
+    "avg_wait_sec": 0.89,
+    "avg_queue": 2.64,
+    "diagnostics": {
+      "executed_switches": 11,
+      "yellow_transitions": 11,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 7,
+    "agent": "dqn",
+    "weather": "rain",
+    "demand_scale": 1.15,
+    "total_reward": 96.63,
+    "avg_wait_sec": 0.94,
+    "avg_queue": 2.64,
+    "diagnostics": {
+      "executed_switches": 9,
+      "yellow_transitions": 9,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 8,
+    "agent": "dqn",
+    "weather": "fog",
+    "demand_scale": 0.95,
+    "total_reward": 72.69,
+    "avg_wait_sec": 1.07,
+    "avg_queue": 2.37,
+    "diagnostics": {
+      "executed_switches": 9,
+      "yellow_transitions": 9,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 9,
+    "agent": "dqn",
+    "weather": "clear",
+    "demand_scale": 1.0,
+    "total_reward": 86.62,
+    "avg_wait_sec": 0.81,
+    "avg_queue": 1.93,
+    "diagnostics": {
+      "executed_switches": 10,
+      "yellow_transitions": 10,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 10,
+    "agent": "dqn",
+    "weather": "clear",
+    "demand_scale": 1.25,
+    "total_reward": 104.56,
+    "avg_wait_sec": 1.16,
+    "avg_queue": 2.85,
+    "diagnostics": {
+      "executed_switches": 10,
+      "yellow_transitions": 10,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 11,
+    "agent": "dqn",
+    "weather": "rain",
+    "demand_scale": 1.15,
+    "total_reward": 93.36,
+    "avg_wait_sec": 0.82,
+    "avg_queue": 2.6,
+    "diagnostics": {
+      "executed_switches": 10,
+      "yellow_transitions": 10,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 12,
+    "agent": "dqn",
+    "weather": "fog",
+    "demand_scale": 0.95,
+    "total_reward": 78.12,
+    "avg_wait_sec": 0.69,
+    "avg_queue": 2.08,
+    "diagnostics": {
+      "executed_switches": 11,
+      "yellow_transitions": 11,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 13,
+    "agent": "dqn",
+    "weather": "clear",
+    "demand_scale": 1.0,
+    "total_reward": 88.22,
+    "avg_wait_sec": 0.81,
+    "avg_queue": 1.98,
+    "diagnostics": {
+      "executed_switches": 11,
+      "yellow_transitions": 11,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 14,
+    "agent": "dqn",
+    "weather": "clear",
+    "demand_scale": 1.25,
+    "total_reward": 106.09,
+    "avg_wait_sec": 0.81,
+    "avg_queue": 2.51,
+    "diagnostics": {
+      "executed_switches": 11,
+      "yellow_transitions": 11,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 15,
+    "agent": "dqn",
+    "weather": "rain",
+    "demand_scale": 1.15,
+    "total_reward": 98.1,
+    "avg_wait_sec": 0.74,
+    "avg_queue": 2.43,
+    "diagnostics": {
+      "executed_switches": 11,
+      "yellow_transitions": 11,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 16,
+    "agent": "dqn",
+    "weather": "fog",
+    "demand_scale": 0.95,
+    "total_reward": 72.62,
+    "avg_wait_sec": 0.72,
+    "avg_queue": 2.17,
+    "diagnostics": {
+      "executed_switches": 11,
+      "yellow_transitions": 11,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 17,
+    "agent": "dqn",
+    "weather": "clear",
+    "demand_scale": 1.0,
+    "total_reward": 89.73,
+    "avg_wait_sec": 0.77,
+    "avg_queue": 2.02,
+    "diagnostics": {
+      "executed_switches": 12,
+      "yellow_transitions": 12,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 18,
+    "agent": "dqn",
+    "weather": "clear",
+    "demand_scale": 1.25,
+    "total_reward": 111.26,
+    "avg_wait_sec": 0.71,
+    "avg_queue": 2.39,
+    "diagnostics": {
+      "executed_switches": 11,
+      "yellow_transitions": 11,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 19,
+    "agent": "dqn",
+    "weather": "rain",
+    "demand_scale": 1.15,
+    "total_reward": 92.61,
+    "avg_wait_sec": 0.68,
+    "avg_queue": 2.4,
+    "diagnostics": {
+      "executed_switches": 11,
+      "yellow_transitions": 11,
+      "blocked_early_switches": 0
+    }
+  },
+  {
+    "episode": 20,
+    "agent": "dqn",
+    "weather": "fog",
+    "demand_scale": 0.95,
+    "total_reward": 70.26,
+    "avg_wait_sec": 0.75,
+    "avg_queue": 2.3,
+    "diagnostics": {
+      "executed_switches": 12,
+      "yellow_transitions": 12,
+      "blocked_early_switches": 0
+    }
+  }
+]

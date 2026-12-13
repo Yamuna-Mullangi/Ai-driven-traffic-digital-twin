@@ -1,0 +1,125 @@
+{
+  "dataset": "PEMS-BAY (Highway Speed Sensors \u2014 strictly separated from SUMO intersection control)",
+  "num_sensors": 16,
+  "seed": 42,
+  "per_horizon_test_metrics_mph": [
+    {
+      "horizon_min": 5,
+      "persistence": {
+        "mae": 1.074,
+        "rmse": 2.0767,
+        "mape": 2.67,
+        "r2": 0.969
+      },
+      "ma6": {
+        "mae": 1.6766,
+        "rmse": 3.7432,
+        "mape": 4.35,
+        "r2": 0.8993
+      },
+      "residual_lstm": {
+        "mae": 1.0619,
+        "rmse": 2.016,
+        "mape": 2.67,
+        "r2": 0.9708
+      },
+      "gcn_lstm": {
+        "mae": 1.0612,
+        "rmse": 2.0403,
+        "mape": 2.65,
+        "r2": 0.9701
+      },
+      "best_model_by_mae": "gcn_lstm"
+    },
+    {
+      "horizon_min": 15,
+      "persistence": {
+        "mae": 1.8244,
+        "rmse": 3.9744,
+        "mape": 4.55,
+        "r2": 0.8865
+      },
+      "ma6": {
+        "mae": 2.2163,
+        "rmse": 5.0994,
+        "mape": 5.82,
+        "r2": 0.8132
+      },
+      "residual_lstm": {
+        "mae": 1.7504,
+        "rmse": 3.6559,
+        "mape": 4.51,
+        "r2": 0.904
+      },
+      "gcn_lstm": {
+        "mae": 1.782,
+        "rmse": 3.8632,
+        "mape": 4.51,
+        "r2": 0.8928
+      },
+      "best_model_by_mae": "residual_lstm"
+    },
+    {
+      "horizon_min": 30,
+      "persistence": {
+        "mae": 2.5571,
+        "rmse": 5.8423,
+        "mape": 6.6,
+        "r2": 0.7547
+      },
+      "ma6": {
+        "mae": 2.8556,
+        "rmse": 6.6108,
+        "mape": 7.68,
+        "r2": 0.686
+      },
+      "residual_lstm": {
+        "mae": 2.339,
+        "rmse": 4.9771,
+        "mape": 6.29,
+        "r2": 0.822
+      },
+      "gcn_lstm": {
+        "mae": 2.4687,
+        "rmse": 5.574,
+        "mape": 6.57,
+        "r2": 0.7768
+      },
+      "best_model_by_mae": "residual_lstm"
+    },
+    {
+      "horizon_min": 60,
+      "persistence": {
+        "mae": 3.6739,
+        "rmse": 8.2941,
+        "mape": 9.94,
+        "r2": 0.5057
+      },
+      "ma6": {
+        "mae": 3.9468,
+        "rmse": 8.854,
+        "mape": 10.91,
+        "r2": 0.4367
+      },
+      "residual_lstm": {
+        "mae": 3.0809,
+        "rmse": 6.4033,
+        "mape": 8.64,
+        "r2": 0.7054
+      },
+      "gcn_lstm": {
+        "mae": 3.4412,
+        "rmse": 7.5948,
+        "mape": 9.97,
+        "r2": 0.5855
+      },
+      "best_model_by_mae": "residual_lstm"
+    }
+  ],
+  "recommended_horizon_aware_selector": {
+    "5m": "gcn_lstm",
+    "15m": "residual_lstm",
+    "30m": "residual_lstm",
+    "60m": "residual_lstm"
+  }
+}

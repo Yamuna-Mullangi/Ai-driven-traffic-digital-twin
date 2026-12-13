@@ -1,0 +1,66 @@
+{
+  "bundle_name": "nexustwin-its-cloud-bundle",
+  "purpose": "Minimal read-only Kaggle Dataset for training LSTM, GNN/GCN-LSTM, and 2x2 MAPPO+GNN on free Kaggle GPU/CPU.",
+  "include_directories": [
+    "backend/",
+    "models/",
+    "scripts/",
+    "configs/",
+    "sumo/",
+    "cloud_kaggle/"
+  ],
+  "include_files": [
+    "experiments/scenarios.json",
+    "data/PEMS-BAY.csv",
+    "data/PEMS-BAY-META.csv",
+    "data/sumo_lstm_trajectories.csv",
+    "data/dataset_b_microscopic_trajectories.csv",
+    "data/dataset_c_weather_aligned.csv",
+    "data/README.md",
+    "data/processed/phase1_pems_bay_windows.npz",
+    "data/processed/phase1_pems_bay_splits.npz",
+    "data/processed/phase1_pems_bay_sensor_graph.npz",
+    "data/processed/phase3_corridor_graph_16.npz",
+    "data/processed/pems_bay_lstm_windows.npz",
+    "data/processed/pems_bay_gnn_graph_325.npz",
+    "data/processed/sumo_lstm_windows.npz",
+    "data/processed/sumo_gnn_snapshots.npz",
+    "data/processed/sumo_intersection_telemetry.csv",
+    "data/processed/sumo_vehicle_trajectories.csv",
+    "data/processed/microscopic_weather_merged.csv",
+    "data/processed/microscopic_weather_splits.npz"
+  ],
+  "include_subtrees": [
+    "data/metadata/",
+    "data/manifests/",
+    "models/checkpoints/"
+  ],
+  "exclude_strict": [
+    ".env",
+    ".env.*",
+    ".venv/",
+    ".venv_old_mulla_py313/",
+    "node_modules/",
+    "dist/",
+    "src/",
+    "server.ts",
+    "results/nexustwin.db",
+    "results/nexustwin.db.bak_*",
+    "data/US-101-LosAngeles-CA/",
+    "data/METR-LA.csv",
+    "data/pems_bay_processed.npz",
+    ".doc_backup_20261213/",
+    ".gmp_cache/",
+    ".pytest_cache/",
+    ".git/"
+  ],
+  "external_reference": {
+    "pems_bay_zenodo": "https://zenodo.org/records/4264445/files/pems-bay.h5?download=1",
+    "local_download_script": "scripts/download_pems_bay.py"
+  },
+  "missing_checkpoints_to_train_in_cloud": [
+    "models/checkpoints/marl_grid_gnn.pt",
+    "models/checkpoints/marl_grid_mappo.pt",
+    "results/marl_grid_training_history.json"
+  ]
+}

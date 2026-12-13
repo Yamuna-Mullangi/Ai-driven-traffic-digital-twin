@@ -1,0 +1,82 @@
+{
+  "generated_at_utc": "2026-11-28T18:17:27.532421+00:00",
+  "num_nodes": 325,
+  "radius_km": 8.0,
+  "sigma_km": 4.0,
+  "directed_edges_excl_self": 37362,
+  "undirected_edges_excl_self": 18681,
+  "graph_density": 0.3548,
+  "connected_components_count": 1,
+  "component_sizes": [
+    325
+  ],
+  "isolated_nodes": 0,
+  "degree_stats": {
+    "min": 44,
+    "median": 115.0,
+    "mean": 114.96,
+    "max": 185
+  },
+  "pairwise_distance_km": {
+    "min_nonzero": 0.0033,
+    "median": 10.3346,
+    "mean": 10.5693,
+    "max": 26.6293
+  },
+  "threshold_sweep": [
+    {
+      "radius_km": 2.0,
+      "undirected_edges": 2322,
+      "directed_edges_excl_self": 4644,
+      "connected_components": 4,
+      "largest_component_nodes": 284,
+      "isolated_nodes": 0,
+      "avg_degree": 14.29
+    },
+    {
+      "radius_km": 4.0,
+      "undirected_edges": 6222,
+      "directed_edges_excl_self": 12444,
+      "connected_components": 1,
+      "largest_component_nodes": 325,
+      "isolated_nodes": 0,
+      "avg_degree": 38.29
+    },
+    {
+      "radius_km": 6.0,
+      "undirected_edges": 11980,
+      "directed_edges_excl_self": 23960,
+      "connected_components": 1,
+      "largest_component_nodes": 325,
+      "isolated_nodes": 0,
+      "avg_degree": 73.72
+    },
+    {
+      "radius_km": 8.0,
+      "undirected_edges": 18681,
+      "directed_edges_excl_self": 37362,
+      "connected_components": 1,
+      "largest_component_nodes": 325,
+      "isolated_nodes": 0,
+      "avg_degree": 114.96
+    },
+    {
+      "radius_km": 10.0,
+      "undirected_edges": 25386,
+      "directed_edges_excl_self": 50772,
+      "connected_components": 1,
+      "largest_component_nodes": 325,
+      "isolated_nodes": 0,
+      "avg_degree": 156.22
+    },
+    {
+      "radius_km": 12.0,
+      "undirected_edges": 31456,
+      "directed_edges_excl_self": 62912,
+      "connected_components": 1,
+      "largest_component_nodes": 325,
+      "isolated_nodes": 0,
+      "avg_degree": 193.58
+    }
+  ]
+}

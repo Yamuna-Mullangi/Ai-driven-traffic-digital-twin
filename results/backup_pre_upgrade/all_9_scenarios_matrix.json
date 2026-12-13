@@ -1,0 +1,83 @@
+[
+  {
+    "scenario": "1. Normal Traffic",
+    "weather": "clear",
+    "fixedWait": 5.41,
+    "proposedWait": 1.77,
+    "fixedCo2": 3.089,
+    "proposedCo2": 3.119,
+    "evDelayProposed": 0
+  },
+  {
+    "scenario": "2. Peak Traffic",
+    "weather": "clear",
+    "fixedWait": 4.27,
+    "proposedWait": 2.1,
+    "fixedCo2": 4.531,
+    "proposedCo2": 4.746,
+    "evDelayProposed": 0
+  },
+  {
+    "scenario": "3. Low Traffic",
+    "weather": "clear",
+    "fixedWait": 5.71,
+    "proposedWait": 2.08,
+    "fixedCo2": 2.326,
+    "proposedCo2": 2.189,
+    "evDelayProposed": 0
+  },
+  {
+    "scenario": "4. Rain",
+    "weather": "rain",
+    "fixedWait": 5.13,
+    "proposedWait": 1.79,
+    "fixedCo2": 2.692,
+    "proposedCo2": 2.69,
+    "evDelayProposed": 0
+  },
+  {
+    "scenario": "5. Fog",
+    "weather": "fog",
+    "fixedWait": 4.62,
+    "proposedWait": 1.71,
+    "fixedCo2": 2.193,
+    "proposedCo2": 2.148,
+    "evDelayProposed": 0
+  },
+  {
+    "scenario": "6. Emergency Vehicle",
+    "weather": "clear",
+    "fixedWait": 5.34,
+    "proposedWait": 1.61,
+    "fixedCo2": 3.316,
+    "proposedCo2": 3.428,
+    "evDelayProposed": 0
+  },
+  {
+    "scenario": "7. Peak + Rain",
+    "weather": "rain",
+    "fixedWait": 4.39,
+    "proposedWait": 2.28,
+    "fixedCo2": 3.691,
+    "proposedCo2": 3.774,
+    "evDelayProposed": 0
+  },
+  {
+    "scenario": "8. Peak + Emergency",
+    "weather": "clear",
+    "fixedWait": 4.48,
+    "proposedWait": 1.85,
+    "fixedCo2": 4.426,
+    "proposedCo2": 4.702,
+    "evDelayProposed": 0
+  },
+  {
+    "scenario": "9. Rain + Emergency",
+    "weather": "rain",
+    "fixedWait": 5.13,
+    "proposedWait": 1.91,
+    "fixedCo2": 2.904,
+    "proposedCo2": 2.986,
+    "evDelayProposed": 0
+  }
+]

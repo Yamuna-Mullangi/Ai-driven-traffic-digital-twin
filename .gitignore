@@ -1,0 +1,54 @@
+# Node / Frontend
+node_modules/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Python / Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local Databases & Logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+sumo/*.log
+
+# Environment & Secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# OS / IDE Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local Backups, Tool Caches & Cloud Bundles
+.venv_old_mulla_py313/
+.doc_backup_20261213/
+.gmp_cache/
+results/*.bak_*
+nexustwin_its_cloud_bundle.zip
+
+# Markdown Documentation (excluded per repository policy)
+*.md
+
+# Large Datasets (> 45 MB / > 100 MB GitHub limit; regenerate or download via scripts/)
+data/US-101-LosAngeles-CA/
+data/METR-LA.csv
+data/PEMS-BAY.csv
+data/pems_bay_processed.npz
+data/processed/pems_bay_lstm_windows.npz
+data/processed/pems_bay_train_norm.npy
+data/processed/phase1_pems_bay_splits.npz

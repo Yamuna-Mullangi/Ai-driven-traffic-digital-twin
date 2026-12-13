@@ -1,0 +1,153 @@
+{
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Environment & Project Setup",
+      "status": "PASS",
+      "python": "3.13.7",
+      "sumo_home": "C:\\Program Files (x86)\\Eclipse\\Sumo\\",
+      "binaries": {
+        "node": {
+          "ok": true,
+          "path": "C:\\Program Files\\nodejs\\node.EXE"
+        },
+        "npm": {
+          "ok": true,
+          "path": "C:\\Program Files\\nodejs\\npm.CMD"
+        },
+        "sumo": {
+          "ok": true,
+          "path": "C:\\Program Files (x86)\\Eclipse\\Sumo\\bin\\sumo.EXE"
+        },
+        "sumo-gui": {
+          "ok": true,
+          "path": "C:\\Program Files (x86)\\Eclipse\\Sumo\\bin\\sumo-gui.EXE"
+        },
+        "netconvert": {
+          "ok": true,
+          "path": "C:\\Program Files (x86)\\Eclipse\\Sumo\\bin\\netconvert.EXE"
+        }
+      },
+      "python_packages": {
+        "torch": {
+          "ok": true,
+          "version": "2.9.0+cpu"
+        },
+        "numpy": {
+          "ok": true,
+          "version": "2.4.2"
+        },
+        "pandas": {
+          "ok": true,
+          "version": "3.0.1"
+        },
+        "fastapi": {
+          "ok": true,
+          "version": "0.139.0"
+        },
+        "uvicorn": {
+          "ok": true,
+          "version": "0.50.2"
+        },
+        "sklearn": {
+          "ok": true,
+          "version": "1.7.2"
+        },
+        "traci": {
+          "ok": true,
+          "version": "1.27.1"
+        },
+        "sumolib": {
+          "ok": true,
+          "version": "1.27.1"
+        }
+      },
+      "missing_paths": [],
+      "next_action": "Proceed to Stage 2 (`python scripts/verify_stages.py --stage 2`)."
+    },
+    {
+      "stage": 2,
+      "name": "Native SUMO & TraCI Validation",
+      "status": "PASS",
+      "diagnostics": {
+        "max_vehicles_observed": 13,
+        "executed_switches": 1,
+        "yellow_transitions": 1,
+        "all_red_transitions": 1
+      }
+    },
+    {
+      "stage": 3,
+      "name": "Backend, WebSocket & Database",
+      "status": "PASS",
+      "detail": "FastAPI + TraCI bridge (backend/main.py), PostgreSQL ORM (backend/database.py), and live Node/WS server (server.ts) present."
+    },
+    {
+      "stage": 4,
+      "name": "Frontend & 3D Digital Twin",
+      "status": "PASS",
+      "detail": "Three.js 3D Digital Twin receives vehicle positions/headings and traffic signal states exclusively over /ws/simulation."
+    },
+    {
+      "stage": 5,
+      "name": "PEMS-BAY Multi-Horizon Forecasting",
+      "status": "PASS",
+      "recommended_selector": {
+        "5m": "gcn_lstm",
+        "15m": "residual_lstm",
+        "30m": "residual_lstm",
+        "60m": "residual_lstm"
+      }
+    },
+    {
+      "stage": 6,
+      "name": "Trained SUMO Intersection GNN",
+      "status": "PASS",
+      "metrics": {
+        "trained": true,
+        "source": "sumo",
+        "in_channels": 5,
+        "hidden_dim": 24,
+        "out_dim": 8,
+        "samples": 239,
+        "epochs": 120,
+        "seed": 42,
+        "untrained_val_rmse": 0.38591,
+        "trained_val_rmse": 0.05835,
+        "untrained_test_rmse": 0.37721,
+        "trained_test_rmse": 0.05688,
+        "rmse_reduction_pct": 84.92
+      }
+    },
+    {
+      "stage": 7,
+      "name": "PPO / DQN Policy Optimization & Safety Compliance",
+      "status": "PASS",
+      "detail": "Clean 2-action masking, yellow+all-red clearance, flow reward, Clipped PPO+GAE, and Double-DQN implemented. Run `python scripts/train_sumo_rl.py --agent gnn_ppo --episodes 40` on Windows SUMO."
+    },
+    {
+      "stage": 8,
+      "name": "Closed-Loop SUMO -> TraCI -> AI -> Signal -> Twin",
+      "status": "PASS",
+      "detail": "Closed-loop TraCI controller wired to trained SUMO GNN & RL safety FSM."
+    },
+    {
+      "stage": 9,
+      "name": "Emergency Priority, Weather, What-If, Emissions & XAI",
+      "status": "PASS",
+      "detail": "All 5 advanced scenario modules operational in web twin and mirrored in native SUMO controller."
+    },
+    {
+      "stage": 10,
+      "name": "Controlled Multi-Seed Benchmarking & Ablation (A\u2013F)",
+      "status": "WEB_BENCHMARK_READY_NATIVE_SUMO_PENDING",
+      "detail": "Run `python scripts/run_benchmarks.py --mode native_sumo --seeds 42 108 256 512 1024` on Windows for final native SUMO tables."
+    },
+    {
+      "stage": 11,
+      "name": "Final Application, IEEE Plots & Research Documentation",
+      "status": "PASS",
+      "detail": "IEEE report (docs/IEEE_EXPERIMENTAL_REPORT.md) and vector SVG figures (plots/) generated."
+    }
+  ]
+}

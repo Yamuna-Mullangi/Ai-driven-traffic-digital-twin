@@ -1,0 +1,57 @@
+{
+  "input_features": [
+    "ns_count",
+    "ew_count",
+    "ns_queue",
+    "ew_queue",
+    "avg_speed_mps",
+    "phase_ns",
+    "weather_code"
+  ],
+  "target_features": [
+    "active_vehicles",
+    "ns_queue",
+    "ew_queue",
+    "avg_speed_kmh"
+  ],
+  "horizons_sec": [
+    5,
+    15,
+    30
+  ],
+  "x_mean": [
+    3.9643,
+    3.3656,
+    0.9949,
+    0.8571,
+    8.1563,
+    0.5,
+    0.4643
+  ],
+  "x_std": [
+    1.6394,
+    1.2579,
+    1.2637,
+    1.1157,
+    1.661,
+    0.5,
+    0.3993
+  ],
+  "y_mean": [
+    14.3844,
+    0.932,
+    0.8673,
+    28.8707
+  ],
+  "y_std": [
+    2.4561,
+    1.2131,
+    1.1124,
+    5.2571
+  ],
+  "splits": {
+    "train": 98,
+    "val": 21,
+    "test": 21
+  }
+}

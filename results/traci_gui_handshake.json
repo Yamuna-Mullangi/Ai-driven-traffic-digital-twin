@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-11-25T06:49:28.561819+00:00",
+  "platform": "linux",
+  "sumo_home": null,
+  "binary_requested": "sumo-gui",
+  "binary_resolved": null,
+  "traci_connected": false,
+  "traci_version": null,
+  "tls_ids": [],
+  "steps_executed": 0,
+  "max_vehicles_observed": 0,
+  "signal_phase_switched": false,
+  "yellow_clearance_verified": false,
+  "status": "FAIL",
+  "error": "'sumo-gui' executable not found in PATH or SUMO_HOME (None). Install Eclipse SUMO and verify SUMO_HOME points to the installed root folder."
+}

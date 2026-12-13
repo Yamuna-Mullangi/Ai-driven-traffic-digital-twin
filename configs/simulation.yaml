@@ -1,0 +1,48 @@
+project:
+  name: "AI-Driven Digital Twin for Predictive and Adaptive Traffic Signal Optimization"
+  seeds: [42, 108, 256, 512, 1024]
+
+sumo:
+  config_file: "sumo/intersection.sumocfg"
+  net_file: "sumo/intersection.net.xml"
+  route_file: "sumo/intersection.rou.xml"
+  step_length_sec: 0.1
+  tls_id: "J0"
+  yellow_duration_sec: 3.5
+  min_green_sec: 10.0
+  max_green_sec: 52.0
+
+lstm:
+  input_dim: 6
+  hidden_dim: 64
+  num_layers: 2
+  sequence_length: 12
+  horizons_min: [1, 3, 5, 10]
+  split_chronological:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  learning_rate: 0.001
+  epochs: 50
+
+gnn:
+  node_features: 5
+  edge_features: 4
+  hidden_dim: 32
+  embedding_dim: 16
+  num_layers: 2
+
+rl:
+  gamma: 0.95
+  clip_epsilon: 0.2
+  lr_actor: 0.0003
+  lr_critic: 0.001
+  reward_weights:
+    waiting_time: -0.06
+    queue_length: -0.14
+    throughput: 1.80
+    co2_emission: -0.012
+    emergency_delay: -3.50
+
+database:
+  postgres_url_env: "DATABASE_URL"

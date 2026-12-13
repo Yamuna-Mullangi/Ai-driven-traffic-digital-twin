@@ -1,0 +1,1117 @@
+{
+  "training_seed": 42,
+  "unseen_eval_seeds": [
+    1001,
+    2002,
+    3003,
+    4004
+  ],
+  "agent_configs": {
+    "dqn": {
+      "agent": "dqn",
+      "state_dim": 7,
+      "episodes": 36,
+      "episode_sec": 150,
+      "decision_interval_sec": 5.0,
+      "seed": 42,
+      "best_episode": 30,
+      "use_lstm": false,
+      "use_gnn": false,
+      "use_weather": false,
+      "use_emergency": false,
+      "config": {
+        "algo": "Double-DQN",
+        "lr": 0.001,
+        "gamma": 0.96,
+        "buffer_size": 12000,
+        "batch_size": 64,
+        "target_sync_every": 60,
+        "epsilon_start": 1.0,
+        "epsilon_end": 0.05
+      }
+    },
+    "ppo": {
+      "agent": "ppo",
+      "state_dim": 7,
+      "episodes": 36,
+      "episode_sec": 150,
+      "decision_interval_sec": 5.0,
+      "seed": 42,
+      "best_episode": 18,
+      "use_lstm": false,
+      "use_gnn": false,
+      "use_weather": false,
+      "use_emergency": false,
+      "config": {
+        "algo": "Clipped-PPO+GAE",
+        "lr": 0.001,
+        "gamma": 0.96,
+        "gae_lambda": 0.95,
+        "clip_eps": 0.2,
+        "entropy_coef": 0.025,
+        "ppo_epochs": 6,
+        "batch_size": 32,
+        "rollout_episodes": 2
+      }
+    },
+    "lstm_ppo": {
+      "agent": "lstm_ppo",
+      "state_dim": 11,
+      "episodes": 36,
+      "episode_sec": 150,
+      "decision_interval_sec": 5.0,
+      "seed": 42,
+      "best_episode": 18,
+      "use_lstm": true,
+      "use_gnn": false,
+      "use_weather": false,
+      "use_emergency": false,
+      "config": {
+        "algo": "Clipped-PPO+GAE",
+        "lr": 0.001,
+        "gamma": 0.96,
+        "gae_lambda": 0.95,
+        "clip_eps": 0.2,
+        "entropy_coef": 0.025,
+        "ppo_epochs": 6,
+        "batch_size": 32,
+        "rollout_episodes": 2
+      }
+    },
+    "gnn_ppo": {
+      "agent": "gnn_ppo",
+      "state_dim": 11,
+      "episodes": 36,
+      "episode_sec": 150,
+      "decision_interval_sec": 5.0,
+      "seed": 42,
+      "best_episode": 18,
+      "use_lstm": false,
+      "use_gnn": true,
+      "use_weather": false,
+      "use_emergency": false,
+      "config": {
+        "algo": "Clipped-PPO+GAE",
+        "lr": 0.001,
+        "gamma": 0.96,
+        "gae_lambda": 0.95,
+        "clip_eps": 0.2,
+        "entropy_coef": 0.025,
+        "ppo_epochs": 6,
+        "batch_size": 32,
+        "rollout_episodes": 2
+      }
+    },
+    "lstm_gnn_ppo": {
+      "agent": "lstm_gnn_ppo",
+      "state_dim": 15,
+      "episodes": 36,
+      "episode_sec": 150,
+      "decision_interval_sec": 5.0,
+      "seed": 42,
+      "best_episode": 21,
+      "use_lstm": true,
+      "use_gnn": true,
+      "use_weather": false,
+      "use_emergency": false,
+      "config": {
+        "algo": "Clipped-PPO+GAE",
+        "lr": 0.001,
+        "gamma": 0.96,
+        "gae_lambda": 0.95,
+        "clip_eps": 0.2,
+        "entropy_coef": 0.025,
+        "ppo_epochs": 6,
+        "batch_size": 32,
+        "rollout_episodes": 2
+      }
+    },
+    "full_ppo": {
+      "agent": "full_ppo",
+      "state_dim": 18,
+      "episodes": 36,
+      "episode_sec": 150,
+      "decision_interval_sec": 5.0,
+      "seed": 42,
+      "best_episode": 22,
+      "use_lstm": true,
+      "use_gnn": true,
+      "use_weather": true,
+      "use_emergency": true,
+      "config": {
+        "algo": "Clipped-PPO+GAE",
+        "lr": 0.001,
+        "gamma": 0.96,
+        "gae_lambda": 0.95,
+        "clip_eps": 0.2,
+        "entropy_coef": 0.025,
+        "ppo_epochs": 6,
+        "batch_size": 32,
+        "rollout_episodes": 2
+      }
+    }
+  },
+  "action_validity_and_latency": {
+    "ppo_masked_actions_all_zero": true,
+    "dqn_masked_actions_all_zero": true,
+    "live_sumo_early_switch_blocked_count": 1,
+    "live_sumo_phase_after_blocked_switch": "NS_GREEN",
+    "live_sumo_can_switch_at_10s": true,
+    "live_sumo_phase_after_valid_switch": "EW_GREEN",
+    "live_sumo_yellow_transitions": 1,
+    "live_sumo_all_red_transitions": 1,
+    "inference_latency_ms": {
+      "dqn": {
+        "mean_ms": 0.0692,
+        "p95_ms": 0.1097,
+        "max_ms": 0.8639
+      },
+      "ppo": {
+        "mean_ms": 0.296,
+        "p95_ms": 0.5121,
+        "max_ms": 0.6782
+      },
+      "full_ppo": {
+        "mean_ms": 0.2323,
+        "p95_ms": 0.3342,
+        "max_ms": 1.6433
+      }
+    }
+  },
+  "unseen_seeds_evaluation": {
+    "unseen_rain": {
+      "fixed_time": {
+        "avg_wait_sec": {
+          "mean": 2.6677,
+          "std": 0.08
+        },
+        "avg_queue": {
+          "mean": 5.1215,
+          "std": 0.1131
+        },
+        "throughput": {
+          "mean": 78.25,
+          "std": 0.5
+        },
+        "avg_speed_kmh": {
+          "mean": 23.4127,
+          "std": 0.1384
+        },
+        "co2_kg": {
+          "mean": 9.22,
+          "std": 0.1124
+        },
+        "ev_delay_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "switch_freq_per_min": {
+          "mean": 1.667,
+          "std": 0.0
+        },
+        "per_seed": [
+          {
+            "seed": 1001.0,
+            "avg_wait_sec": 2.594,
+            "avg_queue": 5.0428,
+            "avg_travel_time_sec": 35.17,
+            "throughput": 78.0,
+            "avg_speed_kmh": 23.3949,
+            "co2_kg": 9.1098,
+            "fuel_l": 3.921,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 1.667,
+            "inference_ms": 0.0549,
+            "executed_switches": 5.0,
+            "yellow_transitions": 5.0
+          },
+          {
+            "seed": 2002.0,
+            "avg_wait_sec": 2.771,
+            "avg_queue": 5.2867,
+            "avg_travel_time_sec": 35.39,
+            "throughput": 79.0,
+            "avg_speed_kmh": 23.3381,
+            "co2_kg": 9.3634,
+            "fuel_l": 4.03,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 1.667,
+            "inference_ms": 0.0567,
+            "executed_switches": 5.0,
+            "yellow_transitions": 5.0
+          },
+          {
+            "seed": 3003.0,
+            "avg_wait_sec": 2.6165,
+            "avg_queue": 5.0544,
+            "avg_travel_time_sec": 35.46,
+            "throughput": 78.0,
+            "avg_speed_kmh": 23.3052,
+            "co2_kg": 9.2515,
+            "fuel_l": 3.9818,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 1.667,
+            "inference_ms": 0.0573,
+            "executed_switches": 5.0,
+            "yellow_transitions": 5.0
+          },
+          {
+            "seed": 4004.0,
+            "avg_wait_sec": 2.6892,
+            "avg_queue": 5.1022,
+            "avg_travel_time_sec": 34.97,
+            "throughput": 78.0,
+            "avg_speed_kmh": 23.6127,
+            "co2_kg": 9.1553,
+            "fuel_l": 3.9405,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 1.667,
+            "inference_ms": 0.0539,
+            "executed_switches": 5.0,
+            "yellow_transitions": 5.0
+          }
+        ]
+      },
+      "actuated": {
+        "avg_wait_sec": {
+          "mean": 0.6631,
+          "std": 0.0215
+        },
+        "avg_queue": {
+          "mean": 2.4368,
+          "std": 0.0633
+        },
+        "throughput": {
+          "mean": 82.0,
+          "std": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 28.0211,
+          "std": 0.275
+        },
+        "co2_kg": {
+          "mean": 8.1936,
+          "std": 0.063
+        },
+        "ev_delay_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "switch_freq_per_min": {
+          "mean": 3.667,
+          "std": 0.0
+        },
+        "per_seed": [
+          {
+            "seed": 1001.0,
+            "avg_wait_sec": 0.6416,
+            "avg_queue": 2.3517,
+            "avg_travel_time_sec": 30.1,
+            "throughput": 82.0,
+            "avg_speed_kmh": 28.1734,
+            "co2_kg": 8.1468,
+            "fuel_l": 3.5064,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 3.667,
+            "inference_ms": 0.129,
+            "executed_switches": 11.0,
+            "yellow_transitions": 11.0
+          },
+          {
+            "seed": 2002.0,
+            "avg_wait_sec": 0.6844,
+            "avg_queue": 2.4722,
+            "avg_travel_time_sec": 30.42,
+            "throughput": 82.0,
+            "avg_speed_kmh": 28.1199,
+            "co2_kg": 8.2261,
+            "fuel_l": 3.5407,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 3.667,
+            "inference_ms": 0.1285,
+            "executed_switches": 11.0,
+            "yellow_transitions": 11.0
+          },
+          {
+            "seed": 3003.0,
+            "avg_wait_sec": 0.6784,
+            "avg_queue": 2.4956,
+            "avg_travel_time_sec": 30.99,
+            "throughput": 82.0,
+            "avg_speed_kmh": 27.6106,
+            "co2_kg": 8.2661,
+            "fuel_l": 3.558,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 3.667,
+            "inference_ms": 0.1181,
+            "executed_switches": 11.0,
+            "yellow_transitions": 11.0
+          },
+          {
+            "seed": 4004.0,
+            "avg_wait_sec": 0.6478,
+            "avg_queue": 2.4278,
+            "avg_travel_time_sec": 30.34,
+            "throughput": 82.0,
+            "avg_speed_kmh": 28.1803,
+            "co2_kg": 8.1353,
+            "fuel_l": 3.5017,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 3.667,
+            "inference_ms": 0.1311,
+            "executed_switches": 11.0,
+            "yellow_transitions": 11.0
+          }
+        ]
+      },
+      "dqn": {
+        "avg_wait_sec": {
+          "mean": 0.6945,
+          "std": 0.0594
+        },
+        "avg_queue": {
+          "mean": 2.5515,
+          "std": 0.1523
+        },
+        "throughput": {
+          "mean": 83.25,
+          "std": 0.9574
+        },
+        "avg_speed_kmh": {
+          "mean": 27.7623,
+          "std": 0.5956
+        },
+        "co2_kg": {
+          "mean": 8.4398,
+          "std": 0.2018
+        },
+        "ev_delay_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0
+        },
+        "per_seed": [
+          {
+            "seed": 1001.0,
+            "avg_wait_sec": 0.7724,
+            "avg_queue": 2.7089,
+            "avg_travel_time_sec": 31.48,
+            "throughput": 84.0,
+            "avg_speed_kmh": 27.2285,
+            "co2_kg": 8.5418,
+            "fuel_l": 3.6758,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.2522,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 2002.0,
+            "avg_wait_sec": 0.6774,
+            "avg_queue": 2.4989,
+            "avg_travel_time_sec": 30.62,
+            "throughput": 83.0,
+            "avg_speed_kmh": 28.1428,
+            "co2_kg": 8.3348,
+            "fuel_l": 3.5869,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.2535,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 3003.0,
+            "avg_wait_sec": 0.6985,
+            "avg_queue": 2.6344,
+            "avg_travel_time_sec": 31.48,
+            "throughput": 82.0,
+            "avg_speed_kmh": 27.2808,
+            "co2_kg": 8.6658,
+            "fuel_l": 3.7285,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.2675,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 4004.0,
+            "avg_wait_sec": 0.6296,
+            "avg_queue": 2.3639,
+            "avg_travel_time_sec": 30.41,
+            "throughput": 84.0,
+            "avg_speed_kmh": 28.3969,
+            "co2_kg": 8.217,
+            "fuel_l": 3.5361,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.2747,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          }
+        ]
+      },
+      "ppo": {
+        "avg_wait_sec": {
+          "mean": 0.6945,
+          "std": 0.0594
+        },
+        "avg_queue": {
+          "mean": 2.5515,
+          "std": 0.1523
+        },
+        "throughput": {
+          "mean": 83.25,
+          "std": 0.9574
+        },
+        "avg_speed_kmh": {
+          "mean": 27.7623,
+          "std": 0.5956
+        },
+        "co2_kg": {
+          "mean": 8.4398,
+          "std": 0.2018
+        },
+        "ev_delay_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0
+        },
+        "per_seed": [
+          {
+            "seed": 1001.0,
+            "avg_wait_sec": 0.7724,
+            "avg_queue": 2.7089,
+            "avg_travel_time_sec": 31.48,
+            "throughput": 84.0,
+            "avg_speed_kmh": 27.2285,
+            "co2_kg": 8.5418,
+            "fuel_l": 3.6758,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8517,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 2002.0,
+            "avg_wait_sec": 0.6774,
+            "avg_queue": 2.4989,
+            "avg_travel_time_sec": 30.62,
+            "throughput": 83.0,
+            "avg_speed_kmh": 28.1428,
+            "co2_kg": 8.3348,
+            "fuel_l": 3.5869,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8751,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 3003.0,
+            "avg_wait_sec": 0.6985,
+            "avg_queue": 2.6344,
+            "avg_travel_time_sec": 31.48,
+            "throughput": 82.0,
+            "avg_speed_kmh": 27.2808,
+            "co2_kg": 8.6658,
+            "fuel_l": 3.7285,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8175,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 4004.0,
+            "avg_wait_sec": 0.6296,
+            "avg_queue": 2.3639,
+            "avg_travel_time_sec": 30.41,
+            "throughput": 84.0,
+            "avg_speed_kmh": 28.3969,
+            "co2_kg": 8.217,
+            "fuel_l": 3.5361,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8003,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          }
+        ]
+      },
+      "full_ppo": {
+        "avg_wait_sec": {
+          "mean": 0.6945,
+          "std": 0.0594
+        },
+        "avg_queue": {
+          "mean": 2.5515,
+          "std": 0.1523
+        },
+        "throughput": {
+          "mean": 83.25,
+          "std": 0.9574
+        },
+        "avg_speed_kmh": {
+          "mean": 27.7623,
+          "std": 0.5956
+        },
+        "co2_kg": {
+          "mean": 8.4398,
+          "std": 0.2018
+        },
+        "ev_delay_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0
+        },
+        "per_seed": [
+          {
+            "seed": 1001.0,
+            "avg_wait_sec": 0.7724,
+            "avg_queue": 2.7089,
+            "avg_travel_time_sec": 31.48,
+            "throughput": 84.0,
+            "avg_speed_kmh": 27.2285,
+            "co2_kg": 8.5418,
+            "fuel_l": 3.6758,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8508,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 2002.0,
+            "avg_wait_sec": 0.6774,
+            "avg_queue": 2.4989,
+            "avg_travel_time_sec": 30.62,
+            "throughput": 83.0,
+            "avg_speed_kmh": 28.1428,
+            "co2_kg": 8.3348,
+            "fuel_l": 3.5869,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8227,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 3003.0,
+            "avg_wait_sec": 0.6985,
+            "avg_queue": 2.6344,
+            "avg_travel_time_sec": 31.48,
+            "throughput": 82.0,
+            "avg_speed_kmh": 27.2808,
+            "co2_kg": 8.6658,
+            "fuel_l": 3.7285,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8207,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 4004.0,
+            "avg_wait_sec": 0.6296,
+            "avg_queue": 2.3639,
+            "avg_travel_time_sec": 30.41,
+            "throughput": 84.0,
+            "avg_speed_kmh": 28.3969,
+            "co2_kg": 8.217,
+            "fuel_l": 3.5361,
+            "ev_delay_sec": 0.0,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8749,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          }
+        ]
+      }
+    },
+    "unseen_peak_emergency": {
+      "fixed_time": {
+        "avg_wait_sec": {
+          "mean": 2.9805,
+          "std": 0.1059
+        },
+        "avg_queue": {
+          "mean": 5.8012,
+          "std": 0.2148
+        },
+        "throughput": {
+          "mean": 98.75,
+          "std": 0.5
+        },
+        "avg_speed_kmh": {
+          "mean": 27.9806,
+          "std": 0.4537
+        },
+        "co2_kg": {
+          "mean": 9.2797,
+          "std": 0.1242
+        },
+        "ev_delay_sec": {
+          "mean": 30.675,
+          "std": 0.05
+        },
+        "switch_freq_per_min": {
+          "mean": 1.667,
+          "std": 0.0
+        },
+        "per_seed": [
+          {
+            "seed": 1001.0,
+            "avg_wait_sec": 3.136,
+            "avg_queue": 6.1233,
+            "avg_travel_time_sec": 30.23,
+            "throughput": 99.0,
+            "avg_speed_kmh": 27.3138,
+            "co2_kg": 9.4651,
+            "fuel_l": 4.0742,
+            "ev_delay_sec": 30.7,
+            "switch_freq_per_min": 1.667,
+            "inference_ms": 0.0656,
+            "executed_switches": 5.0,
+            "yellow_transitions": 5.0
+          },
+          {
+            "seed": 2002.0,
+            "avg_wait_sec": 2.9425,
+            "avg_queue": 5.7022,
+            "avg_travel_time_sec": 29.18,
+            "throughput": 99.0,
+            "avg_speed_kmh": 28.2404,
+            "co2_kg": 9.2302,
+            "fuel_l": 3.973,
+            "ev_delay_sec": 30.6,
+            "switch_freq_per_min": 1.667,
+            "inference_ms": 0.0621,
+            "executed_switches": 5.0,
+            "yellow_transitions": 5.0
+          },
+          {
+            "seed": 3003.0,
+            "avg_wait_sec": 2.8984,
+            "avg_queue": 5.6922,
+            "avg_travel_time_sec": 29.3,
+            "throughput": 99.0,
+            "avg_speed_kmh": 28.0775,
+            "co2_kg": 9.2013,
+            "fuel_l": 3.9605,
+            "ev_delay_sec": 30.7,
+            "switch_freq_per_min": 1.667,
+            "inference_ms": 0.0624,
+            "executed_switches": 5.0,
+            "yellow_transitions": 5.0
+          },
+          {
+            "seed": 4004.0,
+            "avg_wait_sec": 2.9449,
+            "avg_queue": 5.6872,
+            "avg_travel_time_sec": 29.18,
+            "throughput": 98.0,
+            "avg_speed_kmh": 28.2905,
+            "co2_kg": 9.2223,
+            "fuel_l": 3.9695,
+            "ev_delay_sec": 30.7,
+            "switch_freq_per_min": 1.667,
+            "inference_ms": 0.0648,
+            "executed_switches": 5.0,
+            "yellow_transitions": 5.0
+          }
+        ]
+      },
+      "actuated": {
+        "avg_wait_sec": {
+          "mean": 0.7348,
+          "std": 0.0308
+        },
+        "avg_queue": {
+          "mean": 2.8834,
+          "std": 0.0986
+        },
+        "throughput": {
+          "mean": 103.5,
+          "std": 0.5774
+        },
+        "avg_speed_kmh": {
+          "mean": 33.3208,
+          "std": 0.3225
+        },
+        "co2_kg": {
+          "mean": 8.2674,
+          "std": 0.0586
+        },
+        "ev_delay_sec": {
+          "mean": 0.575,
+          "std": 0.05
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0
+        },
+        "per_seed": [
+          {
+            "seed": 1001.0,
+            "avg_wait_sec": 0.7569,
+            "avg_queue": 2.9706,
+            "avg_travel_time_sec": 25.51,
+            "throughput": 103.0,
+            "avg_speed_kmh": 32.9429,
+            "co2_kg": 8.3444,
+            "fuel_l": 3.5916,
+            "ev_delay_sec": 0.5,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.1462,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 2002.0,
+            "avg_wait_sec": 0.7605,
+            "avg_queue": 2.9661,
+            "avg_travel_time_sec": 25.4,
+            "throughput": 103.0,
+            "avg_speed_kmh": 33.183,
+            "co2_kg": 8.2702,
+            "fuel_l": 3.5598,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.1348,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 3003.0,
+            "avg_wait_sec": 0.6942,
+            "avg_queue": 2.7867,
+            "avg_travel_time_sec": 25.33,
+            "throughput": 104.0,
+            "avg_speed_kmh": 33.4854,
+            "co2_kg": 8.2031,
+            "fuel_l": 3.5308,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.1365,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 4004.0,
+            "avg_wait_sec": 0.7275,
+            "avg_queue": 2.81,
+            "avg_travel_time_sec": 25.15,
+            "throughput": 104.0,
+            "avg_speed_kmh": 33.6717,
+            "co2_kg": 8.252,
+            "fuel_l": 3.5519,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.1341,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          }
+        ]
+      },
+      "dqn": {
+        "avg_wait_sec": {
+          "mean": 0.7348,
+          "std": 0.0308
+        },
+        "avg_queue": {
+          "mean": 2.8834,
+          "std": 0.0986
+        },
+        "throughput": {
+          "mean": 103.5,
+          "std": 0.5774
+        },
+        "avg_speed_kmh": {
+          "mean": 33.3208,
+          "std": 0.3225
+        },
+        "co2_kg": {
+          "mean": 8.2674,
+          "std": 0.0586
+        },
+        "ev_delay_sec": {
+          "mean": 0.575,
+          "std": 0.05
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0
+        },
+        "per_seed": [
+          {
+            "seed": 1001.0,
+            "avg_wait_sec": 0.7569,
+            "avg_queue": 2.9706,
+            "avg_travel_time_sec": 25.51,
+            "throughput": 103.0,
+            "avg_speed_kmh": 32.9429,
+            "co2_kg": 8.3444,
+            "fuel_l": 3.5916,
+            "ev_delay_sec": 0.5,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.2736,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 2002.0,
+            "avg_wait_sec": 0.7605,
+            "avg_queue": 2.9661,
+            "avg_travel_time_sec": 25.4,
+            "throughput": 103.0,
+            "avg_speed_kmh": 33.183,
+            "co2_kg": 8.2702,
+            "fuel_l": 3.5598,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.248,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 3003.0,
+            "avg_wait_sec": 0.6942,
+            "avg_queue": 2.7867,
+            "avg_travel_time_sec": 25.33,
+            "throughput": 104.0,
+            "avg_speed_kmh": 33.4854,
+            "co2_kg": 8.2031,
+            "fuel_l": 3.5308,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.2599,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 4004.0,
+            "avg_wait_sec": 0.7275,
+            "avg_queue": 2.81,
+            "avg_travel_time_sec": 25.15,
+            "throughput": 104.0,
+            "avg_speed_kmh": 33.6717,
+            "co2_kg": 8.252,
+            "fuel_l": 3.5519,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.2521,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          }
+        ]
+      },
+      "ppo": {
+        "avg_wait_sec": {
+          "mean": 0.7348,
+          "std": 0.0308
+        },
+        "avg_queue": {
+          "mean": 2.8834,
+          "std": 0.0986
+        },
+        "throughput": {
+          "mean": 103.5,
+          "std": 0.5774
+        },
+        "avg_speed_kmh": {
+          "mean": 33.3208,
+          "std": 0.3225
+        },
+        "co2_kg": {
+          "mean": 8.2674,
+          "std": 0.0586
+        },
+        "ev_delay_sec": {
+          "mean": 0.575,
+          "std": 0.05
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0
+        },
+        "per_seed": [
+          {
+            "seed": 1001.0,
+            "avg_wait_sec": 0.7569,
+            "avg_queue": 2.9706,
+            "avg_travel_time_sec": 25.51,
+            "throughput": 103.0,
+            "avg_speed_kmh": 32.9429,
+            "co2_kg": 8.3444,
+            "fuel_l": 3.5916,
+            "ev_delay_sec": 0.5,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8548,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 2002.0,
+            "avg_wait_sec": 0.7605,
+            "avg_queue": 2.9661,
+            "avg_travel_time_sec": 25.4,
+            "throughput": 103.0,
+            "avg_speed_kmh": 33.183,
+            "co2_kg": 8.2702,
+            "fuel_l": 3.5598,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8263,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 3003.0,
+            "avg_wait_sec": 0.6942,
+            "avg_queue": 2.7867,
+            "avg_travel_time_sec": 25.33,
+            "throughput": 104.0,
+            "avg_speed_kmh": 33.4854,
+            "co2_kg": 8.2031,
+            "fuel_l": 3.5308,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8357,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 4004.0,
+            "avg_wait_sec": 0.7275,
+            "avg_queue": 2.81,
+            "avg_travel_time_sec": 25.15,
+            "throughput": 104.0,
+            "avg_speed_kmh": 33.6717,
+            "co2_kg": 8.252,
+            "fuel_l": 3.5519,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8442,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          }
+        ]
+      },
+      "full_ppo": {
+        "avg_wait_sec": {
+          "mean": 0.6784,
+          "std": 0.0454
+        },
+        "avg_queue": {
+          "mean": 2.7579,
+          "std": 0.1486
+        },
+        "throughput": {
+          "mean": 102.25,
+          "std": 0.5
+        },
+        "avg_speed_kmh": {
+          "mean": 33.3105,
+          "std": 0.39
+        },
+        "co2_kg": {
+          "mean": 8.4482,
+          "std": 0.1492
+        },
+        "ev_delay_sec": {
+          "mean": 0.575,
+          "std": 0.05
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0
+        },
+        "per_seed": [
+          {
+            "seed": 1001.0,
+            "avg_wait_sec": 0.6435,
+            "avg_queue": 2.6311,
+            "avg_travel_time_sec": 24.96,
+            "throughput": 102.0,
+            "avg_speed_kmh": 33.5402,
+            "co2_kg": 8.3254,
+            "fuel_l": 3.583,
+            "ev_delay_sec": 0.5,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8246,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 2002.0,
+            "avg_wait_sec": 0.6442,
+            "avg_queue": 2.6439,
+            "avg_travel_time_sec": 25.06,
+            "throughput": 103.0,
+            "avg_speed_kmh": 33.7388,
+            "co2_kg": 8.3647,
+            "fuel_l": 3.5999,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8409,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 3003.0,
+            "avg_wait_sec": 0.6864,
+            "avg_queue": 2.8144,
+            "avg_travel_time_sec": 25.54,
+            "throughput": 102.0,
+            "avg_speed_kmh": 33.0249,
+            "co2_kg": 8.4431,
+            "fuel_l": 3.6338,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.8076,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          },
+          {
+            "seed": 4004.0,
+            "avg_wait_sec": 0.7396,
+            "avg_queue": 2.9422,
+            "avg_travel_time_sec": 25.64,
+            "throughput": 102.0,
+            "avg_speed_kmh": 32.9383,
+            "co2_kg": 8.6596,
+            "fuel_l": 3.7268,
+            "ev_delay_sec": 0.6,
+            "switch_freq_per_min": 4.0,
+            "inference_ms": 0.839,
+            "executed_switches": 12.0,
+            "yellow_transitions": 12.0
+          }
+        ]
+      }
+    }
+  },
+  "plot_files": {
+    "training_curves": {
+      "png": "plots\\phase7_rl_training_curves.png",
+      "svg": "plots\\phase7_rl_training_curves.svg"
+    },
+    "unseen_eval": {
+      "png": "plots\\phase7_unseen_seeds_eval.png",
+      "svg": "plots\\phase7_unseen_seeds_eval.svg"
+    }
+  }
+}

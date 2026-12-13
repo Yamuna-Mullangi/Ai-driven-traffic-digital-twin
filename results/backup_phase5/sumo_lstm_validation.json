@@ -1,0 +1,106 @@
+{
+  "trained": true,
+  "source": "native_sumo_traci",
+  "samples_total": 354,
+  "train_samples": 247,
+  "val_samples": 53,
+  "test_samples": 54,
+  "seq_len": 6,
+  "input_dim": 7,
+  "hidden_dim": 48,
+  "num_layers": 2,
+  "num_horizons": 3,
+  "target_dim": 4,
+  "horizons_sec": [
+    5,
+    15,
+    30
+  ],
+  "seed": 42,
+  "best_val_mse_norm": 0.21236,
+  "test_overall": {
+    "lstm": {
+      "mae": 1.1159,
+      "rmse": 1.8082,
+      "mape": 17.99,
+      "r2": 0.9811
+    },
+    "persistence": {
+      "mae": 1.9415,
+      "rmse": 3.1746,
+      "mape": 48.48,
+      "r2": 0.9418
+    },
+    "ma6": {
+      "mae": 1.7608,
+      "rmse": 2.7595,
+      "mape": 45.14,
+      "r2": 0.956
+    }
+  },
+  "per_horizon_test_metrics": [
+    {
+      "horizon_sec": 5,
+      "lstm": {
+        "mae": 1.0234,
+        "rmse": 1.6144,
+        "mape": 18.21,
+        "r2": 0.9851
+      },
+      "persistence": {
+        "mae": 1.7723,
+        "rmse": 2.5565,
+        "mape": 47.67,
+        "r2": 0.9627
+      },
+      "ma6": {
+        "mae": 1.7196,
+        "rmse": 2.6582,
+        "mape": 44.81,
+        "r2": 0.9597
+      }
+    },
+    {
+      "horizon_sec": 15,
+      "lstm": {
+        "mae": 1.131,
+        "rmse": 1.8624,
+        "mape": 17.09,
+        "r2": 0.98
+      },
+      "persistence": {
+        "mae": 2.4495,
+        "rmse": 3.6248,
+        "mape": 79.0,
+        "r2": 0.9243
+      },
+      "ma6": {
+        "mae": 1.7557,
+        "rmse": 2.788,
+        "mape": 45.31,
+        "r2": 0.9552
+      }
+    },
+    {
+      "horizon_sec": 30,
+      "lstm": {
+        "mae": 1.1934,
+        "rmse": 1.9323,
+        "mape": 18.68,
+        "r2": 0.9781
+      },
+      "persistence": {
+        "mae": 1.6027,
+        "rmse": 3.2496,
+        "mape": 18.77,
+        "r2": 0.9381
+      },
+      "ma6": {
+        "mae": 1.8072,
+        "rmse": 2.8294,
+        "mape": 45.29,
+        "r2": 0.9531
+      }
+    }
+  ]
+}

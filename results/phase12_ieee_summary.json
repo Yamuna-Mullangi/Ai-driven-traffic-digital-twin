@@ -1,0 +1,2243 @@
+{
+  "benchmark_meta": {
+    "engine": "native_sumo_traci",
+    "scenario": "peak_emergency",
+    "seeds": [
+      42,
+      108,
+      256,
+      512,
+      1024,
+      2024,
+      3072,
+      4096,
+      5120,
+      6144,
+      7168,
+      8192
+    ],
+    "n_seeds": 12,
+    "duration_sec": 180
+  },
+  "controllers": [
+    {
+      "strategy": "fixed_time",
+      "label": "1. Fixed-Time (28s)",
+      "waiting_time_sec": {
+        "mean": 3.0254,
+        "std": 0.0663,
+        "ci95": 0.0421
+      },
+      "queue_length": {
+        "mean": 6.0755,
+        "std": 0.1291,
+        "ci95": 0.082
+      },
+      "travel_time_sec": {
+        "mean": 29.525,
+        "std": 0.3379,
+        "ci95": 0.2147
+      },
+      "throughput_veh": {
+        "mean": 101.8333,
+        "std": 0.3892,
+        "ci95": 0.2473
+      },
+      "avg_speed_kmh": {
+        "mean": 27.9081,
+        "std": 0.2574,
+        "ci95": 0.1636
+      },
+      "co2_kg": {
+        "mean": 9.6045,
+        "std": 0.0727,
+        "ci95": 0.0462
+      },
+      "fuel_l": {
+        "mean": 4.1343,
+        "std": 0.0313,
+        "ci95": 0.0199
+      },
+      "ev_delay_sec": {
+        "mean": 30.6583,
+        "std": 0.0515,
+        "ci95": 0.0327
+      },
+      "switch_freq_per_min": {
+        "mean": 1.667,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.0716,
+        "std": 0.0046,
+        "ci95": 0.0029
+      },
+      "vs_fixed_time_wait": {
+        "verdict": "BASELINE"
+      },
+      "vs_actuated_wait": {
+        "verdict": "BASELINE"
+      }
+    },
+    {
+      "strategy": "actuated",
+      "label": "2. Actuated Control",
+      "waiting_time_sec": {
+        "mean": 0.7227,
+        "std": 0.0269,
+        "ci95": 0.0171
+      },
+      "queue_length": {
+        "mean": 2.9526,
+        "std": 0.0819,
+        "ci95": 0.0521
+      },
+      "travel_time_sec": {
+        "mean": 25.4992,
+        "std": 0.2218,
+        "ci95": 0.1409
+      },
+      "throughput_veh": {
+        "mean": 108.25,
+        "std": 0.866,
+        "ci95": 0.5502
+      },
+      "avg_speed_kmh": {
+        "mean": 33.465,
+        "std": 0.2916,
+        "ci95": 0.1852
+      },
+      "co2_kg": {
+        "mean": 8.7181,
+        "std": 0.0415,
+        "ci95": 0.0264
+      },
+      "fuel_l": {
+        "mean": 3.7523,
+        "std": 0.0179,
+        "ci95": 0.0114
+      },
+      "ev_delay_sec": {
+        "mean": 0.5667,
+        "std": 0.0492,
+        "ci95": 0.0313
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.1687,
+        "std": 0.0114,
+        "ci95": 0.0072
+      },
+      "vs_fixed_time_wait": {
+        "n_seeds": 12,
+        "delta_mean": -2.3027,
+        "ci95": 0.0461,
+        "t_stat": -109.9002,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.00049,
+        "cohens_d": -31.7255,
+        "verdict": "IMPROVED"
+      },
+      "vs_actuated_wait": {
+        "verdict": "BASELINE"
+      }
+    },
+    {
+      "strategy": "dqn",
+      "label": "3. DQN",
+      "waiting_time_sec": {
+        "mean": 0.7227,
+        "std": 0.0269,
+        "ci95": 0.0171
+      },
+      "queue_length": {
+        "mean": 2.9526,
+        "std": 0.0819,
+        "ci95": 0.0521
+      },
+      "travel_time_sec": {
+        "mean": 25.4992,
+        "std": 0.2218,
+        "ci95": 0.1409
+      },
+      "throughput_veh": {
+        "mean": 108.25,
+        "std": 0.866,
+        "ci95": 0.5502
+      },
+      "avg_speed_kmh": {
+        "mean": 33.465,
+        "std": 0.2916,
+        "ci95": 0.1852
+      },
+      "co2_kg": {
+        "mean": 8.7181,
+        "std": 0.0415,
+        "ci95": 0.0264
+      },
+      "fuel_l": {
+        "mean": 3.7523,
+        "std": 0.0179,
+        "ci95": 0.0114
+      },
+      "ev_delay_sec": {
+        "mean": 0.5667,
+        "std": 0.0492,
+        "ci95": 0.0313
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.334,
+        "std": 0.0196,
+        "ci95": 0.0124
+      },
+      "vs_fixed_time_wait": {
+        "n_seeds": 12,
+        "delta_mean": -2.3027,
+        "ci95": 0.0461,
+        "t_stat": -109.9002,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.00049,
+        "cohens_d": -31.7255,
+        "verdict": "IMPROVED"
+      },
+      "vs_actuated_wait": {
+        "n_seeds": 12,
+        "delta_mean": 0.0,
+        "ci95": 0.0,
+        "t_stat": 0.0,
+        "p_value_ttest": 1.0,
+        "p_value_wilcoxon": 1.0,
+        "cohens_d": 0.0,
+        "verdict": "NO_SIGNIFICANT_DIFFERENCE"
+      }
+    },
+    {
+      "strategy": "ppo",
+      "label": "4. PPO (No LSTM)",
+      "waiting_time_sec": {
+        "mean": 0.7227,
+        "std": 0.0269,
+        "ci95": 0.0171
+      },
+      "queue_length": {
+        "mean": 2.9526,
+        "std": 0.0819,
+        "ci95": 0.0521
+      },
+      "travel_time_sec": {
+        "mean": 25.4992,
+        "std": 0.2218,
+        "ci95": 0.1409
+      },
+      "throughput_veh": {
+        "mean": 108.25,
+        "std": 0.866,
+        "ci95": 0.5502
+      },
+      "avg_speed_kmh": {
+        "mean": 33.465,
+        "std": 0.2916,
+        "ci95": 0.1852
+      },
+      "co2_kg": {
+        "mean": 8.7181,
+        "std": 0.0415,
+        "ci95": 0.0264
+      },
+      "fuel_l": {
+        "mean": 3.7523,
+        "std": 0.0179,
+        "ci95": 0.0114
+      },
+      "ev_delay_sec": {
+        "mean": 0.5667,
+        "std": 0.0492,
+        "ci95": 0.0313
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 1.0432,
+        "std": 0.1349,
+        "ci95": 0.0857
+      },
+      "vs_fixed_time_wait": {
+        "n_seeds": 12,
+        "delta_mean": -2.3027,
+        "ci95": 0.0461,
+        "t_stat": -109.9002,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.00049,
+        "cohens_d": -31.7255,
+        "verdict": "IMPROVED"
+      },
+      "vs_actuated_wait": {
+        "n_seeds": 12,
+        "delta_mean": 0.0,
+        "ci95": 0.0,
+        "t_stat": 0.0,
+        "p_value_ttest": 1.0,
+        "p_value_wilcoxon": 1.0,
+        "cohens_d": 0.0,
+        "verdict": "NO_SIGNIFICANT_DIFFERENCE"
+      }
+    },
+    {
+      "strategy": "lstm_ppo",
+      "label": "5. PPO + LSTM",
+      "waiting_time_sec": {
+        "mean": 0.7227,
+        "std": 0.0269,
+        "ci95": 0.0171
+      },
+      "queue_length": {
+        "mean": 2.9526,
+        "std": 0.0819,
+        "ci95": 0.0521
+      },
+      "travel_time_sec": {
+        "mean": 25.4992,
+        "std": 0.2218,
+        "ci95": 0.1409
+      },
+      "throughput_veh": {
+        "mean": 108.25,
+        "std": 0.866,
+        "ci95": 0.5502
+      },
+      "avg_speed_kmh": {
+        "mean": 33.465,
+        "std": 0.2916,
+        "ci95": 0.1852
+      },
+      "co2_kg": {
+        "mean": 8.7181,
+        "std": 0.0415,
+        "ci95": 0.0264
+      },
+      "fuel_l": {
+        "mean": 3.7523,
+        "std": 0.0179,
+        "ci95": 0.0114
+      },
+      "ev_delay_sec": {
+        "mean": 0.5667,
+        "std": 0.0492,
+        "ci95": 0.0313
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 1.032,
+        "std": 0.0281,
+        "ci95": 0.0178
+      },
+      "vs_fixed_time_wait": {
+        "n_seeds": 12,
+        "delta_mean": -2.3027,
+        "ci95": 0.0461,
+        "t_stat": -109.9002,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.00049,
+        "cohens_d": -31.7255,
+        "verdict": "IMPROVED"
+      },
+      "vs_actuated_wait": {
+        "n_seeds": 12,
+        "delta_mean": 0.0,
+        "ci95": 0.0,
+        "t_stat": 0.0,
+        "p_value_ttest": 1.0,
+        "p_value_wilcoxon": 1.0,
+        "cohens_d": 0.0,
+        "verdict": "NO_SIGNIFICANT_DIFFERENCE"
+      }
+    },
+    {
+      "strategy": "gnn_ppo",
+      "label": "6. PPO + GNN",
+      "waiting_time_sec": {
+        "mean": 0.7227,
+        "std": 0.0269,
+        "ci95": 0.0171
+      },
+      "queue_length": {
+        "mean": 2.9526,
+        "std": 0.0819,
+        "ci95": 0.0521
+      },
+      "travel_time_sec": {
+        "mean": 25.4992,
+        "std": 0.2218,
+        "ci95": 0.1409
+      },
+      "throughput_veh": {
+        "mean": 108.25,
+        "std": 0.866,
+        "ci95": 0.5502
+      },
+      "avg_speed_kmh": {
+        "mean": 33.465,
+        "std": 0.2916,
+        "ci95": 0.1852
+      },
+      "co2_kg": {
+        "mean": 8.7181,
+        "std": 0.0415,
+        "ci95": 0.0264
+      },
+      "fuel_l": {
+        "mean": 3.7523,
+        "std": 0.0179,
+        "ci95": 0.0114
+      },
+      "ev_delay_sec": {
+        "mean": 0.5667,
+        "std": 0.0492,
+        "ci95": 0.0313
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.9994,
+        "std": 0.0299,
+        "ci95": 0.019
+      },
+      "vs_fixed_time_wait": {
+        "n_seeds": 12,
+        "delta_mean": -2.3027,
+        "ci95": 0.0461,
+        "t_stat": -109.9002,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.00049,
+        "cohens_d": -31.7255,
+        "verdict": "IMPROVED"
+      },
+      "vs_actuated_wait": {
+        "n_seeds": 12,
+        "delta_mean": 0.0,
+        "ci95": 0.0,
+        "t_stat": 0.0,
+        "p_value_ttest": 1.0,
+        "p_value_wilcoxon": 1.0,
+        "cohens_d": 0.0,
+        "verdict": "NO_SIGNIFICANT_DIFFERENCE"
+      }
+    },
+    {
+      "strategy": "lstm_gnn_ppo",
+      "label": "7. PPO + LSTM + GNN",
+      "waiting_time_sec": {
+        "mean": 0.7227,
+        "std": 0.0269,
+        "ci95": 0.0171
+      },
+      "queue_length": {
+        "mean": 2.9526,
+        "std": 0.0819,
+        "ci95": 0.0521
+      },
+      "travel_time_sec": {
+        "mean": 25.4992,
+        "std": 0.2218,
+        "ci95": 0.1409
+      },
+      "throughput_veh": {
+        "mean": 108.25,
+        "std": 0.866,
+        "ci95": 0.5502
+      },
+      "avg_speed_kmh": {
+        "mean": 33.465,
+        "std": 0.2916,
+        "ci95": 0.1852
+      },
+      "co2_kg": {
+        "mean": 8.7181,
+        "std": 0.0415,
+        "ci95": 0.0264
+      },
+      "fuel_l": {
+        "mean": 3.7523,
+        "std": 0.0179,
+        "ci95": 0.0114
+      },
+      "ev_delay_sec": {
+        "mean": 0.5667,
+        "std": 0.0492,
+        "ci95": 0.0313
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 1.033,
+        "std": 0.0281,
+        "ci95": 0.0179
+      },
+      "vs_fixed_time_wait": {
+        "n_seeds": 12,
+        "delta_mean": -2.3027,
+        "ci95": 0.0461,
+        "t_stat": -109.9002,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.00049,
+        "cohens_d": -31.7255,
+        "verdict": "IMPROVED"
+      },
+      "vs_actuated_wait": {
+        "n_seeds": 12,
+        "delta_mean": 0.0,
+        "ci95": 0.0,
+        "t_stat": 0.0,
+        "p_value_ttest": 1.0,
+        "p_value_wilcoxon": 1.0,
+        "cohens_d": 0.0,
+        "verdict": "NO_SIGNIFICANT_DIFFERENCE"
+      }
+    },
+    {
+      "strategy": "full_ppo",
+      "label": "8. Full Proposed (Weather+EV)",
+      "waiting_time_sec": {
+        "mean": 0.7233,
+        "std": 0.0286,
+        "ci95": 0.0182
+      },
+      "queue_length": {
+        "mean": 3.0049,
+        "std": 0.1133,
+        "ci95": 0.072
+      },
+      "travel_time_sec": {
+        "mean": 25.355,
+        "std": 0.2961,
+        "ci95": 0.1881
+      },
+      "throughput_veh": {
+        "mean": 105.5833,
+        "std": 0.5149,
+        "ci95": 0.3272
+      },
+      "avg_speed_kmh": {
+        "mean": 33.0741,
+        "std": 0.3668,
+        "ci95": 0.233
+      },
+      "co2_kg": {
+        "mean": 8.7547,
+        "std": 0.077,
+        "ci95": 0.0489
+      },
+      "fuel_l": {
+        "mean": 3.7677,
+        "std": 0.0332,
+        "ci95": 0.0211
+      },
+      "ev_delay_sec": {
+        "mean": 0.5667,
+        "std": 0.0492,
+        "ci95": 0.0313
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 1.1865,
+        "std": 0.2752,
+        "ci95": 0.1749
+      },
+      "vs_fixed_time_wait": {
+        "n_seeds": 12,
+        "delta_mean": -2.3021,
+        "ci95": 0.0442,
+        "t_stat": -114.5941,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.00049,
+        "cohens_d": -33.0805,
+        "verdict": "IMPROVED"
+      },
+      "vs_actuated_wait": {
+        "n_seeds": 12,
+        "delta_mean": 0.0006,
+        "ci95": 0.0143,
+        "t_stat": 0.0991,
+        "p_value_ttest": 0.92285,
+        "p_value_wilcoxon": 0.56934,
+        "cohens_d": 0.0286,
+        "verdict": "NO_SIGNIFICANT_DIFFERENCE"
+      }
+    }
+  ],
+  "pairwise_c8_vs_c1_fixed": {
+    "avg_wait_sec": {
+      "n": 12,
+      "delta_mean": -2.3021,
+      "delta_ci95": 0.0442,
+      "t_stat": -114.5941,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": -33.0805
+    },
+    "avg_queue": {
+      "n": 12,
+      "delta_mean": -3.0706,
+      "delta_ci95": 0.1137,
+      "t_stat": -59.4175,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": -17.1523
+    },
+    "avg_travel_time_sec": {
+      "n": 12,
+      "delta_mean": -4.17,
+      "delta_ci95": 0.2578,
+      "t_stat": -35.6031,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": -10.2777
+    },
+    "throughput": {
+      "n": 12,
+      "delta_mean": 3.75,
+      "delta_ci95": 0.3949,
+      "t_stat": 20.8989,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": 6.033
+    },
+    "avg_speed_kmh": {
+      "n": 12,
+      "delta_mean": 5.166,
+      "delta_ci95": 0.2562,
+      "t_stat": 44.383,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": 12.8123
+    },
+    "co2_kg": {
+      "n": 12,
+      "delta_mean": -0.8498,
+      "delta_ci95": 0.0664,
+      "t_stat": -28.1651,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": -8.1306
+    },
+    "fuel_l": {
+      "n": 12,
+      "delta_mean": -0.3665,
+      "delta_ci95": 0.0286,
+      "t_stat": -28.1866,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": -8.1368
+    },
+    "ev_delay_sec": {
+      "n": 12,
+      "delta_mean": -30.0917,
+      "delta_ci95": 0.0572,
+      "t_stat": -1157.7957,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": -334.2268
+    },
+    "switch_freq_per_min": {
+      "n": 12,
+      "delta_mean": 2.333,
+      "delta_ci95": 0.0,
+      "t_stat": 0.0,
+      "p_ttest": 1.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": 0.0
+    },
+    "inference_ms": {
+      "n": 12,
+      "delta_mean": 1.1149,
+      "delta_ci95": 0.1749,
+      "t_stat": 14.0268,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": 4.0492
+    }
+  },
+  "pairwise_c8_vs_c2_actuated": {
+    "avg_wait_sec": {
+      "n": 12,
+      "delta_mean": 0.0006,
+      "delta_ci95": 0.0143,
+      "t_stat": 0.0991,
+      "p_ttest": 0.922854,
+      "p_wilcoxon": 0.569336,
+      "cohens_d": 0.0286
+    },
+    "avg_queue": {
+      "n": 12,
+      "delta_mean": 0.0524,
+      "delta_ci95": 0.0486,
+      "t_stat": 2.3695,
+      "p_ttest": 0.037182,
+      "p_wilcoxon": 0.063965,
+      "cohens_d": 0.684
+    },
+    "avg_travel_time_sec": {
+      "n": 12,
+      "delta_mean": -0.1442,
+      "delta_ci95": 0.087,
+      "t_stat": -3.6468,
+      "p_ttest": 0.003842,
+      "p_wilcoxon": 0.001953,
+      "cohens_d": -1.0527
+    },
+    "throughput": {
+      "n": 12,
+      "delta_mean": -2.6667,
+      "delta_ci95": 0.564,
+      "t_stat": -10.4071,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": -3.0043
+    },
+    "avg_speed_kmh": {
+      "n": 12,
+      "delta_mean": -0.3909,
+      "delta_ci95": 0.134,
+      "t_stat": -6.4195,
+      "p_ttest": 4.9e-05,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": -1.8532
+    },
+    "co2_kg": {
+      "n": 12,
+      "delta_mean": 0.0365,
+      "delta_ci95": 0.0264,
+      "t_stat": 3.0394,
+      "p_ttest": 0.011258,
+      "p_wilcoxon": 0.004883,
+      "cohens_d": 0.8774
+    },
+    "fuel_l": {
+      "n": 12,
+      "delta_mean": 0.0155,
+      "delta_ci95": 0.0114,
+      "t_stat": 2.9863,
+      "p_ttest": 0.012379,
+      "p_wilcoxon": 0.004883,
+      "cohens_d": 0.8621
+    },
+    "ev_delay_sec": {
+      "n": 12,
+      "delta_mean": 0.0,
+      "delta_ci95": 0.0,
+      "t_stat": 0.0,
+      "p_ttest": 1.0,
+      "p_wilcoxon": 1.0,
+      "cohens_d": 0.0
+    },
+    "switch_freq_per_min": {
+      "n": 12,
+      "delta_mean": 0.0,
+      "delta_ci95": 0.0,
+      "t_stat": 0.0,
+      "p_ttest": 1.0,
+      "p_wilcoxon": 1.0,
+      "cohens_d": 0.0
+    },
+    "inference_ms": {
+      "n": 12,
+      "delta_mean": 1.0177,
+      "delta_ci95": 0.1748,
+      "t_stat": 12.8138,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": 3.699
+    }
+  },
+  "pairwise_c8_vs_c4_ppo_base": {
+    "avg_wait_sec": {
+      "n": 12,
+      "delta_mean": 0.0006,
+      "delta_ci95": 0.0143,
+      "t_stat": 0.0991,
+      "p_ttest": 0.922854,
+      "p_wilcoxon": 0.569336,
+      "cohens_d": 0.0286
+    },
+    "avg_queue": {
+      "n": 12,
+      "delta_mean": 0.0524,
+      "delta_ci95": 0.0486,
+      "t_stat": 2.3695,
+      "p_ttest": 0.037182,
+      "p_wilcoxon": 0.063965,
+      "cohens_d": 0.684
+    },
+    "avg_travel_time_sec": {
+      "n": 12,
+      "delta_mean": -0.1442,
+      "delta_ci95": 0.087,
+      "t_stat": -3.6468,
+      "p_ttest": 0.003842,
+      "p_wilcoxon": 0.001953,
+      "cohens_d": -1.0527
+    },
+    "throughput": {
+      "n": 12,
+      "delta_mean": -2.6667,
+      "delta_ci95": 0.564,
+      "t_stat": -10.4071,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": -3.0043
+    },
+    "avg_speed_kmh": {
+      "n": 12,
+      "delta_mean": -0.3909,
+      "delta_ci95": 0.134,
+      "t_stat": -6.4195,
+      "p_ttest": 4.9e-05,
+      "p_wilcoxon": 0.000488,
+      "cohens_d": -1.8532
+    },
+    "co2_kg": {
+      "n": 12,
+      "delta_mean": 0.0365,
+      "delta_ci95": 0.0264,
+      "t_stat": 3.0394,
+      "p_ttest": 0.011258,
+      "p_wilcoxon": 0.004883,
+      "cohens_d": 0.8774
+    },
+    "fuel_l": {
+      "n": 12,
+      "delta_mean": 0.0155,
+      "delta_ci95": 0.0114,
+      "t_stat": 2.9863,
+      "p_ttest": 0.012379,
+      "p_wilcoxon": 0.004883,
+      "cohens_d": 0.8621
+    },
+    "ev_delay_sec": {
+      "n": 12,
+      "delta_mean": 0.0,
+      "delta_ci95": 0.0,
+      "t_stat": 0.0,
+      "p_ttest": 1.0,
+      "p_wilcoxon": 1.0,
+      "cohens_d": 0.0
+    },
+    "switch_freq_per_min": {
+      "n": 12,
+      "delta_mean": 0.0,
+      "delta_ci95": 0.0,
+      "t_stat": 0.0,
+      "p_ttest": 1.0,
+      "p_wilcoxon": 1.0,
+      "cohens_d": 0.0
+    },
+    "inference_ms": {
+      "n": 12,
+      "delta_mean": 0.1432,
+      "delta_ci95": 0.2195,
+      "t_stat": 1.4359,
+      "p_ttest": 0.178845,
+      "p_wilcoxon": 0.109863,
+      "cohens_d": 0.4145
+    }
+  },
+  "lstm_pems_bay_horizons": [
+    {
+      "horizon_min": 5,
+      "persistence": {
+        "mae": 1.0655,
+        "rmse": 1.9303,
+        "mape": 2.23,
+        "r2": 0.9732
+      },
+      "ma6": {
+        "mae": 1.6682,
+        "rmse": 3.6972,
+        "mape": 3.91,
+        "r2": 0.9016
+      },
+      "linear_ar": {
+        "mae": 1.0944,
+        "rmse": 1.8438,
+        "mape": 2.41,
+        "r2": 0.9755
+      },
+      "residual_lstm": {
+        "mae": 1.0549,
+        "rmse": 1.8622,
+        "mape": 2.27,
+        "r2": 0.975
+      },
+      "gcn_lstm": {
+        "mae": 1.0504,
+        "rmse": 1.8729,
+        "mape": 2.21,
+        "r2": 0.9748
+      },
+      "mape_diagnostics": {
+        "near_zero_count": 0,
+        "exact_zero_count": 0,
+        "total_points": 124704,
+        "lstm_mape_nonzero": 2.27
+      },
+      "best_model_by_mae": "gcn_lstm"
+    },
+    {
+      "horizon_min": 15,
+      "persistence": {
+        "mae": 1.8158,
+        "rmse": 3.9,
+        "mape": 4.11,
+        "r2": 0.8905
+      },
+      "ma6": {
+        "mae": 2.208,
+        "rmse": 5.0657,
+        "mape": 5.38,
+        "r2": 0.8153
+      },
+      "linear_ar": {
+        "mae": 1.9221,
+        "rmse": 3.5939,
+        "mape": 4.75,
+        "r2": 0.907
+      },
+      "residual_lstm": {
+        "mae": 1.7516,
+        "rmse": 3.563,
+        "mape": 4.18,
+        "r2": 0.9086
+      },
+      "gcn_lstm": {
+        "mae": 1.7852,
+        "rmse": 3.7851,
+        "mape": 4.1,
+        "r2": 0.8969
+      },
+      "mape_diagnostics": {
+        "near_zero_count": 0,
+        "exact_zero_count": 0,
+        "total_points": 124704,
+        "lstm_mape_nonzero": 4.18
+      },
+      "best_model_by_mae": "residual_lstm"
+    },
+    {
+      "horizon_min": 30,
+      "persistence": {
+        "mae": 2.5485,
+        "rmse": 5.7916,
+        "mape": 6.15,
+        "r2": 0.7586
+      },
+      "ma6": {
+        "mae": 2.8473,
+        "rmse": 6.5847,
+        "mape": 7.24,
+        "r2": 0.6879
+      },
+      "linear_ar": {
+        "mae": 2.6935,
+        "rmse": 5.0688,
+        "mape": 7.18,
+        "r2": 0.8151
+      },
+      "residual_lstm": {
+        "mae": 2.3445,
+        "rmse": 4.9131,
+        "mape": 6.03,
+        "r2": 0.8263
+      },
+      "gcn_lstm": {
+        "mae": 2.5079,
+        "rmse": 5.5779,
+        "mape": 6.23,
+        "r2": 0.7761
+      },
+      "mape_diagnostics": {
+        "near_zero_count": 0,
+        "exact_zero_count": 0,
+        "total_points": 124704,
+        "lstm_mape_nonzero": 6.03
+      },
+      "best_model_by_mae": "residual_lstm"
+    },
+    {
+      "horizon_min": 60,
+      "persistence": {
+        "mae": 3.6653,
+        "rmse": 8.2584,
+        "mape": 9.5,
+        "r2": 0.5091
+      },
+      "ma6": {
+        "mae": 3.9385,
+        "rmse": 8.8345,
+        "mape": 10.47,
+        "r2": 0.4382
+      },
+      "linear_ar": {
+        "mae": 3.6812,
+        "rmse": 6.6493,
+        "mape": 10.29,
+        "r2": 0.6818
+      },
+      "residual_lstm": {
+        "mae": 3.0302,
+        "rmse": 6.2817,
+        "mape": 8.16,
+        "r2": 0.716
+      },
+      "gcn_lstm": {
+        "mae": 3.5622,
+        "rmse": 7.7499,
+        "mape": 9.81,
+        "r2": 0.5677
+      },
+      "mape_diagnostics": {
+        "near_zero_count": 0,
+        "exact_zero_count": 0,
+        "total_points": 124704,
+        "lstm_mape_nonzero": 8.16
+      },
+      "best_model_by_mae": "residual_lstm"
+    }
+  ],
+  "lstm_sumo_test_overall": {
+    "lstm": {
+      "mae": 1.0585,
+      "rmse": 1.6902,
+      "mape": 16.88,
+      "mape_nonzero": 18.34,
+      "near_zero_count": 174,
+      "exact_zero_count": 174,
+      "total_points": 648,
+      "r2": 0.9835
+    },
+    "persistence": {
+      "mae": 1.9415,
+      "rmse": 3.1746,
+      "mape": 48.48,
+      "mape_nonzero": 31.47,
+      "near_zero_count": 174,
+      "exact_zero_count": 174,
+      "total_points": 648,
+      "r2": 0.9418
+    },
+    "ma6": {
+      "mae": 1.7608,
+      "rmse": 2.7595,
+      "mape": 45.14,
+      "mape_nonzero": 24.65,
+      "near_zero_count": 174,
+      "exact_zero_count": 174,
+      "total_points": 648,
+      "r2": 0.956
+    },
+    "linear_ar": {
+      "mae": 1.0187,
+      "rmse": 1.6504,
+      "mape": 17.87,
+      "mape_nonzero": 15.86,
+      "near_zero_count": 174,
+      "exact_zero_count": 174,
+      "total_points": 648,
+      "r2": 0.9843
+    }
+  },
+  "gnn_sumo_test": {
+    "untrained_gnn": {
+      "rmse": 0.46641
+    },
+    "persistence": {
+      "rmse": 0.05774,
+      "mae": 0.02222,
+      "r2": 0.4116
+    },
+    "non_gnn_mlp": {
+      "rmse": 0.06192,
+      "mae": 0.04862,
+      "r2": 0.3233
+    },
+    "trained_gcn": {
+      "rmse": 0.06453,
+      "mae": 0.05569,
+      "r2": 0.2649
+    }
+  },
+  "gnn_pems_test": {
+    "highway_spatial_gcn": {
+      "mae": 2.1289,
+      "rmse": 5.0446,
+      "r2": 0.8168
+    },
+    "highway_non_gnn_mlp": {
+      "mae": 2.1861,
+      "rmse": 5.2307,
+      "r2": 0.8031
+    }
+  },
+  "phase8_rain_ablation": [
+    {
+      "strategy": "fixed_time",
+      "waiting_time_sec": {
+        "mean": 2.6514,
+        "std": 0.0413,
+        "ci95": 0.0513
+      },
+      "queue_length": {
+        "mean": 5.004,
+        "std": 0.0884,
+        "ci95": 0.1097
+      },
+      "travel_time_sec": {
+        "mean": 35.366,
+        "std": 0.4336,
+        "ci95": 0.5384
+      },
+      "throughput_veh": {
+        "mean": 76.4,
+        "std": 0.5477,
+        "ci95": 0.6801
+      },
+      "avg_speed_kmh": {
+        "mean": 23.4379,
+        "std": 0.2355,
+        "ci95": 0.2925
+      },
+      "co2_kg": {
+        "mean": 8.9547,
+        "std": 0.0688,
+        "ci95": 0.0854
+      },
+      "ev_delay_sec": {
+        "mean": 28.94,
+        "std": 0.114,
+        "ci95": 0.1416
+      },
+      "switch_freq_per_min": {
+        "mean": 1.667,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.0602,
+        "std": 0.0062,
+        "ci95": 0.0078
+      },
+      "vs_fixed_wait": {
+        "verdict": "BASELINE"
+      },
+      "vs_ppo_base_wait": {
+        "verdict": "BASELINE"
+      }
+    },
+    {
+      "strategy": "actuated",
+      "waiting_time_sec": {
+        "mean": 0.6258,
+        "std": 0.0262,
+        "ci95": 0.0325
+      },
+      "queue_length": {
+        "mean": 2.2367,
+        "std": 0.0606,
+        "ci95": 0.0753
+      },
+      "travel_time_sec": {
+        "mean": 29.972,
+        "std": 0.1891,
+        "ci95": 0.2348
+      },
+      "throughput_veh": {
+        "mean": 80.4,
+        "std": 0.5477,
+        "ci95": 0.6801
+      },
+      "avg_speed_kmh": {
+        "mean": 28.4797,
+        "std": 0.2079,
+        "ci95": 0.2582
+      },
+      "co2_kg": {
+        "mean": 7.9743,
+        "std": 0.0326,
+        "ci95": 0.0405
+      },
+      "ev_delay_sec": {
+        "mean": 2.48,
+        "std": 0.8408,
+        "ci95": 1.044
+      },
+      "switch_freq_per_min": {
+        "mean": 3.667,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.1311,
+        "std": 0.0063,
+        "ci95": 0.0079
+      },
+      "vs_fixed_wait": {
+        "n_seeds": 5,
+        "delta_mean": -2.0256,
+        "ci95": 0.0267,
+        "t_stat": -210.4652,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.0625,
+        "cohens_d": -94.1229,
+        "verdict": "IMPROVED"
+      },
+      "vs_ppo_base_wait": {
+        "verdict": "BASELINE"
+      }
+    },
+    {
+      "strategy": "dqn",
+      "waiting_time_sec": {
+        "mean": 0.6842,
+        "std": 0.0206,
+        "ci95": 0.0256
+      },
+      "queue_length": {
+        "mean": 2.4388,
+        "std": 0.0369,
+        "ci95": 0.0458
+      },
+      "travel_time_sec": {
+        "mean": 30.48,
+        "std": 0.2802,
+        "ci95": 0.3479
+      },
+      "throughput_veh": {
+        "mean": 79.4,
+        "std": 0.5477,
+        "ci95": 0.6801
+      },
+      "avg_speed_kmh": {
+        "mean": 28.0233,
+        "std": 0.2114,
+        "ci95": 0.2625
+      },
+      "co2_kg": {
+        "mean": 8.2815,
+        "std": 0.0535,
+        "ci95": 0.0665
+      },
+      "ev_delay_sec": {
+        "mean": 0.6,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.2711,
+        "std": 0.0129,
+        "ci95": 0.0161
+      },
+      "vs_fixed_wait": {
+        "n_seeds": 5,
+        "delta_mean": -1.9672,
+        "ci95": 0.0479,
+        "t_stat": -114.0622,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.0625,
+        "cohens_d": -51.0102,
+        "verdict": "IMPROVED"
+      },
+      "vs_ppo_base_wait": {
+        "verdict": "BASELINE"
+      }
+    },
+    {
+      "strategy": "ppo",
+      "waiting_time_sec": {
+        "mean": 0.6842,
+        "std": 0.0206,
+        "ci95": 0.0256
+      },
+      "queue_length": {
+        "mean": 2.4388,
+        "std": 0.0369,
+        "ci95": 0.0458
+      },
+      "travel_time_sec": {
+        "mean": 30.48,
+        "std": 0.2802,
+        "ci95": 0.3479
+      },
+      "throughput_veh": {
+        "mean": 79.4,
+        "std": 0.5477,
+        "ci95": 0.6801
+      },
+      "avg_speed_kmh": {
+        "mean": 28.0233,
+        "std": 0.2114,
+        "ci95": 0.2625
+      },
+      "co2_kg": {
+        "mean": 8.2815,
+        "std": 0.0535,
+        "ci95": 0.0665
+      },
+      "ev_delay_sec": {
+        "mean": 0.6,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.8343,
+        "std": 0.0227,
+        "ci95": 0.0282
+      },
+      "vs_fixed_wait": {
+        "n_seeds": 5,
+        "delta_mean": -1.9672,
+        "ci95": 0.0479,
+        "t_stat": -114.0622,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.0625,
+        "cohens_d": -51.0102,
+        "verdict": "IMPROVED"
+      },
+      "vs_ppo_base_wait": {
+        "verdict": "BASELINE"
+      }
+    },
+    {
+      "strategy": "lstm_ppo",
+      "waiting_time_sec": {
+        "mean": 0.6842,
+        "std": 0.0206,
+        "ci95": 0.0256
+      },
+      "queue_length": {
+        "mean": 2.4388,
+        "std": 0.0369,
+        "ci95": 0.0458
+      },
+      "travel_time_sec": {
+        "mean": 30.48,
+        "std": 0.2802,
+        "ci95": 0.3479
+      },
+      "throughput_veh": {
+        "mean": 79.4,
+        "std": 0.5477,
+        "ci95": 0.6801
+      },
+      "avg_speed_kmh": {
+        "mean": 28.0233,
+        "std": 0.2114,
+        "ci95": 0.2625
+      },
+      "co2_kg": {
+        "mean": 8.2815,
+        "std": 0.0535,
+        "ci95": 0.0665
+      },
+      "ev_delay_sec": {
+        "mean": 0.6,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.84,
+        "std": 0.0226,
+        "ci95": 0.028
+      },
+      "vs_fixed_wait": {
+        "n_seeds": 5,
+        "delta_mean": -1.9672,
+        "ci95": 0.0479,
+        "t_stat": -114.0622,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.0625,
+        "cohens_d": -51.0102,
+        "verdict": "IMPROVED"
+      },
+      "vs_ppo_base_wait": {
+        "n_seeds": 5,
+        "delta_mean": 0.0,
+        "ci95": 0.0,
+        "t_stat": 0.0,
+        "p_value_ttest": 1.0,
+        "p_value_wilcoxon": 1.0,
+        "cohens_d": 0.0,
+        "verdict": "NO_SIGNIFICANT_DIFFERENCE"
+      }
+    },
+    {
+      "strategy": "gnn_ppo",
+      "waiting_time_sec": {
+        "mean": 0.6842,
+        "std": 0.0206,
+        "ci95": 0.0256
+      },
+      "queue_length": {
+        "mean": 2.4388,
+        "std": 0.0369,
+        "ci95": 0.0458
+      },
+      "travel_time_sec": {
+        "mean": 30.48,
+        "std": 0.2802,
+        "ci95": 0.3479
+      },
+      "throughput_veh": {
+        "mean": 79.4,
+        "std": 0.5477,
+        "ci95": 0.6801
+      },
+      "avg_speed_kmh": {
+        "mean": 28.0233,
+        "std": 0.2114,
+        "ci95": 0.2625
+      },
+      "co2_kg": {
+        "mean": 8.2815,
+        "std": 0.0535,
+        "ci95": 0.0665
+      },
+      "ev_delay_sec": {
+        "mean": 0.6,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.8644,
+        "std": 0.0605,
+        "ci95": 0.0751
+      },
+      "vs_fixed_wait": {
+        "n_seeds": 5,
+        "delta_mean": -1.9672,
+        "ci95": 0.0479,
+        "t_stat": -114.0622,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.0625,
+        "cohens_d": -51.0102,
+        "verdict": "IMPROVED"
+      },
+      "vs_ppo_base_wait": {
+        "n_seeds": 5,
+        "delta_mean": 0.0,
+        "ci95": 0.0,
+        "t_stat": 0.0,
+        "p_value_ttest": 1.0,
+        "p_value_wilcoxon": 1.0,
+        "cohens_d": 0.0,
+        "verdict": "NO_SIGNIFICANT_DIFFERENCE"
+      }
+    },
+    {
+      "strategy": "lstm_gnn_ppo",
+      "waiting_time_sec": {
+        "mean": 0.6842,
+        "std": 0.0206,
+        "ci95": 0.0256
+      },
+      "queue_length": {
+        "mean": 2.4388,
+        "std": 0.0369,
+        "ci95": 0.0458
+      },
+      "travel_time_sec": {
+        "mean": 30.48,
+        "std": 0.2802,
+        "ci95": 0.3479
+      },
+      "throughput_veh": {
+        "mean": 79.4,
+        "std": 0.5477,
+        "ci95": 0.6801
+      },
+      "avg_speed_kmh": {
+        "mean": 28.0233,
+        "std": 0.2114,
+        "ci95": 0.2625
+      },
+      "co2_kg": {
+        "mean": 8.2815,
+        "std": 0.0535,
+        "ci95": 0.0665
+      },
+      "ev_delay_sec": {
+        "mean": 0.6,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.8848,
+        "std": 0.0434,
+        "ci95": 0.0539
+      },
+      "vs_fixed_wait": {
+        "n_seeds": 5,
+        "delta_mean": -1.9672,
+        "ci95": 0.0479,
+        "t_stat": -114.0622,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.0625,
+        "cohens_d": -51.0102,
+        "verdict": "IMPROVED"
+      },
+      "vs_ppo_base_wait": {
+        "n_seeds": 5,
+        "delta_mean": 0.0,
+        "ci95": 0.0,
+        "t_stat": 0.0,
+        "p_value_ttest": 1.0,
+        "p_value_wilcoxon": 1.0,
+        "cohens_d": 0.0,
+        "verdict": "NO_SIGNIFICANT_DIFFERENCE"
+      }
+    },
+    {
+      "strategy": "full_ppo",
+      "waiting_time_sec": {
+        "mean": 0.6483,
+        "std": 0.0395,
+        "ci95": 0.049
+      },
+      "queue_length": {
+        "mean": 2.3677,
+        "std": 0.1003,
+        "ci95": 0.1245
+      },
+      "travel_time_sec": {
+        "mean": 30.408,
+        "std": 0.3952,
+        "ci95": 0.4908
+      },
+      "throughput_veh": {
+        "mean": 79.8,
+        "std": 0.8367,
+        "ci95": 1.0389
+      },
+      "avg_speed_kmh": {
+        "mean": 28.0702,
+        "std": 0.2768,
+        "ci95": 0.3437
+      },
+      "co2_kg": {
+        "mean": 8.2539,
+        "std": 0.0874,
+        "ci95": 0.1086
+      },
+      "ev_delay_sec": {
+        "mean": 0.6,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "switch_freq_per_min": {
+        "mean": 4.0,
+        "std": 0.0,
+        "ci95": 0.0
+      },
+      "inference_ms": {
+        "mean": 0.8024,
+        "std": 0.0206,
+        "ci95": 0.0255
+      },
+      "vs_fixed_wait": {
+        "n_seeds": 5,
+        "delta_mean": -2.0031,
+        "ci95": 0.0348,
+        "t_stat": -159.7036,
+        "p_value_ttest": 0.0,
+        "p_value_wilcoxon": 0.0625,
+        "cohens_d": -71.4216,
+        "verdict": "IMPROVED"
+      },
+      "vs_ppo_base_wait": {
+        "n_seeds": 5,
+        "delta_mean": -0.0359,
+        "ci95": 0.045,
+        "t_stat": -2.2151,
+        "p_value_ttest": 0.09111,
+        "p_value_wilcoxon": 0.1875,
+        "cohens_d": -0.9906,
+        "verdict": "NO_SIGNIFICANT_DIFFERENCE"
+      }
+    }
+  ],
+  "phase9_weather_empirical": {
+    "clear": {
+      "empirical_samples": 149,
+      "empirical_avg_speed_kmh": 32.526,
+      "empirical_total_queue": 1.738,
+      "empirical_avg_wait_s": 1.511,
+      "empirical_co2_gps": 35.14,
+      "configured_sumo_params": {
+        "precipitation_mm_h": 0.0,
+        "visibility_m": 10000.0,
+        "speed_limit_factor": 1.0,
+        "decel_factor": 1.0,
+        "headway_factor": 1.0,
+        "sigma_imperfection": 0.5,
+        "emission_factor": 1.0,
+        "effective_min_gap_car_m": 2.5
+      }
+    },
+    "rain": {
+      "empirical_samples": 66,
+      "empirical_avg_speed_kmh": 28.021,
+      "empirical_total_queue": 1.364,
+      "empirical_avg_wait_s": 1.012,
+      "empirical_co2_gps": 23.987,
+      "configured_sumo_params": {
+        "precipitation_mm_h": 14.2,
+        "visibility_m": 1800.0,
+        "speed_limit_factor": 0.78,
+        "decel_factor": 0.72,
+        "headway_factor": 1.32,
+        "sigma_imperfection": 0.68,
+        "emission_factor": 1.14,
+        "effective_min_gap_car_m": 3.3
+      }
+    },
+    "fog": {
+      "empirical_samples": 45,
+      "empirical_avg_speed_kmh": 20.833,
+      "empirical_total_queue": 1.844,
+      "empirical_avg_wait_s": 1.562,
+      "empirical_co2_gps": 32.051,
+      "configured_sumo_params": {
+        "precipitation_mm_h": 0.4,
+        "visibility_m": 160.0,
+        "speed_limit_factor": 0.62,
+        "decel_factor": 0.8,
+        "headway_factor": 1.45,
+        "sigma_imperfection": 0.75,
+        "emission_factor": 1.08,
+        "effective_min_gap_car_m": 3.625
+      }
+    }
+  },
+  "phase9_mode_comparison": {
+    "clear_ev_E": {
+      "normal_control": {
+        "avg_wait_sec": {
+          "mean": 0.6579,
+          "std": 0.0302,
+          "ci95": 0.0375
+        },
+        "avg_queue": {
+          "mean": 2.5532,
+          "std": 0.0792,
+          "ci95": 0.0984
+        },
+        "ev_travel_time_sec": {
+          "mean": 32.2,
+          "std": 0.0707,
+          "ci95": 0.0878
+        },
+        "ev_wait_time_sec": {
+          "mean": 9.66,
+          "std": 0.0894,
+          "ci95": 0.1111
+        },
+        "throughput": {
+          "mean": 98.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "co2_kg": {
+          "mean": 7.8438,
+          "std": 0.0554,
+          "ci95": 0.0688
+        },
+        "fuel_l": {
+          "mean": 3.3756,
+          "std": 0.0239,
+          "ci95": 0.0296
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 33.8232,
+          "std": 0.3084,
+          "ci95": 0.383
+        }
+      },
+      "weather_aware": {
+        "avg_wait_sec": {
+          "mean": 0.6579,
+          "std": 0.0302,
+          "ci95": 0.0375
+        },
+        "avg_queue": {
+          "mean": 2.5532,
+          "std": 0.0792,
+          "ci95": 0.0984
+        },
+        "ev_travel_time_sec": {
+          "mean": 32.2,
+          "std": 0.0707,
+          "ci95": 0.0878
+        },
+        "ev_wait_time_sec": {
+          "mean": 9.66,
+          "std": 0.0894,
+          "ci95": 0.1111
+        },
+        "throughput": {
+          "mean": 98.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "co2_kg": {
+          "mean": 7.8438,
+          "std": 0.0554,
+          "ci95": 0.0688
+        },
+        "fuel_l": {
+          "mean": 3.3756,
+          "std": 0.0239,
+          "ci95": 0.0296
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 33.8232,
+          "std": 0.3084,
+          "ci95": 0.383
+        }
+      },
+      "emergency_aware": {
+        "avg_wait_sec": {
+          "mean": 0.7662,
+          "std": 0.0273,
+          "ci95": 0.0339
+        },
+        "avg_queue": {
+          "mean": 2.6241,
+          "std": 0.0983,
+          "ci95": 0.122
+        },
+        "ev_travel_time_sec": {
+          "mean": 19.72,
+          "std": 0.0447,
+          "ci95": 0.0555
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.58,
+          "std": 0.0447,
+          "ci95": 0.0555
+        },
+        "throughput": {
+          "mean": 96.8,
+          "std": 0.4472,
+          "ci95": 0.5553
+        },
+        "co2_kg": {
+          "mean": 7.8005,
+          "std": 0.0562,
+          "ci95": 0.0698
+        },
+        "fuel_l": {
+          "mean": 3.3573,
+          "std": 0.0243,
+          "ci95": 0.0301
+        },
+        "switch_freq_per_min": {
+          "mean": 3.667,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 33.6942,
+          "std": 0.339,
+          "ci95": 0.4209
+        }
+      },
+      "combined_weather_ev": {
+        "avg_wait_sec": {
+          "mean": 0.7662,
+          "std": 0.0273,
+          "ci95": 0.0339
+        },
+        "avg_queue": {
+          "mean": 2.6241,
+          "std": 0.0983,
+          "ci95": 0.122
+        },
+        "ev_travel_time_sec": {
+          "mean": 19.72,
+          "std": 0.0447,
+          "ci95": 0.0555
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.58,
+          "std": 0.0447,
+          "ci95": 0.0555
+        },
+        "throughput": {
+          "mean": 96.8,
+          "std": 0.4472,
+          "ci95": 0.5553
+        },
+        "co2_kg": {
+          "mean": 7.8005,
+          "std": 0.0562,
+          "ci95": 0.0698
+        },
+        "fuel_l": {
+          "mean": 3.3573,
+          "std": 0.0243,
+          "ci95": 0.0301
+        },
+        "switch_freq_per_min": {
+          "mean": 3.667,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 33.6942,
+          "std": 0.339,
+          "ci95": 0.4209
+        }
+      }
+    },
+    "rain_ev_N": {
+      "normal_control": {
+        "avg_wait_sec": {
+          "mean": 0.6282,
+          "std": 0.0284,
+          "ci95": 0.0353
+        },
+        "avg_queue": {
+          "mean": 2.5483,
+          "std": 0.092,
+          "ci95": 0.1142
+        },
+        "ev_travel_time_sec": {
+          "mean": 26.8,
+          "std": 0.1225,
+          "ci95": 0.1521
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.58,
+          "std": 0.0447,
+          "ci95": 0.0555
+        },
+        "throughput": {
+          "mean": 87.4,
+          "std": 1.5166,
+          "ci95": 1.8831
+        },
+        "co2_kg": {
+          "mean": 8.7443,
+          "std": 0.0741,
+          "ci95": 0.092
+        },
+        "fuel_l": {
+          "mean": 3.7625,
+          "std": 0.0318,
+          "ci95": 0.0395
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 28.1947,
+          "std": 0.2191,
+          "ci95": 0.2721
+        }
+      },
+      "weather_aware": {
+        "avg_wait_sec": {
+          "mean": 0.6282,
+          "std": 0.0284,
+          "ci95": 0.0353
+        },
+        "avg_queue": {
+          "mean": 2.5483,
+          "std": 0.092,
+          "ci95": 0.1142
+        },
+        "ev_travel_time_sec": {
+          "mean": 26.8,
+          "std": 0.1225,
+          "ci95": 0.1521
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.58,
+          "std": 0.0447,
+          "ci95": 0.0555
+        },
+        "throughput": {
+          "mean": 87.4,
+          "std": 1.5166,
+          "ci95": 1.8831
+        },
+        "co2_kg": {
+          "mean": 8.7443,
+          "std": 0.0741,
+          "ci95": 0.092
+        },
+        "fuel_l": {
+          "mean": 3.7625,
+          "std": 0.0318,
+          "ci95": 0.0395
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 28.1947,
+          "std": 0.2191,
+          "ci95": 0.2721
+        }
+      },
+      "emergency_aware": {
+        "avg_wait_sec": {
+          "mean": 0.6042,
+          "std": 0.035,
+          "ci95": 0.0435
+        },
+        "avg_queue": {
+          "mean": 2.466,
+          "std": 0.104,
+          "ci95": 0.1291
+        },
+        "ev_travel_time_sec": {
+          "mean": 25.8,
+          "std": 0.1414,
+          "ci95": 0.1756
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.58,
+          "std": 0.0447,
+          "ci95": 0.0555
+        },
+        "throughput": {
+          "mean": 87.4,
+          "std": 1.5166,
+          "ci95": 1.8831
+        },
+        "co2_kg": {
+          "mean": 8.6882,
+          "std": 0.0812,
+          "ci95": 0.1008
+        },
+        "fuel_l": {
+          "mean": 3.7383,
+          "std": 0.0349,
+          "ci95": 0.0433
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 28.3485,
+          "std": 0.2005,
+          "ci95": 0.249
+        }
+      },
+      "combined_weather_ev": {
+        "avg_wait_sec": {
+          "mean": 0.6042,
+          "std": 0.035,
+          "ci95": 0.0435
+        },
+        "avg_queue": {
+          "mean": 2.466,
+          "std": 0.104,
+          "ci95": 0.1291
+        },
+        "ev_travel_time_sec": {
+          "mean": 25.8,
+          "std": 0.1414,
+          "ci95": 0.1756
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.58,
+          "std": 0.0447,
+          "ci95": 0.0555
+        },
+        "throughput": {
+          "mean": 87.4,
+          "std": 1.5166,
+          "ci95": 1.8831
+        },
+        "co2_kg": {
+          "mean": 8.6882,
+          "std": 0.0812,
+          "ci95": 0.1008
+        },
+        "fuel_l": {
+          "mean": 3.7383,
+          "std": 0.0349,
+          "ci95": 0.0433
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 28.3485,
+          "std": 0.2005,
+          "ci95": 0.249
+        }
+      }
+    },
+    "fog_ev_E": {
+      "normal_control": {
+        "avg_wait_sec": {
+          "mean": 0.7671,
+          "std": 0.031,
+          "ci95": 0.0384
+        },
+        "avg_queue": {
+          "mean": 2.992,
+          "std": 0.0778,
+          "ci95": 0.0966
+        },
+        "ev_travel_time_sec": {
+          "mean": 41.46,
+          "std": 2.2244,
+          "ci95": 2.762
+        },
+        "ev_wait_time_sec": {
+          "mean": 7.44,
+          "std": 0.7197,
+          "ci95": 0.8937
+        },
+        "throughput": {
+          "mean": 74.4,
+          "std": 0.8944,
+          "ci95": 1.1106
+        },
+        "co2_kg": {
+          "mean": 8.3938,
+          "std": 0.0829,
+          "ci95": 0.1029
+        },
+        "fuel_l": {
+          "mean": 3.6117,
+          "std": 0.0356,
+          "ci95": 0.0442
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 22.804,
+          "std": 0.1867,
+          "ci95": 0.2319
+        }
+      },
+      "weather_aware": {
+        "avg_wait_sec": {
+          "mean": 0.7671,
+          "std": 0.031,
+          "ci95": 0.0384
+        },
+        "avg_queue": {
+          "mean": 2.992,
+          "std": 0.0778,
+          "ci95": 0.0966
+        },
+        "ev_travel_time_sec": {
+          "mean": 41.46,
+          "std": 2.2244,
+          "ci95": 2.762
+        },
+        "ev_wait_time_sec": {
+          "mean": 7.44,
+          "std": 0.7197,
+          "ci95": 0.8937
+        },
+        "throughput": {
+          "mean": 74.4,
+          "std": 0.8944,
+          "ci95": 1.1106
+        },
+        "co2_kg": {
+          "mean": 8.3938,
+          "std": 0.0829,
+          "ci95": 0.1029
+        },
+        "fuel_l": {
+          "mean": 3.6117,
+          "std": 0.0356,
+          "ci95": 0.0442
+        },
+        "switch_freq_per_min": {
+          "mean": 4.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 22.804,
+          "std": 0.1867,
+          "ci95": 0.2319
+        }
+      },
+      "emergency_aware": {
+        "avg_wait_sec": {
+          "mean": 0.8581,
+          "std": 0.0265,
+          "ci95": 0.0329
+        },
+        "avg_queue": {
+          "mean": 2.9138,
+          "std": 0.0725,
+          "ci95": 0.0901
+        },
+        "ev_travel_time_sec": {
+          "mean": 29.42,
+          "std": 0.8319,
+          "ci95": 1.0329
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.6,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "throughput": {
+          "mean": 77.4,
+          "std": 0.8944,
+          "ci95": 1.1106
+        },
+        "co2_kg": {
+          "mean": 8.3655,
+          "std": 0.0429,
+          "ci95": 0.0533
+        },
+        "fuel_l": {
+          "mean": 3.5999,
+          "std": 0.0184,
+          "ci95": 0.0228
+        },
+        "switch_freq_per_min": {
+          "mean": 3.667,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 23.0456,
+          "std": 0.1933,
+          "ci95": 0.2401
+        }
+      },
+      "combined_weather_ev": {
+        "avg_wait_sec": {
+          "mean": 0.8581,
+          "std": 0.0265,
+          "ci95": 0.0329
+        },
+        "avg_queue": {
+          "mean": 2.9138,
+          "std": 0.0725,
+          "ci95": 0.0901
+        },
+        "ev_travel_time_sec": {
+          "mean": 29.42,
+          "std": 0.8319,
+          "ci95": 1.0329
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.6,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "throughput": {
+          "mean": 77.4,
+          "std": 0.8944,
+          "ci95": 1.1106
+        },
+        "co2_kg": {
+          "mean": 8.3655,
+          "std": 0.0429,
+          "ci95": 0.0533
+        },
+        "fuel_l": {
+          "mean": 3.5999,
+          "std": 0.0184,
+          "ci95": 0.0228
+        },
+        "switch_freq_per_min": {
+          "mean": 3.667,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "avg_speed_kmh": {
+          "mean": 23.0456,
+          "std": 0.1933,
+          "ci95": 0.2401
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "frontendUrl": "http://localhost:4173/",
+  "wsUrls": [
+    "ws://localhost:8000/ws/simulation",
+    "ws://127.0.0.1:9999/ws/simulation"
+  ],
+  "pages": {
+    "dashboard": {
+      "passed": true,
+      "headerBadgeAndTime": "LIVE SUMO + TRACI EW GREEN · t = 14.3 s · Demand 1.00× · Clear Demand 1× 2× 4× Start Stop Pause Reset",
+      "liveTelemetryPresent": true
+    },
+    "digitalTwin3D": {
+      "passed": true,
+      "canvasCount": 1,
+      "legendVisible": true
+    },
+    "trafficPrediction": {
+      "passed": true,
+      "livePredictWorked": true
+    },
+    "whatIfAnalysis": {
+      "passed": true,
+      "storedInDb": true
+    },
+    "adaptiveOptimization": {
+      "passed": true,
+      "inferenceVisible": true
+    },
+    "emergencyManagement": {
+      "passed": true
+    },
+    "weatherScenarios": {
+      "passed": true
+    },
+    "analytics": {
+      "passed": true
+    },
+    "experimentComparison": {
+      "passed": true
+    },
+    "experimentHistoryAndBridge": {
+      "passed": true
+    }
+  },
+  "disconnectionErrorAlertVerified": true,
+  "consoleErrorsBeforeDisconnect": [],
+  "consoleErrorsOnDisconnect": [
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "WebSocket connection to 'ws://127.0.0.1:9999/ws/simulation' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED"
+  ],
+  "failedRequests": []
+}

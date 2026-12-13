@@ -1,0 +1,1317 @@
+{
+  "data_origin": "simulation_generated_sumo_traci",
+  "disclaimer": "SIMULATION-GENERATED EXPERIMENT: All traffic trajectories, signal timings, delays, and HBEFA3 emissions in Phase 6 are generated inside Eclipse SUMO + TraCI rather than real-world field sensors.",
+  "eval_seeds": [
+    42,
+    108,
+    256
+  ],
+  "episode_sec": 180.0,
+  "weather_dataset_alignment": {
+    "dataset_path": "data\\processed\\microscopic_weather_merged.csv",
+    "conditions": {
+      "clear": {
+        "empirical_rows": 149,
+        "empirical_avg_speed_kmh": 32.526,
+        "empirical_co2_gps": 35.14,
+        "sumo_physics_params": {
+          "edge_max_speed_mps": 13.89,
+          "speed_limit_factor": 1.0,
+          "decel_factor": 1.0,
+          "headway_factor": 1.0,
+          "tau_car_sec": 1.0,
+          "min_gap_car_m": 2.5,
+          "sigma_imperfection": 0.5,
+          "emission_factor": 1.0
+        }
+      },
+      "rain": {
+        "empirical_rows": 66,
+        "empirical_avg_speed_kmh": 28.021,
+        "empirical_co2_gps": 23.987,
+        "sumo_physics_params": {
+          "edge_max_speed_mps": 10.834,
+          "speed_limit_factor": 0.78,
+          "decel_factor": 0.72,
+          "headway_factor": 1.32,
+          "tau_car_sec": 1.32,
+          "min_gap_car_m": 3.3,
+          "sigma_imperfection": 0.68,
+          "emission_factor": 1.14
+        }
+      },
+      "fog": {
+        "empirical_rows": 45,
+        "empirical_avg_speed_kmh": 20.833,
+        "empirical_co2_gps": 32.051,
+        "sumo_physics_params": {
+          "edge_max_speed_mps": 8.612,
+          "speed_limit_factor": 0.62,
+          "decel_factor": 0.8,
+          "headway_factor": 1.45,
+          "tau_car_sec": 1.45,
+          "min_gap_car_m": 3.625,
+          "sigma_imperfection": 0.75,
+          "emission_factor": 1.08
+        }
+      }
+    }
+  },
+  "ev_lifecycle_sample_trace": [
+    {
+      "sim_time": 48.1,
+      "vehicle_id": "EV-451-1",
+      "status": "preempting",
+      "distance_m": 87.9,
+      "eta_sec": 12.1,
+      "phase": "ALL_RED_TO_NS",
+      "ns_green": 0
+    },
+    {
+      "sim_time": 51.1,
+      "vehicle_id": "EV-451-1",
+      "status": "preempting",
+      "distance_m": 54.4,
+      "eta_sec": 3.9,
+      "phase": "NS_GREEN",
+      "ns_green": 1
+    },
+    {
+      "sim_time": 54.1,
+      "vehicle_id": "EV-451-1",
+      "status": "preempting",
+      "distance_m": 19.2,
+      "eta_sec": 1.8,
+      "phase": "NS_GREEN",
+      "ns_green": 1
+    },
+    {
+      "sim_time": 57.1,
+      "vehicle_id": "EV-451-1",
+      "status": "preempting",
+      "distance_m": 0.0,
+      "eta_sec": 0.0,
+      "phase": "NS_GREEN",
+      "ns_green": 1
+    },
+    {
+      "sim_time": 60.1,
+      "vehicle_id": "EV-451-1",
+      "status": "clearing",
+      "distance_m": 0.0,
+      "eta_sec": 0.0,
+      "phase": "NS_GREEN",
+      "ns_green": 1
+    },
+    {
+      "sim_time": 63.1,
+      "vehicle_id": "EV-451-1",
+      "status": "clearing",
+      "distance_m": 0.0,
+      "eta_sec": 0.0,
+      "phase": "ALL_RED_TO_EW",
+      "ns_green": 0
+    },
+    {
+      "sim_time": 66.1,
+      "vehicle_id": "EV-451-1",
+      "status": "clearing",
+      "distance_m": 0.0,
+      "eta_sec": 0.0,
+      "phase": "EW_GREEN",
+      "ns_green": 0
+    }
+  ],
+  "demand_variation_0.5_to_2.0": {
+    "0.5": {
+      "config": {
+        "weather": "clear",
+        "demand_scale": 0.5,
+        "emergency": false
+      },
+      "experiment_source": "SUMO_TraCI_simulation_generated",
+      "fixed_time": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 3.265,
+          "std": 0.2654
+        },
+        "avg_queue_veh": {
+          "mean": 1.9698,
+          "std": 0.1116
+        },
+        "avg_travel_time_sec": {
+          "mean": 29.1967,
+          "std": 0.8281
+        },
+        "avg_speed_kmh": {
+          "mean": 29.101,
+          "std": 0.7908
+        },
+        "throughput_veh": {
+          "mean": 37.6667,
+          "std": 0.5774
+        },
+        "co2_kg": {
+          "mean": 3.4933,
+          "std": 0.0782
+        },
+        "nox_g": {
+          "mean": 7.3416,
+          "std": 0.0657
+        },
+        "fuel_l": {
+          "mean": 1.5032,
+          "std": 0.0337
+        },
+        "executed_switches": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "lstm_gnn_ppo": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 0.4834,
+          "std": 0.0091
+        },
+        "avg_queue_veh": {
+          "mean": 0.9206,
+          "std": 0.0066
+        },
+        "avg_travel_time_sec": {
+          "mean": 24.43,
+          "std": 0.1153
+        },
+        "avg_speed_kmh": {
+          "mean": 35.0827,
+          "std": 0.0759
+        },
+        "throughput_veh": {
+          "mean": 36.3333,
+          "std": 0.5774
+        },
+        "co2_kg": {
+          "mean": 3.1366,
+          "std": 0.0173
+        },
+        "nox_g": {
+          "mean": 7.3594,
+          "std": 0.0547
+        },
+        "fuel_l": {
+          "mean": 1.3493,
+          "std": 0.0075
+        },
+        "executed_switches": {
+          "mean": 15.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "1.0": {
+      "config": {
+        "weather": "clear",
+        "demand_scale": 1.0,
+        "emergency": false
+      },
+      "experiment_source": "SUMO_TraCI_simulation_generated",
+      "fixed_time": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 2.9602,
+          "std": 0.0538
+        },
+        "avg_queue_veh": {
+          "mean": 3.8891,
+          "std": 0.0114
+        },
+        "avg_travel_time_sec": {
+          "mean": 30.4333,
+          "std": 0.1206
+        },
+        "avg_speed_kmh": {
+          "mean": 28.732,
+          "std": 0.0633
+        },
+        "throughput_veh": {
+          "mean": 69.0,
+          "std": 0.0
+        },
+        "co2_kg": {
+          "mean": 7.1384,
+          "std": 0.009
+        },
+        "nox_g": {
+          "mean": 15.5002,
+          "std": 0.0918
+        },
+        "fuel_l": {
+          "mean": 3.0714,
+          "std": 0.0039
+        },
+        "executed_switches": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "lstm_gnn_ppo": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 0.4595,
+          "std": 0.009
+        },
+        "avg_queue_veh": {
+          "mean": 1.6122,
+          "std": 0.0262
+        },
+        "avg_travel_time_sec": {
+          "mean": 24.17,
+          "std": 0.1706
+        },
+        "avg_speed_kmh": {
+          "mean": 35.5997,
+          "std": 0.3442
+        },
+        "throughput_veh": {
+          "mean": 71.6667,
+          "std": 0.5774
+        },
+        "co2_kg": {
+          "mean": 6.0932,
+          "std": 0.1088
+        },
+        "nox_g": {
+          "mean": 14.2106,
+          "std": 0.9744
+        },
+        "fuel_l": {
+          "mean": 2.6211,
+          "std": 0.0465
+        },
+        "executed_switches": {
+          "mean": 15.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "1.5": {
+      "config": {
+        "weather": "clear",
+        "demand_scale": 1.5,
+        "emergency": false
+      },
+      "experiment_source": "SUMO_TraCI_simulation_generated",
+      "fixed_time": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 2.6777,
+          "std": 0.0843
+        },
+        "avg_queue_veh": {
+          "mean": 5.613,
+          "std": 0.1452
+        },
+        "avg_travel_time_sec": {
+          "mean": 29.9167,
+          "std": 0.4
+        },
+        "avg_speed_kmh": {
+          "mean": 29.1413,
+          "std": 0.2284
+        },
+        "throughput_veh": {
+          "mean": 100.6667,
+          "std": 0.5774
+        },
+        "co2_kg": {
+          "mean": 9.7298,
+          "std": 0.1079
+        },
+        "nox_g": {
+          "mean": 17.8496,
+          "std": 0.0777
+        },
+        "fuel_l": {
+          "mean": 4.188,
+          "std": 0.0465
+        },
+        "executed_switches": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "lstm_gnn_ppo": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 0.4544,
+          "std": 0.0127
+        },
+        "avg_queue_veh": {
+          "mean": 2.4033,
+          "std": 0.0406
+        },
+        "avg_travel_time_sec": {
+          "mean": 24.5567,
+          "std": 0.1069
+        },
+        "avg_speed_kmh": {
+          "mean": 34.8577,
+          "std": 0.1732
+        },
+        "throughput_veh": {
+          "mean": 103.0,
+          "std": 0.0
+        },
+        "co2_kg": {
+          "mean": 8.7164,
+          "std": 0.0249
+        },
+        "nox_g": {
+          "mean": 17.2408,
+          "std": 0.0283
+        },
+        "fuel_l": {
+          "mean": 3.7509,
+          "std": 0.0107
+        },
+        "executed_switches": {
+          "mean": 15.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "2.0": {
+      "config": {
+        "weather": "clear",
+        "demand_scale": 2.0,
+        "emergency": false
+      },
+      "experiment_source": "SUMO_TraCI_simulation_generated",
+      "fixed_time": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 2.459,
+          "std": 0.0452
+        },
+        "avg_queue_veh": {
+          "mean": 7.4287,
+          "std": 0.127
+        },
+        "avg_travel_time_sec": {
+          "mean": 29.9267,
+          "std": 0.2714
+        },
+        "avg_speed_kmh": {
+          "mean": 28.7267,
+          "std": 0.2199
+        },
+        "throughput_veh": {
+          "mean": 130.0,
+          "std": 0.0
+        },
+        "co2_kg": {
+          "mean": 12.953,
+          "std": 0.1078
+        },
+        "nox_g": {
+          "mean": 22.5625,
+          "std": 0.1516
+        },
+        "fuel_l": {
+          "mean": 5.5755,
+          "std": 0.0465
+        },
+        "executed_switches": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "lstm_gnn_ppo": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 0.5101,
+          "std": 0.0194
+        },
+        "avg_queue_veh": {
+          "mean": 3.4235,
+          "std": 0.1124
+        },
+        "avg_travel_time_sec": {
+          "mean": 25.5667,
+          "std": 0.285
+        },
+        "avg_speed_kmh": {
+          "mean": 33.8253,
+          "std": 0.366
+        },
+        "throughput_veh": {
+          "mean": 137.0,
+          "std": 0.0
+        },
+        "co2_kg": {
+          "mean": 12.073,
+          "std": 0.1516
+        },
+        "nox_g": {
+          "mean": 24.7773,
+          "std": 0.9933
+        },
+        "fuel_l": {
+          "mean": 5.1949,
+          "std": 0.065
+        },
+        "executed_switches": {
+          "mean": 15.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    }
+  },
+  "scenario_matrix": {
+    "normal": {
+      "config": {
+        "weather": "clear",
+        "demand_scale": 1.0,
+        "emergency": false
+      },
+      "experiment_source": "SUMO_TraCI_simulation_generated",
+      "fixed_time": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 2.9602,
+          "std": 0.0538
+        },
+        "avg_queue_veh": {
+          "mean": 3.8891,
+          "std": 0.0114
+        },
+        "avg_travel_time_sec": {
+          "mean": 30.4333,
+          "std": 0.1206
+        },
+        "avg_speed_kmh": {
+          "mean": 28.732,
+          "std": 0.0633
+        },
+        "throughput_veh": {
+          "mean": 69.0,
+          "std": 0.0
+        },
+        "co2_kg": {
+          "mean": 7.1384,
+          "std": 0.009
+        },
+        "nox_g": {
+          "mean": 15.5002,
+          "std": 0.0918
+        },
+        "fuel_l": {
+          "mean": 3.0714,
+          "std": 0.0039
+        },
+        "executed_switches": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "lstm_gnn_ppo": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 0.4595,
+          "std": 0.009
+        },
+        "avg_queue_veh": {
+          "mean": 1.6122,
+          "std": 0.0262
+        },
+        "avg_travel_time_sec": {
+          "mean": 24.17,
+          "std": 0.1706
+        },
+        "avg_speed_kmh": {
+          "mean": 35.5997,
+          "std": 0.3442
+        },
+        "throughput_veh": {
+          "mean": 71.6667,
+          "std": 0.5774
+        },
+        "co2_kg": {
+          "mean": 6.0932,
+          "std": 0.1088
+        },
+        "nox_g": {
+          "mean": 14.2106,
+          "std": 0.9744
+        },
+        "fuel_l": {
+          "mean": 2.6211,
+          "std": 0.0465
+        },
+        "executed_switches": {
+          "mean": 15.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "congested": {
+      "config": {
+        "weather": "clear",
+        "demand_scale": 2.0,
+        "emergency": false
+      },
+      "experiment_source": "SUMO_TraCI_simulation_generated",
+      "fixed_time": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 2.459,
+          "std": 0.0452
+        },
+        "avg_queue_veh": {
+          "mean": 7.4287,
+          "std": 0.127
+        },
+        "avg_travel_time_sec": {
+          "mean": 29.9267,
+          "std": 0.2714
+        },
+        "avg_speed_kmh": {
+          "mean": 28.7267,
+          "std": 0.2199
+        },
+        "throughput_veh": {
+          "mean": 130.0,
+          "std": 0.0
+        },
+        "co2_kg": {
+          "mean": 12.953,
+          "std": 0.1078
+        },
+        "nox_g": {
+          "mean": 22.5625,
+          "std": 0.1516
+        },
+        "fuel_l": {
+          "mean": 5.5755,
+          "std": 0.0465
+        },
+        "executed_switches": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "lstm_gnn_ppo": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 0.5101,
+          "std": 0.0194
+        },
+        "avg_queue_veh": {
+          "mean": 3.4235,
+          "std": 0.1124
+        },
+        "avg_travel_time_sec": {
+          "mean": 25.5667,
+          "std": 0.285
+        },
+        "avg_speed_kmh": {
+          "mean": 33.8253,
+          "std": 0.366
+        },
+        "throughput_veh": {
+          "mean": 137.0,
+          "std": 0.0
+        },
+        "co2_kg": {
+          "mean": 12.073,
+          "std": 0.1516
+        },
+        "nox_g": {
+          "mean": 24.7773,
+          "std": 0.9933
+        },
+        "fuel_l": {
+          "mean": 5.1949,
+          "std": 0.065
+        },
+        "executed_switches": {
+          "mean": 15.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "emergency": {
+      "config": {
+        "weather": "clear",
+        "demand_scale": 1.0,
+        "emergency": true
+      },
+      "experiment_source": "SUMO_TraCI_simulation_generated",
+      "fixed_time": {
+        "ev_travel_time_sec": {
+          "mean": 39.6667,
+          "std": 1.8502
+        },
+        "ev_wait_time_sec": {
+          "mean": 13.3,
+          "std": 0.6083
+        },
+        "general_wait_time_sec": {
+          "mean": 2.9181,
+          "std": 0.0508
+        },
+        "avg_queue_veh": {
+          "mean": 3.9685,
+          "std": 0.0124
+        },
+        "avg_travel_time_sec": {
+          "mean": 30.6,
+          "std": 0.11
+        },
+        "avg_speed_kmh": {
+          "mean": 28.6687,
+          "std": 0.0462
+        },
+        "throughput_veh": {
+          "mean": 70.0,
+          "std": 0.0
+        },
+        "co2_kg": {
+          "mean": 7.2454,
+          "std": 0.0095
+        },
+        "nox_g": {
+          "mean": 16.1338,
+          "std": 0.081
+        },
+        "fuel_l": {
+          "mean": 3.1169,
+          "std": 0.0041
+        },
+        "executed_switches": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "lstm_gnn_ppo": {
+        "ev_travel_time_sec": {
+          "mean": 21.0333,
+          "std": 1.1372
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.5667,
+          "std": 0.0577
+        },
+        "general_wait_time_sec": {
+          "mean": 0.5129,
+          "std": 0.0176
+        },
+        "avg_queue_veh": {
+          "mean": 1.7483,
+          "std": 0.0518
+        },
+        "avg_travel_time_sec": {
+          "mean": 24.5467,
+          "std": 0.1484
+        },
+        "avg_speed_kmh": {
+          "mean": 34.975,
+          "std": 0.225
+        },
+        "throughput_veh": {
+          "mean": 73.0,
+          "std": 0.0
+        },
+        "co2_kg": {
+          "mean": 6.2996,
+          "std": 0.044
+        },
+        "nox_g": {
+          "mean": 14.5985,
+          "std": 0.0554
+        },
+        "fuel_l": {
+          "mean": 2.7096,
+          "std": 0.019
+        },
+        "executed_switches": {
+          "mean": 14.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "rain": {
+      "config": {
+        "weather": "rain",
+        "demand_scale": 1.0,
+        "emergency": false
+      },
+      "experiment_source": "SUMO_TraCI_simulation_generated",
+      "fixed_time": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 2.2438,
+          "std": 0.0463
+        },
+        "avg_queue_veh": {
+          "mean": 3.6452,
+          "std": 0.0813
+        },
+        "avg_travel_time_sec": {
+          "mean": 33.79,
+          "std": 0.5122
+        },
+        "avg_speed_kmh": {
+          "mean": 25.0643,
+          "std": 0.2833
+        },
+        "throughput_veh": {
+          "mean": 63.6667,
+          "std": 0.5774
+        },
+        "co2_kg": {
+          "mean": 7.7818,
+          "std": 0.1013
+        },
+        "nox_g": {
+          "mean": 15.9264,
+          "std": 0.2091
+        },
+        "fuel_l": {
+          "mean": 3.3487,
+          "std": 0.0436
+        },
+        "executed_switches": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "lstm_gnn_ppo": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 0.435,
+          "std": 0.0284
+        },
+        "avg_queue_veh": {
+          "mean": 1.7219,
+          "std": 0.0627
+        },
+        "avg_travel_time_sec": {
+          "mean": 29.1833,
+          "std": 0.2122
+        },
+        "avg_speed_kmh": {
+          "mean": 29.4307,
+          "std": 0.3667
+        },
+        "throughput_veh": {
+          "mean": 69.3333,
+          "std": 0.5774
+        },
+        "co2_kg": {
+          "mean": 7.0196,
+          "std": 0.0699
+        },
+        "nox_g": {
+          "mean": 15.9187,
+          "std": 0.2952
+        },
+        "fuel_l": {
+          "mean": 3.02,
+          "std": 0.03
+        },
+        "executed_switches": {
+          "mean": 15.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "fog": {
+      "config": {
+        "weather": "fog",
+        "demand_scale": 1.0,
+        "emergency": false
+      },
+      "experiment_source": "SUMO_TraCI_simulation_generated",
+      "fixed_time": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 2.1056,
+          "std": 0.1836
+        },
+        "avg_queue_veh": {
+          "mean": 4.0752,
+          "std": 0.2827
+        },
+        "avg_travel_time_sec": {
+          "mean": 40.5067,
+          "std": 0.678
+        },
+        "avg_speed_kmh": {
+          "mean": 21.0447,
+          "std": 0.2233
+        },
+        "throughput_veh": {
+          "mean": 62.0,
+          "std": 0.0
+        },
+        "co2_kg": {
+          "mean": 7.8736,
+          "std": 0.1081
+        },
+        "nox_g": {
+          "mean": 15.0775,
+          "std": 0.0371
+        },
+        "fuel_l": {
+          "mean": 3.3888,
+          "std": 0.0466
+        },
+        "executed_switches": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "lstm_gnn_ppo": {
+        "ev_travel_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 0.4963,
+          "std": 0.0277
+        },
+        "avg_queue_veh": {
+          "mean": 1.9815,
+          "std": 0.0908
+        },
+        "avg_travel_time_sec": {
+          "mean": 35.43,
+          "std": 0.3081
+        },
+        "avg_speed_kmh": {
+          "mean": 24.0673,
+          "std": 0.1781
+        },
+        "throughput_veh": {
+          "mean": 66.6667,
+          "std": 0.5774
+        },
+        "co2_kg": {
+          "mean": 6.9614,
+          "std": 0.0676
+        },
+        "nox_g": {
+          "mean": 14.2074,
+          "std": 0.1643
+        },
+        "fuel_l": {
+          "mean": 2.9958,
+          "std": 0.0291
+        },
+        "executed_switches": {
+          "mean": 15.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "combined_rain_ev": {
+      "config": {
+        "weather": "rain",
+        "demand_scale": 1.5,
+        "emergency": true
+      },
+      "experiment_source": "SUMO_TraCI_simulation_generated",
+      "fixed_time": {
+        "ev_travel_time_sec": {
+          "mean": 45.8,
+          "std": 1.3229
+        },
+        "ev_wait_time_sec": {
+          "mean": 13.5333,
+          "std": 0.0577
+        },
+        "general_wait_time_sec": {
+          "mean": 2.2342,
+          "std": 0.0084
+        },
+        "avg_queue_veh": {
+          "mean": 6.1032,
+          "std": 0.0146
+        },
+        "avg_travel_time_sec": {
+          "mean": 35.27,
+          "std": 0.1153
+        },
+        "avg_speed_kmh": {
+          "mean": 24.1523,
+          "std": 0.0617
+        },
+        "throughput_veh": {
+          "mean": 95.0,
+          "std": 0.0
+        },
+        "co2_kg": {
+          "mean": 11.4075,
+          "std": 0.0334
+        },
+        "nox_g": {
+          "mean": 20.8621,
+          "std": 0.1792
+        },
+        "fuel_l": {
+          "mean": 4.9099,
+          "std": 0.0143
+        },
+        "executed_switches": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "lstm_gnn_ppo": {
+        "ev_travel_time_sec": {
+          "mean": 25.1,
+          "std": 1.7578
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.5667,
+          "std": 0.0577
+        },
+        "general_wait_time_sec": {
+          "mean": 0.4786,
+          "std": 0.0204
+        },
+        "avg_queue_veh": {
+          "mean": 2.7437,
+          "std": 0.0352
+        },
+        "avg_travel_time_sec": {
+          "mean": 30.3333,
+          "std": 0.175
+        },
+        "avg_speed_kmh": {
+          "mean": 28.4497,
+          "std": 0.1301
+        },
+        "throughput_veh": {
+          "mean": 103.3333,
+          "std": 0.5774
+        },
+        "co2_kg": {
+          "mean": 10.1874,
+          "std": 0.0874
+        },
+        "nox_g": {
+          "mean": 19.7442,
+          "std": 0.756
+        },
+        "fuel_l": {
+          "mean": 4.3841,
+          "std": 0.0374
+        },
+        "executed_switches": {
+          "mean": 14.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "combined_fog_ev": {
+      "config": {
+        "weather": "fog",
+        "demand_scale": 1.5,
+        "emergency": true
+      },
+      "experiment_source": "SUMO_TraCI_simulation_generated",
+      "fixed_time": {
+        "ev_travel_time_sec": {
+          "mean": 47.9,
+          "std": 1.4526
+        },
+        "ev_wait_time_sec": {
+          "mean": 12.4333,
+          "std": 0.8083
+        },
+        "general_wait_time_sec": {
+          "mean": 1.931,
+          "std": 0.0629
+        },
+        "avg_queue_veh": {
+          "mean": 6.4698,
+          "std": 0.2083
+        },
+        "avg_travel_time_sec": {
+          "mean": 41.6333,
+          "std": 0.2857
+        },
+        "avg_speed_kmh": {
+          "mean": 20.6143,
+          "std": 0.2597
+        },
+        "throughput_veh": {
+          "mean": 93.0,
+          "std": 1.0
+        },
+        "co2_kg": {
+          "mean": 11.4466,
+          "std": 0.097
+        },
+        "nox_g": {
+          "mean": 20.2868,
+          "std": 0.1118
+        },
+        "fuel_l": {
+          "mean": 4.9272,
+          "std": 0.0418
+        },
+        "executed_switches": {
+          "mean": 5.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "lstm_gnn_ppo": {
+        "ev_travel_time_sec": {
+          "mean": 30.2333,
+          "std": 1.2014
+        },
+        "ev_wait_time_sec": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "general_wait_time_sec": {
+          "mean": 0.485,
+          "std": 0.05
+        },
+        "avg_queue_veh": {
+          "mean": 3.1118,
+          "std": 0.2658
+        },
+        "avg_travel_time_sec": {
+          "mean": 36.4033,
+          "std": 0.56
+        },
+        "avg_speed_kmh": {
+          "mean": 23.5833,
+          "std": 0.3382
+        },
+        "throughput_veh": {
+          "mean": 96.6667,
+          "std": 0.5774
+        },
+        "co2_kg": {
+          "mean": 10.2771,
+          "std": 0.1162
+        },
+        "nox_g": {
+          "mean": 18.966,
+          "std": 0.1921
+        },
+        "fuel_l": {
+          "mean": 4.4232,
+          "std": 0.0501
+        },
+        "executed_switches": {
+          "mean": 14.0,
+          "std": 0.0
+        },
+        "blocked_early_switches": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    }
+  }
+}

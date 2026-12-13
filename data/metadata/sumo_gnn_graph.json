@@ -1,0 +1,64 @@
+{
+  "node_order": [
+    "J0",
+    "N_in",
+    "S_in",
+    "E_in",
+    "W_in"
+  ],
+  "node_feature_names": [
+    "veh_count_norm",
+    "queue_norm",
+    "avg_speed_norm",
+    "avg_wait_norm",
+    "green_signal_flag"
+  ],
+  "target_names": [
+    "next_N_queue_norm",
+    "next_S_queue_norm",
+    "next_E_queue_norm",
+    "next_W_queue_norm"
+  ],
+  "adjacency": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.3499999940395355,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.3499999940395355,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.3499999940395355
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.3499999940395355,
+      1.0
+    ]
+  ],
+  "splits": {
+    "train": 128,
+    "val": 28,
+    "test": 28
+  }
+}

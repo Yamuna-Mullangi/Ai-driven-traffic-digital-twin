@@ -1,0 +1,166 @@
+{
+  "generated_at_utc": "2026-11-28T18:18:33.550678+00:00",
+  "split_policy": "70/10/20 strict chronological, train-only fit, zero cross-split interpolation or windows",
+  "pems_bay": {
+    "dataset": "PEMS-BAY (70/10/20 Chronological Phase 1)",
+    "raw_file": "data/PEMS-BAY.csv",
+    "meta_file": "data/PEMS-BAY-META.csv",
+    "units": "mph",
+    "sampling_interval_sec": 300.0,
+    "split_ratios": {
+      "train": 0.7,
+      "val": 0.1,
+      "test": 0.2
+    },
+    "row_counts": {
+      "total": 52116,
+      "train": 36481,
+      "val": 5212,
+      "test": 10423
+    },
+    "split_time_bounds": {
+      "train": [
+        "2017-01-01 00:00:00",
+        "2017-05-07 17:00:00"
+      ],
+      "val": [
+        "2017-05-07 17:05:00",
+        "2017-05-25 19:20:00"
+      ],
+      "test": [
+        "2017-05-25 19:25:00",
+        "2017-06-30 23:55:00"
+      ]
+    },
+    "zero_dropouts_repaired_within_split": {
+      "train": 172,
+      "val": 132,
+      "test": 217
+    },
+    "iqr3_outliers_flagged_by_train_bounds": {
+      "train": 743475,
+      "val": 133631,
+      "test": 227666
+    },
+    "iqr3_outliers_clipped_by_train_bounds": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "meta_city_missing_raw": 27,
+    "window_shapes": {
+      "seq_len": 12,
+      "horizons_min": [
+        5,
+        15,
+        30,
+        60
+      ],
+      "window_sensors": 16,
+      "X_train": [
+        36458,
+        12,
+        16
+      ],
+      "y_train": [
+        36458,
+        16,
+        4
+      ],
+      "X_val": [
+        5189,
+        12,
+        16
+      ],
+      "X_test": [
+        10400,
+        12,
+        16
+      ]
+    },
+    "outputs": [
+      "data/processed/phase1_pems_bay_splits.npz",
+      "data/processed/phase1_pems_bay_windows.npz"
+    ]
+  },
+  "microscopic_weather": {
+    "dataset": "Microscopic Trajectories + Weather Aligned (70/10/20 Chronological Phase 1)",
+    "raw_files": [
+      "data/dataset_b_microscopic_trajectories.csv",
+      "data/dataset_c_weather_aligned.csv"
+    ],
+    "sampling_interval_sec": 2.0,
+    "split_ratios": {
+      "train": 0.7,
+      "val": 0.1,
+      "test": 0.2
+    },
+    "row_counts": {
+      "total": 260,
+      "train": 182,
+      "val": 26,
+      "test": 52
+    },
+    "split_time_bounds_s": {
+      "train": [
+        0.3,
+        362.3
+      ],
+      "val": [
+        364.3,
+        414.3
+      ],
+      "test": [
+        416.3,
+        518.3
+      ]
+    },
+    "feature_count": 22,
+    "feature_names": [
+      "demand_mult",
+      "active_vehicles",
+      "ns_queue",
+      "ew_queue",
+      "total_queue",
+      "avg_speed_kmh",
+      "avg_wait_s",
+      "occupancy_pct",
+      "throughput_vph",
+      "co2_rate_gps",
+      "fuel_rate_mlps",
+      "weather_code",
+      "signal_phase_code",
+      "precipitation_mm_h",
+      "visibility_m",
+      "temperature_c",
+      "humidity_pct",
+      "wind_speed_ms",
+      "speed_limit_factor",
+      "decel_factor",
+      "headway_factor",
+      "emission_factor"
+    ],
+    "window_shapes": {
+      "seq_len": 6,
+      "X_train": [
+        176,
+        6,
+        22
+      ],
+      "X_val": [
+        20,
+        6,
+        22
+      ],
+      "X_test": [
+        46,
+        6,
+        22
+      ]
+    },
+    "outputs": [
+      "data/processed/phase1_microscopic_weather_splits.npz",
+      "data/processed/phase1_microscopic_weather_windows.npz"
+    ]
+  }
+}

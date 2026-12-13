@@ -1,0 +1,24 @@
+{
+  "protocol": "IEEE Reproducible Multi-Seed Traffic Control Evaluation",
+  "seeds": [42, 108, 256, 512, 1024],
+  "controllers": ["fixed_time", "actuated", "dqn", "ppo", "gnn_ppo"],
+  "ablation_variants": [
+    "A_RL_only",
+    "B_RL_LSTM",
+    "C_RL_GNN",
+    "D_RL_LSTM_GNN",
+    "E_RL_LSTM_GNN_Weather",
+    "F_Full_System_With_Emergency"
+  ],
+  "scenarios": [
+    "normal",
+    "peak",
+    "low",
+    "rain",
+    "fog",
+    "emergency",
+    "peak_rain",
+    "peak_emergency",
+    "rain_emergency"
+  ]
+}

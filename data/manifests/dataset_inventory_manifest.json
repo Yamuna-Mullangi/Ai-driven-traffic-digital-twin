@@ -1,0 +1,45 @@
+{
+  "generated_at_utc": "2026-11-28T18:17:09.982765+00:00",
+  "files": [
+    {
+      "file": "data/PEMS-BAY.csv",
+      "sha256": "c39dc8f5f3a7f1e9e9deeab1f3fdfa7b87d2b4e45b4075d4c3bd3c62c3051ef2",
+      "rows": 52116,
+      "columns": 326,
+      "missing_nan_pct": 0.0,
+      "duplicate_rows": 0
+    },
+    {
+      "file": "data/PEMS-BAY-META.csv",
+      "sha256": "70e20aca2cc019c100eb83e13811845e801aca366051009327f027648f662213",
+      "rows": 325,
+      "columns": 18,
+      "missing_nan_pct": 0.4615,
+      "duplicate_rows": 0
+    },
+    {
+      "file": "data/dataset_b_microscopic_trajectories.csv",
+      "sha256": "7785eb5baaadb56eaab2b90b9bcfb2da8fbb6777a62b7a012525b69e6df9ca52",
+      "rows": 260,
+      "columns": 14,
+      "missing_nan_pct": 0.0,
+      "duplicate_rows": 0
+    },
+    {
+      "file": "data/dataset_c_weather_aligned.csv",
+      "sha256": "67c6c174576fa463a636244ac71a0fad111e3095b51f7c84e9846cc4b41b6efa",
+      "rows": 260,
+      "columns": 11,
+      "missing_nan_pct": 0.0,
+      "duplicate_rows": 0
+    },
+    {
+      "file": "data/sumo_lstm_trajectories.csv",
+      "sha256": "90cac9ac17e823e2c114122341cf2953285854079ff2fdffe5bc91958d1ec22b",
+      "rows": 426,
+      "columns": 11,
+      "missing_nan_pct": 0.0,
+      "duplicate_rows": 0
+    }
+  ]
+}

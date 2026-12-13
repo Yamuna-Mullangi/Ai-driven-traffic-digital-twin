@@ -1,0 +1,814 @@
+{
+  "generated_at_utc": "2026-11-28T18:17:09.982765+00:00",
+  "datasets": [
+    {
+      "file": "data/PEMS-BAY.csv",
+      "sha256": "c39dc8f5f3a7f1e9e9deeab1f3fdfa7b87d2b4e45b4075d4c3bd3c62c3051ef2",
+      "size_bytes": 85718439,
+      "rows": 52116,
+      "columns": 326,
+      "attribute_names_preview": [
+        "Unnamed: 0",
+        "400001..414694 (325 sensor IDs)"
+      ],
+      "sensor_count": 325,
+      "dtypes_summary": {
+        "float64": 325,
+        "str": 1
+      },
+      "missing_nan_count": 0,
+      "missing_nan_pct": 0.0,
+      "zero_speed_dropout_count": 521,
+      "zero_speed_dropout_pct": 0.0031,
+      "duplicate_rows": 0,
+      "iqr_outlier_cells": 1634310,
+      "z3_outlier_cells": 478327,
+      "global_summary": {
+        "min": 0.0,
+        "max": 85.1,
+        "mean": 62.6196,
+        "std": 9.5944
+      },
+      "units": "miles per hour (mph); index column is ISO datetime string",
+      "time_info": {
+        "time_column": "Unnamed: 0",
+        "start": "2017-01-01 00:00:00",
+        "end": "2017-06-30 23:55:00",
+        "monotonic_increasing": true,
+        "duplicate_timestamps": 0,
+        "nominal_frequency": "0 days 00:05:00",
+        "nominal_step_seconds": 300.0,
+        "irregular_gap_count": 1,
+        "parse_failures": 0
+      },
+      "intended_module": "Highway speed forecasting & 325-node spatial GNN (strictly decoupled from SUMO intersection RL)"
+    },
+    {
+      "file": "data/PEMS-BAY-META.csv",
+      "sha256": "70e20aca2cc019c100eb83e13811845e801aca366051009327f027648f662213",
+      "size_bytes": 43875,
+      "rows": 325,
+      "columns": 18,
+      "attribute_names": [
+        "sensor_id",
+        "Fwy",
+        "Dir",
+        "District",
+        "County",
+        "City",
+        "State_PM",
+        "Abs_PM",
+        "Latitude",
+        "Longitude",
+        "Length",
+        "Type",
+        "Lanes",
+        "Name",
+        "User_ID_1",
+        "User_ID_2",
+        "User_ID_3",
+        "User_ID_4"
+      ],
+      "dtypes": {
+        "sensor_id": "int64",
+        "Fwy": "int64",
+        "Dir": "str",
+        "District": "int64",
+        "County": "int64",
+        "City": "float64",
+        "State_PM": "str",
+        "Abs_PM": "float64",
+        "Latitude": "float64",
+        "Longitude": "float64",
+        "Length": "float64",
+        "Type": "str",
+        "Lanes": "int64",
+        "Name": "str",
+        "User_ID_1": "str",
+        "User_ID_2": "str",
+        "User_ID_3": "int64",
+        "User_ID_4": "int64"
+      },
+      "missing_nan_count": 27,
+      "missing_nan_pct": 0.4615,
+      "duplicate_rows": 0,
+      "iqr_outlier_cells_total": 377,
+      "z3_outlier_cells_total": 24,
+      "units": "sensor_id (int); Latitude/Longitude (deg); Abs_PM & Length (mi); Lanes (count)",
+      "time_info": {
+        "static_table": true
+      },
+      "intended_module": "Spatial sensor graph construction & sensor-ID alignment",
+      "per_column": {
+        "sensor_id": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 6,
+          "z3_outlier_count": 6,
+          "min": 400001.0,
+          "max": 414694.0,
+          "mean": 402802.8185,
+          "std": 3060.4676
+        },
+        "Fwy": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 69,
+          "z3_outlier_count": 0,
+          "min": 17.0,
+          "max": 880.0,
+          "mean": 271.8646,
+          "std": 284.8011
+        },
+        "Dir": {
+          "dtype": "str",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 4
+        },
+        "District": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 4.0,
+          "max": 4.0,
+          "mean": 4.0,
+          "std": 0.0
+        },
+        "County": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 85.0,
+          "max": 85.0,
+          "mean": 85.0,
+          "std": 0.0
+        },
+        "City": {
+          "dtype": "float64",
+          "missing_count": 27,
+          "missing_pct": 8.3077,
+          "iqr_outlier_count": 113,
+          "z3_outlier_count": 8,
+          "min": 10340.0,
+          "max": 77000.0,
+          "mean": 62400.3221,
+          "std": 15220.7713
+        },
+        "State_PM": {
+          "dtype": "str",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 237
+        },
+        "Abs_PM": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 68,
+          "z3_outlier_count": 0,
+          "min": 0.11,
+          "max": 398.327,
+          "mean": 88.3711,
+          "std": 155.9686
+        },
+        "Latitude": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 37.2504,
+          "max": 37.4275,
+          "mean": 37.3447,
+          "std": 0.0506
+        },
+        "Longitude": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": -122.0795,
+          "max": -121.8403,
+          "mean": -121.9401,
+          "std": 0.07
+        },
+        "Length": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 26,
+          "z3_outlier_count": 6,
+          "min": 0.05,
+          "max": 2.89,
+          "mean": 0.5531,
+          "std": 0.4064
+        },
+        "Type": {
+          "dtype": "str",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 2
+        },
+        "Lanes": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 9,
+          "z3_outlier_count": 2,
+          "min": 1.0,
+          "max": 6.0,
+          "mean": 3.5938,
+          "std": 0.842
+        },
+        "Name": {
+          "dtype": "str",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 247
+        },
+        "User_ID_1": {
+          "dtype": "str",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 242
+        },
+        "User_ID_2": {
+          "dtype": "str",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 325
+        },
+        "User_ID_3": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 77,
+          "z3_outlier_count": 2,
+          "min": 17141.0,
+          "max": 999828.0,
+          "mean": 887617.7938,
+          "std": 279845.691
+        },
+        "User_ID_4": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 9,
+          "z3_outlier_count": 0,
+          "min": 417004.0,
+          "max": 443406.0,
+          "mean": 425414.9138,
+          "std": 7083.573
+        }
+      }
+    },
+    {
+      "file": "data/dataset_b_microscopic_trajectories.csv",
+      "sha256": "7785eb5baaadb56eaab2b90b9bcfb2da8fbb6777a62b7a012525b69e6df9ca52",
+      "size_bytes": 16774,
+      "rows": 260,
+      "columns": 14,
+      "attribute_names": [
+        "sim_time_s",
+        "weather",
+        "demand_mult",
+        "active_vehicles",
+        "ns_queue",
+        "ew_queue",
+        "total_queue",
+        "avg_speed_kmh",
+        "avg_wait_s",
+        "occupancy_pct",
+        "throughput_vph",
+        "signal_phase",
+        "co2_rate_gps",
+        "fuel_rate_mlps"
+      ],
+      "dtypes": {
+        "sim_time_s": "float64",
+        "weather": "str",
+        "demand_mult": "float64",
+        "active_vehicles": "int64",
+        "ns_queue": "int64",
+        "ew_queue": "int64",
+        "total_queue": "int64",
+        "avg_speed_kmh": "float64",
+        "avg_wait_s": "float64",
+        "occupancy_pct": "float64",
+        "throughput_vph": "int64",
+        "signal_phase": "str",
+        "co2_rate_gps": "float64",
+        "fuel_rate_mlps": "float64"
+      },
+      "missing_nan_count": 0,
+      "missing_nan_pct": 0.0,
+      "duplicate_rows": 0,
+      "iqr_outlier_cells_total": 109,
+      "z3_outlier_cells_total": 25,
+      "units": "sim_time_s (s); avg_speed_kmh (km/h); avg_wait_s (s); queues/vehicles (count); throughput_vph (veh/h); co2_rate_gps (g/s); fuel_rate_mlps (mL/s)",
+      "time_info": {
+        "time_column": "sim_time_s",
+        "start_s": 0.3,
+        "end_s": 518.3,
+        "monotonic_increasing": true,
+        "duplicate_timestamps": 0,
+        "nominal_step_seconds": 2.0,
+        "irregular_gap_count": 0
+      },
+      "intended_module": "Microscopic intersection telemetry & forecasting reference",
+      "per_column": {
+        "sim_time_s": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 0.3,
+          "max": 518.3,
+          "mean": 259.3,
+          "std": 150.11
+        },
+        "weather": {
+          "dtype": "str",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 3
+        },
+        "demand_mult": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 0.4,
+          "max": 1.5,
+          "mean": 0.9635,
+          "std": 0.3882
+        },
+        "active_vehicles": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 1.0,
+          "max": 22.0,
+          "mean": 11.0654,
+          "std": 5.1976
+        },
+        "ns_queue": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 41,
+          "z3_outlier_count": 5,
+          "min": 0.0,
+          "max": 8.0,
+          "mean": 0.8885,
+          "std": 1.5289
+        },
+        "ew_queue": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 21,
+          "z3_outlier_count": 6,
+          "min": 0.0,
+          "max": 8.0,
+          "mean": 0.7731,
+          "std": 1.5033
+        },
+        "total_queue": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 11,
+          "z3_outlier_count": 6,
+          "min": 0.0,
+          "max": 8.0,
+          "mean": 1.6615,
+          "std": 1.8126
+        },
+        "avg_speed_kmh": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 5,
+          "z3_outlier_count": 0,
+          "min": 15.0,
+          "max": 49.7,
+          "mean": 29.3585,
+          "std": 7.7974
+        },
+        "avg_wait_s": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 0.0,
+          "max": 4.3,
+          "mean": 1.3935,
+          "std": 1.0943
+        },
+        "occupancy_pct": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 2,
+          "min": 0.0,
+          "max": 32.8,
+          "mean": 11.8896,
+          "std": 6.2366
+        },
+        "throughput_vph": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 7,
+          "z3_outlier_count": 0,
+          "min": 0.0,
+          "max": 2460.0,
+          "mean": 1413.0,
+          "std": 476.2985
+        },
+        "signal_phase": {
+          "dtype": "str",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 4
+        },
+        "co2_rate_gps": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 12,
+          "z3_outlier_count": 3,
+          "min": 0.71,
+          "max": 137.5,
+          "mean": 31.7744,
+          "std": 20.9759
+        },
+        "fuel_rate_mlps": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 12,
+          "z3_outlier_count": 3,
+          "min": 0.31,
+          "max": 59.54,
+          "mean": 13.7583,
+          "std": 9.0824
+        }
+      }
+    },
+    {
+      "file": "data/dataset_c_weather_aligned.csv",
+      "sha256": "67c6c174576fa463a636244ac71a0fad111e3095b51f7c84e9846cc4b41b6efa",
+      "size_bytes": 13895,
+      "rows": 260,
+      "columns": 11,
+      "attribute_names": [
+        "sim_time_s",
+        "condition",
+        "precipitation_mm_h",
+        "visibility_m",
+        "temperature_c",
+        "humidity_pct",
+        "wind_speed_ms",
+        "speed_limit_factor",
+        "decel_factor",
+        "headway_factor",
+        "emission_factor"
+      ],
+      "dtypes": {
+        "sim_time_s": "float64",
+        "condition": "str",
+        "precipitation_mm_h": "float64",
+        "visibility_m": "int64",
+        "temperature_c": "float64",
+        "humidity_pct": "int64",
+        "wind_speed_ms": "float64",
+        "speed_limit_factor": "float64",
+        "decel_factor": "float64",
+        "headway_factor": "float64",
+        "emission_factor": "float64"
+      },
+      "missing_nan_count": 0,
+      "missing_nan_pct": 0.0,
+      "duplicate_rows": 0,
+      "iqr_outlier_cells_total": 0,
+      "z3_outlier_cells_total": 0,
+      "units": "sim_time_s (s); precipitation_mm_h (mm/h); visibility_m (m); temperature_c (degC); humidity_pct (%); wind_speed_ms (m/s); physics factors (dimensionless)",
+      "time_info": {
+        "time_column": "sim_time_s",
+        "start_s": 0.3,
+        "end_s": 518.3,
+        "monotonic_increasing": true,
+        "duplicate_timestamps": 0,
+        "nominal_step_seconds": 2.0,
+        "irregular_gap_count": 0
+      },
+      "intended_module": "Weather-aligned physics & emissions calibration",
+      "per_column": {
+        "sim_time_s": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 0.3,
+          "max": 518.3,
+          "mean": 259.3,
+          "std": 150.11
+        },
+        "condition": {
+          "dtype": "str",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 3
+        },
+        "precipitation_mm_h": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 0.0,
+          "max": 14.2,
+          "mean": 3.6738,
+          "std": 6.1413
+        },
+        "visibility_m": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 160.0,
+          "max": 10000.0,
+          "mean": 6215.3846,
+          "std": 4416.2856
+        },
+        "temperature_c": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 11.5,
+          "max": 22.4,
+          "mean": 19.0919,
+          "std": 4.1929
+        },
+        "humidity_pct": {
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 48.0,
+          "max": 97.0,
+          "mean": 66.8885,
+          "std": 22.034
+        },
+        "wind_speed_ms": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 1.2,
+          "max": 7.4,
+          "mean": 3.2896,
+          "std": 2.4198
+        },
+        "speed_limit_factor": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 0.62,
+          "max": 1.0,
+          "mean": 0.8784,
+          "std": 0.15
+        },
+        "decel_factor": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 0.72,
+          "max": 1.0,
+          "mean": 0.8943,
+          "std": 0.1251
+        },
+        "headway_factor": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 1.0,
+          "max": 1.45,
+          "mean": 1.1591,
+          "std": 0.189
+        },
+        "emission_factor": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 1.0,
+          "max": 1.14,
+          "mean": 1.0494,
+          "std": 0.0604
+        }
+      }
+    },
+    {
+      "file": "data/sumo_lstm_trajectories.csv",
+      "sha256": "90cac9ac17e823e2c114122341cf2953285854079ff2fdffe5bc91958d1ec22b",
+      "size_bytes": 23222,
+      "rows": 426,
+      "columns": 11,
+      "attribute_names": [
+        "regime_idx",
+        "sim_time",
+        "ns_count",
+        "ew_count",
+        "ns_queue",
+        "ew_queue",
+        "avg_speed_mps",
+        "phase_ns",
+        "weather_code",
+        "total_vehicles",
+        "avg_speed_kmh"
+      ],
+      "dtypes": {
+        "regime_idx": "float64",
+        "sim_time": "float64",
+        "ns_count": "float64",
+        "ew_count": "float64",
+        "ns_queue": "float64",
+        "ew_queue": "float64",
+        "avg_speed_mps": "float64",
+        "phase_ns": "float64",
+        "weather_code": "float64",
+        "total_vehicles": "float64",
+        "avg_speed_kmh": "float64"
+      },
+      "missing_nan_count": 0,
+      "missing_nan_pct": 0.0,
+      "duplicate_rows": 0,
+      "iqr_outlier_cells_total": 9,
+      "z3_outlier_cells_total": 15,
+      "units": "sim_time (s); queues/counts (veh); avg_speed_mps (m/s); avg_speed_kmh (km/h); phase_ns & weather_code (categorical codes)",
+      "time_info": {
+        "time_column": "sim_time",
+        "start_s": 5.1,
+        "end_s": 355.1,
+        "monotonic_increasing": false,
+        "duplicate_timestamps": 355,
+        "nominal_step_seconds": 5.0,
+        "irregular_gap_count": 5
+      },
+      "intended_module": "Native SUMO intersection LSTM training & validation",
+      "per_column": {
+        "regime_idx": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 2.5,
+          "std": 1.7078
+        },
+        "sim_time": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 5.1,
+          "max": 355.1,
+          "mean": 180.1,
+          "std": 102.4695
+        },
+        "ns_count": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 2,
+          "min": 0.0,
+          "max": 9.0,
+          "mean": 3.7207,
+          "std": 1.6314
+        },
+        "ew_count": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 0.0,
+          "max": 7.0,
+          "mean": 3.2465,
+          "std": 1.4118
+        },
+        "ns_queue": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 1,
+          "z3_outlier_count": 5,
+          "min": 0.0,
+          "max": 6.0,
+          "mean": 0.9554,
+          "std": 1.3128
+        },
+        "ew_queue": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 2,
+          "min": 0.0,
+          "max": 5.0,
+          "mean": 0.8709,
+          "std": 1.1444
+        },
+        "avg_speed_mps": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 5,
+          "z3_outlier_count": 3,
+          "min": 5.3875,
+          "max": 13.845,
+          "mean": 8.5614,
+          "std": 1.5821
+        },
+        "phase_ns": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.5,
+          "std": 0.5
+        },
+        "weather_code": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 0,
+          "z3_outlier_count": 0,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.3333,
+          "std": 0.3727
+        },
+        "total_vehicles": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 1,
+          "z3_outlier_count": 0,
+          "min": 3.0,
+          "max": 12.0,
+          "mean": 6.9671,
+          "std": 1.8446
+        },
+        "avg_speed_kmh": {
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "iqr_outlier_count": 2,
+          "z3_outlier_count": 3,
+          "min": 19.2,
+          "max": 49.8,
+          "mean": 30.0953,
+          "std": 5.3543
+        }
+      }
+    }
+  ]
+}

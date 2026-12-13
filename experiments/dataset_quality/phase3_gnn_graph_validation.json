@@ -1,0 +1,28 @@
+{
+  "generated_at_utc": "2026-11-28T18:29:25.563874+00:00",
+  "num_nodes": 16,
+  "sensor_ids_aligned_with_windows": true,
+  "directed_edges_excl_self": 90,
+  "undirected_edges_excl_self": 45,
+  "connected_components": 1,
+  "component_sizes": [
+    16
+  ],
+  "isolated_nodes": 0,
+  "degree_stats": {
+    "min": 2,
+    "median": 6.0,
+    "mean": 5.62,
+    "max": 8
+  },
+  "weighted_adj_symmetric": true,
+  "norm_adj_symmetric": true,
+  "norm_adj_eigenvalue_range": [
+    1e-05,
+    1.0
+  ],
+  "node_feature_shape": [
+    16,
+    4
+  ]
+}

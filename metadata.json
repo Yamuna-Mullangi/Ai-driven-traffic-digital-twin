@@ -1,0 +1,8 @@
+{
+  "name": "NexusTwin ITS — AI-Driven Traffic Digital Twin",
+  "description": "Closed-loop AI-driven traffic Digital Twin integrating microscopic traffic simulation, temporal LSTM forecasting, spatial GNN modeling, PPO/DQN signal optimization, emergency preemption, weather physics, and HBEFA3 emission analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

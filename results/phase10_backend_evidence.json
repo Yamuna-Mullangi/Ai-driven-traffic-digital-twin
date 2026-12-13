@@ -1,0 +1,220 @@
+{
+  "env_validation": {
+    "valid": true,
+    "database_backend": "sqlite_fallback",
+    "database_url_masked": "sqlite:///./results/nexustwin.db",
+    "configured_database_url_masked": "sqlite:///./results/nexustwin.db",
+    "sumo_home_set": true,
+    "sumo_home_exists": true,
+    "ws_url": "ws://localhost:8000/ws/simulation",
+    "gemini_api_key_status": "placeholder_or_unset",
+    "maps_api_key_status": "unset",
+    "warnings": []
+  },
+  "mask_check": {
+    "masked_sample": "postgresql://postgres:***@db.example.com:5432/nexustwin",
+    "secret_leaked": false
+  },
+  "migrations": [
+    {
+      "version": "v1_core_simulation_tables",
+      "description": "Create simulation_runs, signal_decisions, model_evaluations"
+    },
+    {
+      "version": "v2_phase10_telemetry_predictions_configs_benchmarks",
+      "description": "Add traffic_metrics, predictions, controller_configs, benchmark_results, schema_migrations"
+    }
+  ],
+  "rest_endpoints": {
+    "/health": {
+      "status": "ok",
+      "sumo_started": false,
+      "database": "sqlite_fallback",
+      "database_url_masked": "sqlite:///./results/nexustwin.db",
+      "active_run_id": null,
+      "ws_clients": 0,
+      "loaded_rl_agents": [
+        "dqn",
+        "full_ppo",
+        "gnn_ppo",
+        "lstm_gnn_ppo",
+        "lstm_ppo",
+        "ppo"
+      ],
+      "gnn_verified": true,
+      "lstm_trained": true,
+      "env": {
+        "valid": true,
+        "database_backend": "sqlite_fallback",
+        "database_url_masked": "sqlite:///./results/nexustwin.db",
+        "configured_database_url_masked": "sqlite:///./results/nexustwin.db",
+        "sumo_home_set": true,
+        "sumo_home_exists": true,
+        "ws_url": "ws://localhost:8000/ws/simulation",
+        "gemini_api_key_status": "placeholder_or_unset",
+        "maps_api_key_status": "unset",
+        "warnings": []
+      }
+    },
+    "/api/simulation/status": {
+      "status_code": 200,
+      "sumo_started": true,
+      "obs_dim": 0
+    },
+    "/api/weather": {
+      "weather": "rain",
+      "weatherPhysics": {
+        "condition": "rain",
+        "label": "Heavy Rainfall (Wet Asphalt)",
+        "precipitationMmH": 14.2,
+        "visibilityMeters": 1800.0,
+        "temperatureC": 16.8,
+        "humidityPct": 89.0,
+        "windSpeedMs": 7.4,
+        "speedLimitFactor": 0.78,
+        "decelFactor": 0.72,
+        "headwayFactor": 1.32,
+        "emissionFactor": 1.14
+      }
+    },
+    "/api/emergency": {
+      "vehicle_id": "EV-1-1"
+    },
+    "/api/optimize": {
+      "activeVariant": "full_ppo",
+      "inferenceTimeMs": 2.343,
+      "simTime": 0.2
+    },
+    "/api/telemetry": {
+      "history_len": 2,
+      "db_metrics_count": 7,
+      "simTime": 2.7
+    },
+    "/api/predictions": {
+      "live_rows": 3,
+      "db_predictions_count": 21
+    },
+    "/api/experiments": {
+      "totalRuns": 12,
+      "created_id": 12
+    },
+    "/api/benchmarks": {
+      "count": 8
+    },
+    "/api/analytics": {
+      "simulation_runs": 12,
+      "traffic_metrics": 7,
+      "signal_decisions": 2,
+      "predictions": 21,
+      "controller_configs": 10,
+      "benchmark_results": 8
+    }
+  },
+  "websocket_multi_client": {
+    "client1_ticks": [
+      {
+        "simTime": 2.8,
+        "phase": "NS_GREEN",
+        "clients": 1,
+        "vehicles": 5
+      },
+      {
+        "simTime": 2.9,
+        "phase": "NS_GREEN",
+        "clients": 2,
+        "vehicles": 5
+      },
+      {
+        "simTime": 3.0,
+        "phase": "NS_GREEN",
+        "clients": 2,
+        "vehicles": 5
+      }
+    ],
+    "client2_concurrent_ticks": [
+      {
+        "simTime": 2.9,
+        "phase": "NS_GREEN",
+        "clients": 2
+      },
+      {
+        "simTime": 3.0,
+        "phase": "NS_GREEN",
+        "clients": 2
+      },
+      {
+        "simTime": 3.1,
+        "phase": "NS_GREEN",
+        "clients": 2
+      },
+      {
+        "simTime": 3.2,
+        "phase": "NS_GREEN",
+        "clients": 2
+      }
+    ],
+    "client2_after_client1_disconnect": [
+      {
+        "simTime": 3.3,
+        "clients": 1
+      },
+      {
+        "simTime": 3.4,
+        "clients": 1
+      }
+    ],
+    "reconnect_client3_ticks": [
+      {
+        "simTime": 3.5,
+        "clients": 1
+      },
+      {
+        "simTime": 3.6,
+        "clients": 1
+      }
+    ],
+    "config_ack_over_ws": true
+  },
+  "what_if_scenario": {
+    "ok": true,
+    "storedRunId": 10,
+    "scenarioName": "phase10_verify_rain_peak",
+    "candidate": {
+      "controller": "gnn_ppo",
+      "resolvedAgent": "full_ppo",
+      "weather": "rain",
+      "demandMultiplier": 1.2,
+      "emergency": true,
+      "durationSec": 35.0,
+      "seed": 42,
+      "avgWaitingTimeSec": 0.4561,
+      "avgQueueLength": 1.6,
+      "avgSpeedKmh": 29.694,
+      "throughputVehicles": 5,
+      "totalCo2Kg": 0.0,
+      "totalFuelL": 0.0,
+      "emergencyDelaySec": 0.0
+    },
+    "baseline": {
+      "controller": "fixed_time",
+      "resolvedAgent": "fixed_time",
+      "weather": "rain",
+      "demandMultiplier": 1.2,
+      "emergency": true,
+      "durationSec": 35.0,
+      "seed": 42,
+      "avgWaitingTimeSec": 1.544,
+      "avgQueueLength": 2.8714,
+      "avgSpeedKmh": 27.3034,
+      "throughputVehicles": 5,
+      "totalCo2Kg": 0.0,
+      "totalFuelL": 0.0,
+      "emergencyDelaySec": 0.0
+    },
+    "deltas": {
+      "waitingTimeDeltaPct": -70.46,
+      "queueDeltaPct": -44.28,
+      "throughputDeltaPct": 0.0
+    }
+  }
+}

@@ -1,0 +1,1166 @@
+{
+  "feature_fusion": {
+    "core_features_11d": [
+      "ns_count_norm",
+      "ew_count_norm",
+      "ns_queue_norm",
+      "ew_queue_norm",
+      "ns_wait_norm",
+      "ew_wait_norm",
+      "avg_speed_norm",
+      "ns_occupancy_norm",
+      "ew_occupancy_norm",
+      "phase_ns_green",
+      "phase_timer_norm"
+    ],
+    "lstm_features_6d": [
+      "lstm_5s_speed_norm",
+      "lstm_15s_speed_norm",
+      "lstm_5s_ns_queue_norm",
+      "lstm_5s_ew_queue_norm",
+      "lstm_15s_ns_queue_norm",
+      "lstm_15s_ew_queue_norm"
+    ],
+    "gnn_features_4d": [
+      "gnn_ns_pressure",
+      "gnn_ew_pressure",
+      "gnn_spillback_risk",
+      "gnn_corridor_imbalance"
+    ],
+    "sumo_graph_nodes": [
+      "J0",
+      "N_in",
+      "S_in",
+      "E_in",
+      "W_in"
+    ],
+    "ablation_dims": {
+      "ppo_only": 11,
+      "lstm_ppo": 17,
+      "gnn_ppo": 15,
+      "lstm_gnn_ppo": 21
+    }
+  },
+  "eval_seeds": [
+    42,
+    108,
+    256,
+    512,
+    1024
+  ],
+  "episode_sec": 180.0,
+  "causal_prediction_traces": [
+    {
+      "regime": "stationary_peak",
+      "seed": 42,
+      "steps": 60,
+      "speed_5s_mae_kmh": 2.8534,
+      "speed_15s_mae_kmh": 2.7527,
+      "total_queue_5s_mae": 1.1672
+    },
+    {
+      "regime": "dynamic_surge_rain",
+      "seed": 42,
+      "steps": 60,
+      "speed_5s_mae_kmh": 9.0845,
+      "speed_15s_mae_kmh": 9.6073,
+      "total_queue_5s_mae": 6.4138
+    }
+  ],
+  "regimes": {
+    "stationary_peak": {
+      "config": {
+        "weather": "clear",
+        "demand_scale": 1.45,
+        "wave": "none"
+      },
+      "variants": [
+        {
+          "mode": "ppo_only",
+          "label": "A. PPO (No LSTM/GNN)",
+          "state_dim": 11,
+          "aggregate": {
+            "avg_wait_sec": {
+              "mean": 0.4661,
+              "std": 0.0301,
+              "ci95": 0.0374
+            },
+            "avg_queue_veh": {
+              "mean": 2.3156,
+              "std": 0.1232,
+              "ci95": 0.153
+            },
+            "avg_delay_sec": {
+              "mean": 0.9229,
+              "std": 0.0204,
+              "ci95": 0.0253
+            },
+            "avg_travel_time_sec": {
+              "mean": 24.532,
+              "std": 0.244,
+              "ci95": 0.3029
+            },
+            "throughput_veh": {
+              "mean": 99.6,
+              "std": 0.5477,
+              "ci95": 0.6801
+            },
+            "episode_reward": {
+              "mean": 5.6157,
+              "std": 0.32,
+              "ci95": 0.3974
+            },
+            "executed_switches": {
+              "mean": 15.0,
+              "std": 0.0,
+              "ci95": 0.0
+            },
+            "inference_ms": {
+              "mean": 0.2173,
+              "std": 0.0066,
+              "ci95": 0.0082
+            }
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "episode_reward": 5.9939,
+              "avg_wait_sec": 0.4281,
+              "avg_queue_veh": 2.1567,
+              "avg_delay_sec": 0.8942,
+              "avg_travel_time_sec": 24.19,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2193
+            },
+            {
+              "seed": 108,
+              "episode_reward": 5.7739,
+              "avg_wait_sec": 0.4549,
+              "avg_queue_veh": 2.2756,
+              "avg_delay_sec": 0.9095,
+              "avg_travel_time_sec": 24.43,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2094
+            },
+            {
+              "seed": 256,
+              "episode_reward": 5.4743,
+              "avg_wait_sec": 0.4689,
+              "avg_queue_veh": 2.325,
+              "avg_delay_sec": 0.9315,
+              "avg_travel_time_sec": 24.53,
+              "throughput_veh": 99,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2256
+            },
+            {
+              "seed": 512,
+              "episode_reward": 5.6862,
+              "avg_wait_sec": 0.467,
+              "avg_queue_veh": 2.3211,
+              "avg_delay_sec": 0.9369,
+              "avg_travel_time_sec": 24.68,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.212
+            },
+            {
+              "seed": 1024,
+              "episode_reward": 5.1502,
+              "avg_wait_sec": 0.5114,
+              "avg_queue_veh": 2.4994,
+              "avg_delay_sec": 0.9426,
+              "avg_travel_time_sec": 24.83,
+              "throughput_veh": 99,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2204
+            }
+          ],
+          "causal_trace": null,
+          "vs_ppo_only": {
+            "verdict": "BASELINE"
+          }
+        },
+        {
+          "mode": "lstm_ppo",
+          "label": "B. LSTM + PPO",
+          "state_dim": 17,
+          "aggregate": {
+            "avg_wait_sec": {
+              "mean": 0.4661,
+              "std": 0.0301,
+              "ci95": 0.0374
+            },
+            "avg_queue_veh": {
+              "mean": 2.3156,
+              "std": 0.1232,
+              "ci95": 0.153
+            },
+            "avg_delay_sec": {
+              "mean": 0.9229,
+              "std": 0.0204,
+              "ci95": 0.0253
+            },
+            "avg_travel_time_sec": {
+              "mean": 24.532,
+              "std": 0.244,
+              "ci95": 0.3029
+            },
+            "throughput_veh": {
+              "mean": 99.6,
+              "std": 0.5477,
+              "ci95": 0.6801
+            },
+            "episode_reward": {
+              "mean": 5.6157,
+              "std": 0.32,
+              "ci95": 0.3974
+            },
+            "executed_switches": {
+              "mean": 15.0,
+              "std": 0.0,
+              "ci95": 0.0
+            },
+            "inference_ms": {
+              "mean": 0.274,
+              "std": 0.0665,
+              "ci95": 0.0826
+            }
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "episode_reward": 5.9939,
+              "avg_wait_sec": 0.4281,
+              "avg_queue_veh": 2.1567,
+              "avg_delay_sec": 0.8942,
+              "avg_travel_time_sec": 24.19,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2249
+            },
+            {
+              "seed": 108,
+              "episode_reward": 5.7739,
+              "avg_wait_sec": 0.4549,
+              "avg_queue_veh": 2.2756,
+              "avg_delay_sec": 0.9095,
+              "avg_travel_time_sec": 24.43,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.222
+            },
+            {
+              "seed": 256,
+              "episode_reward": 5.4743,
+              "avg_wait_sec": 0.4689,
+              "avg_queue_veh": 2.325,
+              "avg_delay_sec": 0.9315,
+              "avg_travel_time_sec": 24.53,
+              "throughput_veh": 99,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2301
+            },
+            {
+              "seed": 512,
+              "episode_reward": 5.6862,
+              "avg_wait_sec": 0.467,
+              "avg_queue_veh": 2.3211,
+              "avg_delay_sec": 0.9369,
+              "avg_travel_time_sec": 24.68,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3547
+            },
+            {
+              "seed": 1024,
+              "episode_reward": 5.1502,
+              "avg_wait_sec": 0.5114,
+              "avg_queue_veh": 2.4994,
+              "avg_delay_sec": 0.9426,
+              "avg_travel_time_sec": 24.83,
+              "throughput_veh": 99,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3385
+            }
+          ],
+          "causal_trace": null,
+          "vs_ppo_only": {
+            "wait": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            },
+            "queue": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            }
+          }
+        },
+        {
+          "mode": "gnn_ppo",
+          "label": "C. GNN + PPO",
+          "state_dim": 15,
+          "aggregate": {
+            "avg_wait_sec": {
+              "mean": 0.4661,
+              "std": 0.0301,
+              "ci95": 0.0374
+            },
+            "avg_queue_veh": {
+              "mean": 2.3156,
+              "std": 0.1232,
+              "ci95": 0.153
+            },
+            "avg_delay_sec": {
+              "mean": 0.9229,
+              "std": 0.0204,
+              "ci95": 0.0253
+            },
+            "avg_travel_time_sec": {
+              "mean": 24.532,
+              "std": 0.244,
+              "ci95": 0.3029
+            },
+            "throughput_veh": {
+              "mean": 99.6,
+              "std": 0.5477,
+              "ci95": 0.6801
+            },
+            "episode_reward": {
+              "mean": 5.6157,
+              "std": 0.32,
+              "ci95": 0.3974
+            },
+            "executed_switches": {
+              "mean": 15.0,
+              "std": 0.0,
+              "ci95": 0.0
+            },
+            "inference_ms": {
+              "mean": 0.2952,
+              "std": 0.0631,
+              "ci95": 0.0784
+            }
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "episode_reward": 5.9939,
+              "avg_wait_sec": 0.4281,
+              "avg_queue_veh": 2.1567,
+              "avg_delay_sec": 0.8942,
+              "avg_travel_time_sec": 24.19,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2165
+            },
+            {
+              "seed": 108,
+              "episode_reward": 5.7739,
+              "avg_wait_sec": 0.4549,
+              "avg_queue_veh": 2.2756,
+              "avg_delay_sec": 0.9095,
+              "avg_travel_time_sec": 24.43,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2455
+            },
+            {
+              "seed": 256,
+              "episode_reward": 5.4743,
+              "avg_wait_sec": 0.4689,
+              "avg_queue_veh": 2.325,
+              "avg_delay_sec": 0.9315,
+              "avg_travel_time_sec": 24.53,
+              "throughput_veh": 99,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3066
+            },
+            {
+              "seed": 512,
+              "episode_reward": 5.6862,
+              "avg_wait_sec": 0.467,
+              "avg_queue_veh": 2.3211,
+              "avg_delay_sec": 0.9369,
+              "avg_travel_time_sec": 24.68,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3416
+            },
+            {
+              "seed": 1024,
+              "episode_reward": 5.1502,
+              "avg_wait_sec": 0.5114,
+              "avg_queue_veh": 2.4994,
+              "avg_delay_sec": 0.9426,
+              "avg_travel_time_sec": 24.83,
+              "throughput_veh": 99,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3658
+            }
+          ],
+          "causal_trace": null,
+          "vs_ppo_only": {
+            "wait": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            },
+            "queue": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            }
+          }
+        },
+        {
+          "mode": "lstm_gnn_ppo",
+          "label": "D. LSTM + GNN + PPO",
+          "state_dim": 21,
+          "aggregate": {
+            "avg_wait_sec": {
+              "mean": 0.4661,
+              "std": 0.0301,
+              "ci95": 0.0374
+            },
+            "avg_queue_veh": {
+              "mean": 2.3156,
+              "std": 0.1232,
+              "ci95": 0.153
+            },
+            "avg_delay_sec": {
+              "mean": 0.9229,
+              "std": 0.0204,
+              "ci95": 0.0253
+            },
+            "avg_travel_time_sec": {
+              "mean": 24.532,
+              "std": 0.244,
+              "ci95": 0.3029
+            },
+            "throughput_veh": {
+              "mean": 99.6,
+              "std": 0.5477,
+              "ci95": 0.6801
+            },
+            "episode_reward": {
+              "mean": 5.6157,
+              "std": 0.32,
+              "ci95": 0.3974
+            },
+            "executed_switches": {
+              "mean": 15.0,
+              "std": 0.0,
+              "ci95": 0.0
+            },
+            "inference_ms": {
+              "mean": 0.3524,
+              "std": 0.0158,
+              "ci95": 0.0196
+            }
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "episode_reward": 5.9939,
+              "avg_wait_sec": 0.4281,
+              "avg_queue_veh": 2.1567,
+              "avg_delay_sec": 0.8942,
+              "avg_travel_time_sec": 24.19,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3263
+            },
+            {
+              "seed": 108,
+              "episode_reward": 5.7739,
+              "avg_wait_sec": 0.4549,
+              "avg_queue_veh": 2.2756,
+              "avg_delay_sec": 0.9095,
+              "avg_travel_time_sec": 24.43,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3512
+            },
+            {
+              "seed": 256,
+              "episode_reward": 5.4743,
+              "avg_wait_sec": 0.4689,
+              "avg_queue_veh": 2.325,
+              "avg_delay_sec": 0.9315,
+              "avg_travel_time_sec": 24.53,
+              "throughput_veh": 99,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3606
+            },
+            {
+              "seed": 512,
+              "episode_reward": 5.6862,
+              "avg_wait_sec": 0.467,
+              "avg_queue_veh": 2.3211,
+              "avg_delay_sec": 0.9369,
+              "avg_travel_time_sec": 24.68,
+              "throughput_veh": 100,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3566
+            },
+            {
+              "seed": 1024,
+              "episode_reward": 5.1502,
+              "avg_wait_sec": 0.5114,
+              "avg_queue_veh": 2.4994,
+              "avg_delay_sec": 0.9426,
+              "avg_travel_time_sec": 24.83,
+              "throughput_veh": 99,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3675
+            }
+          ],
+          "causal_trace": {
+            "regime": "stationary_peak",
+            "seed": 42,
+            "steps": 60,
+            "speed_5s_mae_kmh": 2.8534,
+            "speed_15s_mae_kmh": 2.7527,
+            "total_queue_5s_mae": 1.1672
+          },
+          "vs_ppo_only": {
+            "wait": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            },
+            "queue": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "dynamic_surge_rain": {
+      "config": {
+        "weather": "rain",
+        "demand_scale": 1.35,
+        "wave": "alternating_surge"
+      },
+      "variants": [
+        {
+          "mode": "ppo_only",
+          "label": "A. PPO (No LSTM/GNN)",
+          "state_dim": 11,
+          "aggregate": {
+            "avg_wait_sec": {
+              "mean": 0.4777,
+              "std": 0.0223,
+              "ci95": 0.0277
+            },
+            "avg_queue_veh": {
+              "mean": 8.7004,
+              "std": 0.4087,
+              "ci95": 0.5074
+            },
+            "avg_delay_sec": {
+              "mean": 1.2625,
+              "std": 0.0279,
+              "ci95": 0.0346
+            },
+            "avg_travel_time_sec": {
+              "mean": 38.924,
+              "std": 0.6115,
+              "ci95": 0.7593
+            },
+            "throughput_veh": {
+              "mean": 157.2,
+              "std": 1.4832,
+              "ci95": 1.8417
+            },
+            "episode_reward": {
+              "mean": 2.3633,
+              "std": 0.9414,
+              "ci95": 1.1689
+            },
+            "executed_switches": {
+              "mean": 15.0,
+              "std": 0.0,
+              "ci95": 0.0
+            },
+            "inference_ms": {
+              "mean": 0.2778,
+              "std": 0.0521,
+              "ci95": 0.0647
+            }
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "episode_reward": 1.7976,
+              "avg_wait_sec": 0.476,
+              "avg_queue_veh": 8.8917,
+              "avg_delay_sec": 1.2658,
+              "avg_travel_time_sec": 39.21,
+              "throughput_veh": 155,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2687
+            },
+            {
+              "seed": 108,
+              "episode_reward": 3.7466,
+              "avg_wait_sec": 0.4425,
+              "avg_queue_veh": 8.0744,
+              "avg_delay_sec": 1.2261,
+              "avg_travel_time_sec": 38.06,
+              "throughput_veh": 159,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2337
+            },
+            {
+              "seed": 256,
+              "episode_reward": 1.2786,
+              "avg_wait_sec": 0.5039,
+              "avg_queue_veh": 9.175,
+              "avg_delay_sec": 1.2992,
+              "avg_travel_time_sec": 39.67,
+              "throughput_veh": 157,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2449
+            },
+            {
+              "seed": 512,
+              "episode_reward": 2.2739,
+              "avg_wait_sec": 0.4834,
+              "avg_queue_veh": 8.7628,
+              "avg_delay_sec": 1.2752,
+              "avg_travel_time_sec": 39.06,
+              "throughput_veh": 157,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2759
+            },
+            {
+              "seed": 1024,
+              "episode_reward": 2.7197,
+              "avg_wait_sec": 0.4827,
+              "avg_queue_veh": 8.5983,
+              "avg_delay_sec": 1.2461,
+              "avg_travel_time_sec": 38.62,
+              "throughput_veh": 158,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3658
+            }
+          ],
+          "causal_trace": null,
+          "vs_ppo_only": {
+            "verdict": "BASELINE"
+          }
+        },
+        {
+          "mode": "lstm_ppo",
+          "label": "B. LSTM + PPO",
+          "state_dim": 17,
+          "aggregate": {
+            "avg_wait_sec": {
+              "mean": 0.4777,
+              "std": 0.0223,
+              "ci95": 0.0277
+            },
+            "avg_queue_veh": {
+              "mean": 8.7004,
+              "std": 0.4087,
+              "ci95": 0.5074
+            },
+            "avg_delay_sec": {
+              "mean": 1.2625,
+              "std": 0.0279,
+              "ci95": 0.0346
+            },
+            "avg_travel_time_sec": {
+              "mean": 38.924,
+              "std": 0.6115,
+              "ci95": 0.7593
+            },
+            "throughput_veh": {
+              "mean": 157.2,
+              "std": 1.4832,
+              "ci95": 1.8417
+            },
+            "episode_reward": {
+              "mean": 2.3633,
+              "std": 0.9414,
+              "ci95": 1.1689
+            },
+            "executed_switches": {
+              "mean": 15.0,
+              "std": 0.0,
+              "ci95": 0.0
+            },
+            "inference_ms": {
+              "mean": 0.298,
+              "std": 0.0736,
+              "ci95": 0.0913
+            }
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "episode_reward": 1.7976,
+              "avg_wait_sec": 0.476,
+              "avg_queue_veh": 8.8917,
+              "avg_delay_sec": 1.2658,
+              "avg_travel_time_sec": 39.21,
+              "throughput_veh": 155,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3652
+            },
+            {
+              "seed": 108,
+              "episode_reward": 3.7466,
+              "avg_wait_sec": 0.4425,
+              "avg_queue_veh": 8.0744,
+              "avg_delay_sec": 1.2261,
+              "avg_travel_time_sec": 38.06,
+              "throughput_veh": 159,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3673
+            },
+            {
+              "seed": 256,
+              "episode_reward": 1.2786,
+              "avg_wait_sec": 0.5039,
+              "avg_queue_veh": 9.175,
+              "avg_delay_sec": 1.2992,
+              "avg_travel_time_sec": 39.67,
+              "throughput_veh": 157,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3163
+            },
+            {
+              "seed": 512,
+              "episode_reward": 2.2739,
+              "avg_wait_sec": 0.4834,
+              "avg_queue_veh": 8.7628,
+              "avg_delay_sec": 1.2752,
+              "avg_travel_time_sec": 39.06,
+              "throughput_veh": 157,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2184
+            },
+            {
+              "seed": 1024,
+              "episode_reward": 2.7197,
+              "avg_wait_sec": 0.4827,
+              "avg_queue_veh": 8.5983,
+              "avg_delay_sec": 1.2461,
+              "avg_travel_time_sec": 38.62,
+              "throughput_veh": 158,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2228
+            }
+          ],
+          "causal_trace": null,
+          "vs_ppo_only": {
+            "wait": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            },
+            "queue": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            }
+          }
+        },
+        {
+          "mode": "gnn_ppo",
+          "label": "C. GNN + PPO",
+          "state_dim": 15,
+          "aggregate": {
+            "avg_wait_sec": {
+              "mean": 0.4777,
+              "std": 0.0223,
+              "ci95": 0.0277
+            },
+            "avg_queue_veh": {
+              "mean": 8.7004,
+              "std": 0.4087,
+              "ci95": 0.5074
+            },
+            "avg_delay_sec": {
+              "mean": 1.2625,
+              "std": 0.0279,
+              "ci95": 0.0346
+            },
+            "avg_travel_time_sec": {
+              "mean": 38.924,
+              "std": 0.6115,
+              "ci95": 0.7593
+            },
+            "throughput_veh": {
+              "mean": 157.2,
+              "std": 1.4832,
+              "ci95": 1.8417
+            },
+            "episode_reward": {
+              "mean": 2.3633,
+              "std": 0.9414,
+              "ci95": 1.1689
+            },
+            "executed_switches": {
+              "mean": 15.0,
+              "std": 0.0,
+              "ci95": 0.0
+            },
+            "inference_ms": {
+              "mean": 0.2914,
+              "std": 0.0712,
+              "ci95": 0.0884
+            }
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "episode_reward": 1.7976,
+              "avg_wait_sec": 0.476,
+              "avg_queue_veh": 8.8917,
+              "avg_delay_sec": 1.2658,
+              "avg_travel_time_sec": 39.21,
+              "throughput_veh": 155,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2179
+            },
+            {
+              "seed": 108,
+              "episode_reward": 3.7466,
+              "avg_wait_sec": 0.4425,
+              "avg_queue_veh": 8.0744,
+              "avg_delay_sec": 1.2261,
+              "avg_travel_time_sec": 38.06,
+              "throughput_veh": 159,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2358
+            },
+            {
+              "seed": 256,
+              "episode_reward": 1.2786,
+              "avg_wait_sec": 0.5039,
+              "avg_queue_veh": 9.175,
+              "avg_delay_sec": 1.2992,
+              "avg_travel_time_sec": 39.67,
+              "throughput_veh": 157,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2705
+            },
+            {
+              "seed": 512,
+              "episode_reward": 2.2739,
+              "avg_wait_sec": 0.4834,
+              "avg_queue_veh": 8.7628,
+              "avg_delay_sec": 1.2752,
+              "avg_travel_time_sec": 39.06,
+              "throughput_veh": 157,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3726
+            },
+            {
+              "seed": 1024,
+              "episode_reward": 2.7197,
+              "avg_wait_sec": 0.4827,
+              "avg_queue_veh": 8.5983,
+              "avg_delay_sec": 1.2461,
+              "avg_travel_time_sec": 38.62,
+              "throughput_veh": 158,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3604
+            }
+          ],
+          "causal_trace": null,
+          "vs_ppo_only": {
+            "wait": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            },
+            "queue": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            }
+          }
+        },
+        {
+          "mode": "lstm_gnn_ppo",
+          "label": "D. LSTM + GNN + PPO",
+          "state_dim": 21,
+          "aggregate": {
+            "avg_wait_sec": {
+              "mean": 0.4777,
+              "std": 0.0223,
+              "ci95": 0.0277
+            },
+            "avg_queue_veh": {
+              "mean": 8.7004,
+              "std": 0.4087,
+              "ci95": 0.5074
+            },
+            "avg_delay_sec": {
+              "mean": 1.2625,
+              "std": 0.0279,
+              "ci95": 0.0346
+            },
+            "avg_travel_time_sec": {
+              "mean": 38.924,
+              "std": 0.6115,
+              "ci95": 0.7593
+            },
+            "throughput_veh": {
+              "mean": 157.2,
+              "std": 1.4832,
+              "ci95": 1.8417
+            },
+            "episode_reward": {
+              "mean": 2.3633,
+              "std": 0.9414,
+              "ci95": 1.1689
+            },
+            "executed_switches": {
+              "mean": 15.0,
+              "std": 0.0,
+              "ci95": 0.0
+            },
+            "inference_ms": {
+              "mean": 0.2464,
+              "std": 0.0303,
+              "ci95": 0.0376
+            }
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "episode_reward": 1.7976,
+              "avg_wait_sec": 0.476,
+              "avg_queue_veh": 8.8917,
+              "avg_delay_sec": 1.2658,
+              "avg_travel_time_sec": 39.21,
+              "throughput_veh": 155,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.3002
+            },
+            {
+              "seed": 108,
+              "episode_reward": 3.7466,
+              "avg_wait_sec": 0.4425,
+              "avg_queue_veh": 8.0744,
+              "avg_delay_sec": 1.2261,
+              "avg_travel_time_sec": 38.06,
+              "throughput_veh": 159,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2374
+            },
+            {
+              "seed": 256,
+              "episode_reward": 1.2786,
+              "avg_wait_sec": 0.5039,
+              "avg_queue_veh": 9.175,
+              "avg_delay_sec": 1.2992,
+              "avg_travel_time_sec": 39.67,
+              "throughput_veh": 157,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2294
+            },
+            {
+              "seed": 512,
+              "episode_reward": 2.2739,
+              "avg_wait_sec": 0.4834,
+              "avg_queue_veh": 8.7628,
+              "avg_delay_sec": 1.2752,
+              "avg_travel_time_sec": 39.06,
+              "throughput_veh": 157,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2295
+            },
+            {
+              "seed": 1024,
+              "episode_reward": 2.7197,
+              "avg_wait_sec": 0.4827,
+              "avg_queue_veh": 8.5983,
+              "avg_delay_sec": 1.2461,
+              "avg_travel_time_sec": 38.62,
+              "throughput_veh": 158,
+              "executed_switches": 15,
+              "blocked_early_switches": 0,
+              "yellow_transitions": 15,
+              "all_red_transitions": 15,
+              "inference_ms": 0.2357
+            }
+          ],
+          "causal_trace": {
+            "regime": "dynamic_surge_rain",
+            "seed": 42,
+            "steps": 60,
+            "speed_5s_mae_kmh": 9.0845,
+            "speed_15s_mae_kmh": 9.6073,
+            "total_queue_5s_mae": 6.4138
+          },
+          "vs_ppo_only": {
+            "wait": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            },
+            "queue": {
+              "delta_mean": 0.0,
+              "ci95": 0.0,
+              "t_stat": 0.0,
+              "p_value": 1.0,
+              "cohens_d": 0.0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

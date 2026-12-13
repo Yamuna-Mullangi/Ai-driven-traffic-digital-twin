@@ -1,0 +1,91 @@
+{
+  "best_config": {
+    "hidden_dim": 96,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "best_epoch": 4,
+    "epochs_ran": 10,
+    "best_val_mse_norm": 0.390855,
+    "seq_len": 12,
+    "horizons_min": [
+      5,
+      15,
+      30,
+      60
+    ],
+    "num_sensors": 16,
+    "seed": 42,
+    "optimizer": "Adam",
+    "loss_fn": "MSELoss",
+    "batch_size": 128,
+    "patience": 6
+  },
+  "tuning_trials": [
+    {
+      "hidden_dim": 64,
+      "num_layers": 2,
+      "dropout": 0.15,
+      "lr": 0.001,
+      "best_epoch": 9,
+      "epochs_ran": 15,
+      "best_val_mse_norm": 0.394898
+    },
+    {
+      "hidden_dim": 96,
+      "num_layers": 2,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "best_epoch": 4,
+      "epochs_ran": 10,
+      "best_val_mse_norm": 0.390855
+    },
+    {
+      "hidden_dim": 64,
+      "num_layers": 3,
+      "dropout": 0.2,
+      "lr": 0.001,
+      "best_epoch": 10,
+      "epochs_ran": 16,
+      "best_val_mse_norm": 0.436736
+    }
+  ],
+  "history": {
+    "train_mse_norm": [
+      0.372176,
+      0.235316,
+      0.210051,
+      0.197511,
+      0.189688,
+      0.183748,
+      0.179365,
+      0.176632,
+      0.169987,
+      0.167714
+    ],
+    "val_mse_norm": [
+      0.575129,
+      0.463262,
+      0.419412,
+      0.390855,
+      0.414595,
+      0.401213,
+      0.394262,
+      0.432896,
+      0.399981,
+      0.414392
+    ],
+    "learning_rate": [
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.0005,
+      0.0005
+    ]
+  }
+}

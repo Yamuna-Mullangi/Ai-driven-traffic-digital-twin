@@ -1,0 +1,166 @@
+{
+  "scenario": {
+    "id": "peak_emergency",
+    "label": "8. Peak + Emergency",
+    "demandMultiplier": 1.55,
+    "nsEwRatio": 0.6,
+    "weather": "clear",
+    "emergencyAtSec": 42,
+    "pedestrianDemand": "medium"
+  },
+  "rows": [
+    {
+      "controller": "fixed_time",
+      "label": "Fixed-Time (28s Cycle)",
+      "seeds": [
+        42,
+        108,
+        256,
+        512,
+        1024
+      ],
+      "waitingTimeMean": 4.24,
+      "waitingTimeStd": 0.27,
+      "queueMean": 7.25,
+      "queueStd": 0.48,
+      "throughputMean": 61,
+      "throughputStd": 1.4,
+      "avgSpeedMean": 26.37,
+      "avgSpeedStd": 1.2,
+      "travelTimeMean": 27.78,
+      "co2KgMean": 5.109,
+      "co2KgStd": 0.321,
+      "fuelLMean": 2.212,
+      "emergencyDelayMean": 0,
+      "inferenceMsMean": 3.296
+    },
+    {
+      "controller": "actuated",
+      "label": "Rule-Based Actuated",
+      "seeds": [
+        42,
+        108,
+        256,
+        512,
+        1024
+      ],
+      "waitingTimeMean": 2,
+      "waitingTimeStd": 0.45,
+      "queueMean": 3.64,
+      "queueStd": 0.29,
+      "throughputMean": 62.2,
+      "throughputStd": 3.1,
+      "avgSpeedMean": 27.51,
+      "avgSpeedStd": 1.32,
+      "travelTimeMean": 22.92,
+      "co2KgMean": 5.256,
+      "co2KgStd": 0.252,
+      "fuelLMean": 2.276,
+      "emergencyDelayMean": 3.4,
+      "inferenceMsMean": 3.271
+    },
+    {
+      "controller": "dqn",
+      "label": "DQN (Deep Q-Network)",
+      "seeds": [
+        42,
+        108,
+        256,
+        512,
+        1024
+      ],
+      "waitingTimeMean": 1.82,
+      "waitingTimeStd": 0.25,
+      "queueMean": 3.6,
+      "queueStd": 0.2,
+      "throughputMean": 62.2,
+      "throughputStd": 3,
+      "avgSpeedMean": 27.88,
+      "avgSpeedStd": 1.5,
+      "travelTimeMean": 23.02,
+      "co2KgMean": 5.321,
+      "co2KgStd": 0.241,
+      "fuelLMean": 2.304,
+      "emergencyDelayMean": 0.5,
+      "inferenceMsMean": 3.441
+    },
+    {
+      "controller": "ppo",
+      "label": "PPO (Actor-Critic)",
+      "seeds": [
+        42,
+        108,
+        256,
+        512,
+        1024
+      ],
+      "waitingTimeMean": 1.84,
+      "waitingTimeStd": 0.24,
+      "queueMean": 3.57,
+      "queueStd": 0.22,
+      "throughputMean": 62.8,
+      "throughputStd": 1.6,
+      "avgSpeedMean": 27.74,
+      "avgSpeedStd": 1.5,
+      "travelTimeMean": 23.04,
+      "co2KgMean": 5.328,
+      "co2KgStd": 0.212,
+      "fuelLMean": 2.307,
+      "emergencyDelayMean": 0.5,
+      "inferenceMsMean": 3.252
+    },
+    {
+      "controller": "gnn_ppo",
+      "label": "GNN + LSTM + PPO (Proposed)",
+      "seeds": [
+        42,
+        108,
+        256,
+        512,
+        1024
+      ],
+      "waitingTimeMean": 1.79,
+      "waitingTimeStd": 0.32,
+      "queueMean": 3.54,
+      "queueStd": 0.3,
+      "throughputMean": 62.8,
+      "throughputStd": 2.4,
+      "avgSpeedMean": 28.08,
+      "avgSpeedStd": 1.66,
+      "travelTimeMean": 23,
+      "co2KgMean": 5.379,
+      "co2KgStd": 0.173,
+      "fuelLMean": 2.33,
+      "emergencyDelayMean": 0.5,
+      "inferenceMsMean": 3.372
+    }
+  ],
+  "stats": [
+    {
+      "baselineLabel": "Fixed-Time",
+      "candidateLabel": "GNN + LSTM + PPO",
+      "nSeeds": 5,
+      "waitDeltaMeanSec": -2.45,
+      "waitDeltaCi95Sec": 0.35,
+      "waitTStat": -19.48,
+      "waitPValue": 0.0006,
+      "waitCohensD": -8.71,
+      "co2DeltaMeanKg": 0.271,
+      "co2PValue": 0.0557,
+      "statisticallySignificant": true
+    },
+    {
+      "baselineLabel": "Actuated Rule",
+      "candidateLabel": "GNN + LSTM + PPO",
+      "nSeeds": 5,
+      "waitDeltaMeanSec": -0.2,
+      "waitDeltaCi95Sec": 0.35,
+      "waitTStat": -1.617,
+      "waitPValue": 0.143,
+      "waitCohensD": -0.72,
+      "co2DeltaMeanKg": 0.124,
+      "co2PValue": 0.0542,
+      "statisticallySignificant": false
+    }
+  ]
+}

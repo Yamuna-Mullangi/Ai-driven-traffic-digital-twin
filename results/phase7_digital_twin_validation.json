@@ -1,0 +1,78 @@
+{
+  "frontendUrl": "http://localhost:4173/",
+  "backendUrl": "http://127.0.0.1:8000",
+  "checks": {
+    "canvasFull3DOnlyBox": {
+      "x": 265,
+      "y": 233,
+      "width": 1150,
+      "height": 545
+    },
+    "viewModeIconsVerified": true,
+    "dockButtonsWithSvgCount": 15,
+    "geoFallbackRenderedWithoutErrors": true,
+    "geoFallbackSvgCircles": 13,
+    "sumoVsDisplayedVehicleCount": {
+      "sumo": 8,
+      "displayedMatch": true
+    },
+    "sumoVsDisplayedSignalPhase": {
+      "phase": "NS YELLOW",
+      "displayedMatch": true
+    },
+    "wsTicksObserved": 141,
+    "wsMeanLatencyMs": 136.74,
+    "lifecycle": {
+      "pausedAtSimTime": 12.4,
+      "resumedToSimTime": 13,
+      "resetSimTime": 0.2,
+      "stoppedSumoStarted": false,
+      "restartedSumoStarted": true
+    }
+  },
+  "pagesChecked": [
+    {
+      "page": "Dashboard",
+      "ok": true
+    },
+    {
+      "page": "3D Digital Twin",
+      "ok": true
+    },
+    {
+      "page": "Traffic Prediction",
+      "ok": true
+    },
+    {
+      "page": "What-If Analysis",
+      "ok": true
+    },
+    {
+      "page": "Adaptive Optimization",
+      "ok": true
+    },
+    {
+      "page": "Emergency Management",
+      "ok": true
+    },
+    {
+      "page": "Weather Scenarios",
+      "ok": true
+    },
+    {
+      "page": "Analytics",
+      "ok": true
+    },
+    {
+      "page": "Experiment Comparison",
+      "ok": true
+    },
+    {
+      "page": "Experiment Log & Bridge",
+      "ok": true
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": []
+}

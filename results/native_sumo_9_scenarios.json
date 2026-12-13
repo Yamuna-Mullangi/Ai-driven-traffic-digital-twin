@@ -1,0 +1,101 @@
+[
+  {
+    "scenario": "1. Normal Traffic",
+    "weather": "clear",
+    "demand_scale": 1.0,
+    "fixed_wait_sec": 3.169,
+    "full_ppo_wait_sec": 0.81,
+    "fixed_co2_kg": 5.676,
+    "full_ppo_co2_kg": 4.735,
+    "fixed_ev_delay_sec": 0.0,
+    "full_ppo_ev_delay_sec": 0.0
+  },
+  {
+    "scenario": "2. Peak Traffic",
+    "weather": "clear",
+    "demand_scale": 1.55,
+    "fixed_wait_sec": 2.664,
+    "full_ppo_wait_sec": 0.69,
+    "fixed_co2_kg": 8.005,
+    "full_ppo_co2_kg": 7.41,
+    "fixed_ev_delay_sec": 0.0,
+    "full_ppo_ev_delay_sec": 0.0
+  },
+  {
+    "scenario": "3. Low Traffic",
+    "weather": "clear",
+    "demand_scale": 0.55,
+    "fixed_wait_sec": 3.139,
+    "full_ppo_wait_sec": 0.615,
+    "fixed_co2_kg": 3.234,
+    "full_ppo_co2_kg": 2.508,
+    "fixed_ev_delay_sec": 0.0,
+    "full_ppo_ev_delay_sec": 0.0
+  },
+  {
+    "scenario": "4. Rain",
+    "weather": "rain",
+    "demand_scale": 1.0,
+    "fixed_wait_sec": 2.532,
+    "full_ppo_wait_sec": 0.725,
+    "fixed_co2_kg": 6.298,
+    "full_ppo_co2_kg": 5.749,
+    "fixed_ev_delay_sec": 0.0,
+    "full_ppo_ev_delay_sec": 0.0
+  },
+  {
+    "scenario": "5. Fog",
+    "weather": "fog",
+    "demand_scale": 1.0,
+    "fixed_wait_sec": 2.198,
+    "full_ppo_wait_sec": 0.695,
+    "fixed_co2_kg": 6.222,
+    "full_ppo_co2_kg": 5.738,
+    "fixed_ev_delay_sec": 0.0,
+    "full_ppo_ev_delay_sec": 0.0
+  },
+  {
+    "scenario": "6. Emergency Vehicle",
+    "weather": "clear",
+    "demand_scale": 1.0,
+    "fixed_wait_sec": 3.112,
+    "full_ppo_wait_sec": 0.802,
+    "fixed_co2_kg": 5.744,
+    "full_ppo_co2_kg": 4.807,
+    "fixed_ev_delay_sec": 0.5,
+    "full_ppo_ev_delay_sec": 0.567
+  },
+  {
+    "scenario": "7. Peak + Rain",
+    "weather": "rain",
+    "demand_scale": 1.45,
+    "fixed_wait_sec": 2.466,
+    "full_ppo_wait_sec": 0.655,
+    "fixed_co2_kg": 8.939,
+    "full_ppo_co2_kg": 8.202,
+    "fixed_ev_delay_sec": 0.0,
+    "full_ppo_ev_delay_sec": 0.0
+  },
+  {
+    "scenario": "8. Peak + Emergency",
+    "weather": "clear",
+    "demand_scale": 1.5,
+    "fixed_wait_sec": 2.809,
+    "full_ppo_wait_sec": 0.82,
+    "fixed_co2_kg": 7.935,
+    "full_ppo_co2_kg": 7.176,
+    "fixed_ev_delay_sec": 0.533,
+    "full_ppo_ev_delay_sec": 0.567
+  },
+  {
+    "scenario": "9. Rain + Emergency",
+    "weather": "rain",
+    "demand_scale": 1.15,
+    "fixed_wait_sec": 2.481,
+    "full_ppo_wait_sec": 0.74,
+    "fixed_co2_kg": 7.284,
+    "full_ppo_co2_kg": 6.837,
+    "fixed_ev_delay_sec": 0.6,
+    "full_ppo_ev_delay_sec": 0.6
+  }
+]

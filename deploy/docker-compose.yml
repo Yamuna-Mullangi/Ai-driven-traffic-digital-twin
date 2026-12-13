@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nexustwin
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - nexustwin_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nexustwin"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  sumo-backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/nexustwin
+      SUMO_HOME: /usr/share/sumo
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      FASTAPI_WS_URL: ${FASTAPI_WS_URL:-ws://localhost:8000/ws/simulation}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    volumes:
+      - ../models/checkpoints:/app/models/checkpoints
+      - ../results:/app/results
+
+volumes:
+  nexustwin_pg:
