@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scope": "Single-intersection J0 SUMOTraCIController",
+  "fixture": "tests/test_phase9_weather_emergency.py",
+  "vehicle_id": "EV-90-1",
+  "preempting": true,
+  "held_green": true,
+  "cleared": true,
+  "weather_physics": {
+    "clear": {
+      "max_speed_mps": 13.17,
+      "min_gap_m": 2.5,
+      "tau_sec": 1.0
+    },
+    "rain": {
+      "max_speed_mps": 10.27,
+      "min_gap_m": 3.3000000000000003,
+      "tau_sec": 1.32
+    },
+    "fog": {
+      "max_speed_mps": 8.17,
+      "min_gap_m": 3.625,
+      "tau_sec": 1.45
+    }
+  },
+  "emergency_travel_time_sec": 19.7,
+  "yellow_transitions": 1,
+  "all_red_transitions": 1,
+  "blocked_early_switches": 0
+}

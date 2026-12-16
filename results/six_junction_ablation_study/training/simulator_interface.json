@@ -1,0 +1,19 @@
+{
+  "selected": "libsumo",
+  "parity_checks": [
+    {
+      "seed": 7001,
+      "weather": "clear",
+      "scale": 1.0,
+      "decisions": 48,
+      "max_absolute_delta": 0.0
+    },
+    {
+      "seed": 7002,
+      "weather": "rain",
+      "scale": 2.0,
+      "decisions": 48,
+      "max_absolute_delta": 0.0
+    }
+  ]
+}

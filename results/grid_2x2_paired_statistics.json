@@ -1,0 +1,182 @@
+[
+  {
+    "weather": "clear",
+    "baseline": "fixed_time",
+    "metric": "mean_queue",
+    "seeds": [
+      42,
+      108,
+      256,
+      512,
+      1024
+    ],
+    "mappo_minus_baseline_per_seed": [
+      -4.208333333333333,
+      -4.354166666666666,
+      -4.395833333333334,
+      -4.645833333333333,
+      -4.104166666666666
+    ],
+    "mean_difference": -4.341666666666667,
+    "sd_difference": 0.2060289219179354,
+    "t_statistic": -47.12086881752719,
+    "p_value_unadjusted": 1.2133755805956207e-06,
+    "cohens_d_z": -21.07309316696819,
+    "mean_difference_ci95": [
+      -4.597485361600902,
+      -4.085847971732432
+    ],
+    "zero_variance": false,
+    "legacy_p_value_if_zero_variance": null,
+    "legacy_d_if_zero_variance": null
+  },
+  {
+    "weather": "clear",
+    "baseline": "actuated",
+    "metric": "mean_queue",
+    "seeds": [
+      42,
+      108,
+      256,
+      512,
+      1024
+    ],
+    "mappo_minus_baseline_per_seed": [
+      -0.41666666666666696,
+      -0.708333333333333,
+      -0.625,
+      -0.9375,
+      -0.583333333333333
+    ],
+    "mean_difference": -0.6541666666666666,
+    "sd_difference": 0.1907132081890967,
+    "t_statistic": -7.669951909312696,
+    "p_value_unadjusted": 0.001553460158131861,
+    "cohens_d_z": -3.430106770675499,
+    "mean_difference_ci95": [
+      -0.8909683912570077,
+      -0.4173649420763254
+    ],
+    "zero_variance": false,
+    "legacy_p_value_if_zero_variance": null,
+    "legacy_d_if_zero_variance": null
+  },
+  {
+    "weather": "clear",
+    "baseline": "independent_ppo",
+    "metric": "mean_queue",
+    "seeds": [
+      42,
+      108,
+      256,
+      512,
+      1024
+    ],
+    "mappo_minus_baseline_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_difference": 0.0,
+    "sd_difference": 0.0,
+    "t_statistic": null,
+    "p_value_unadjusted": null,
+    "cohens_d_z": null,
+    "mean_difference_ci95": null,
+    "zero_variance": true,
+    "legacy_p_value_if_zero_variance": 1.0,
+    "legacy_d_if_zero_variance": 0.0
+  },
+  {
+    "weather": "rain",
+    "baseline": "fixed_time",
+    "metric": "mean_queue",
+    "seeds": [
+      42,
+      108,
+      256,
+      512,
+      1024
+    ],
+    "mappo_minus_baseline_per_seed": [
+      -5.875,
+      -5.312500000000001,
+      -5.9375,
+      -5.812500000000001,
+      -5.875000000000001
+    ],
+    "mean_difference": -5.7625,
+    "sd_difference": 0.2554102092712816,
+    "t_statistic": -50.44959540617459,
+    "p_value_unadjusted": 9.238123987948158e-07,
+    "cohens_d_z": -22.561744953113497,
+    "mean_difference_ci95": [
+      -6.079633661625841,
+      -5.44536633837416
+    ],
+    "zero_variance": false,
+    "legacy_p_value_if_zero_variance": null,
+    "legacy_d_if_zero_variance": null
+  },
+  {
+    "weather": "rain",
+    "baseline": "actuated",
+    "metric": "mean_queue",
+    "seeds": [
+      42,
+      108,
+      256,
+      512,
+      1024
+    ],
+    "mappo_minus_baseline_per_seed": [
+      0.1875,
+      0.708333333333333,
+      0.604166666666667,
+      -0.1875,
+      0.14583333333333304
+    ],
+    "mean_difference": 0.29166666666666663,
+    "sd_difference": 0.36502948891531733,
+    "t_statistic": 1.786667963115545,
+    "p_value_unadjusted": 0.14852589710250183,
+    "cohens_d_z": 0.7990222037494893,
+    "mean_difference_ci95": [
+      -0.16157730800220382,
+      0.7449106413355371
+    ],
+    "zero_variance": false,
+    "legacy_p_value_if_zero_variance": null,
+    "legacy_d_if_zero_variance": null
+  },
+  {
+    "weather": "rain",
+    "baseline": "independent_ppo",
+    "metric": "mean_queue",
+    "seeds": [
+      42,
+      108,
+      256,
+      512,
+      1024
+    ],
+    "mappo_minus_baseline_per_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_difference": 0.0,
+    "sd_difference": 0.0,
+    "t_statistic": null,
+    "p_value_unadjusted": null,
+    "cohens_d_z": null,
+    "mean_difference_ci95": null,
+    "zero_variance": true,
+    "legacy_p_value_if_zero_variance": 1.0,
+    "legacy_d_if_zero_variance": 0.0
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "source_archive_sha256": "088d459e3696b9cddd4d7368c6bd27bc5145610e534a4fc94c98ac1d7d83e53e",
+  "assets_sha256": {
+    "network/grid_2x3.sumocfg": "c3a648b4243324ad4053238b619749835c54f9a7236ecc7a3ea4e3a6e2c79404",
+    "network/grid_2x3.net.xml": "b64851fc5bacd7937cfe7a0b96e1804f37ba1f6ab9d55bbe11ce19f1edce18a5",
+    "network/grid_2x3.rou.xml": "37437f50b6b79ea1a9ec712458d3a61c1023b32453b30c112d79fadff3d27d2c",
+    "network/topology.json": "812eab8baceed514488dad0502c0880a5c424587682d84495e9158d24356b0c0",
+    "graph_encoder/marl_grid_gnn.pt": "3a600405a666835b3a413f30d21a772dd21afc80bad4b3517723101496832640",
+    "grid_forecast/grid_queue_lstm.pt": "1ff8a747d85b6d8a4fec3459c2441cf3396810cb165a4b696c0048f2de279eb6",
+    "run_setup.json": "a5ead92b47866d6e91e1b398a7e4f889aa377041dd92c47f6a945774cd97f24c"
+  },
+  "software": {
+    "sumo": "Eclipse SUMO sumo 1.27.1",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3"
+  },
+  "junctions": [
+    "J0",
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5"
+  ],
+  "duration_sec": 240,
+  "decision_sec": 5.0,
+  "training_seeds": [
+    42,
+    108,
+    256
+  ],
+  "evaluation_seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+  ],
+  "scenarios": [
+    [
+      "clear",
+      1.0
+    ],
+    [
+      "rain",
+      1.0
+    ],
+    [
+      "clear",
+      2.0
+    ],
+    [
+      "rain",
+      2.0
+    ]
+  ],
+  "training_sumo_seed_range": [
+    6001,
+    6060
+  ],
+  "episodes_per_arm_seed": 60,
+  "state_dims": {
+    "local_ppo": 8,
+    "gnn_ppo": 16,
+    "gnn_lstm_ppo": 22
+  },
+  "actor_hidden_dim": 64,
+  "coop_weight": 0.35,
+  "ppo_lr": 0.0003,
+  "gamma": 0.96,
+  "gae_lambda": 0.95,
+  "clip": 0.2,
+  "evaluation_strategies": [
+    "local_ppo",
+    "gnn_ppo",
+    "gnn_lstm_ppo",
+    "max_pressure"
+  ],
+  "planned_primary_metrics": [
+    "mean_queue",
+    "mean_completed_trip_wait_sec"
+  ],
+  "planned_contrasts": [
+    [
+      "gnn_ppo",
+      "local_ppo"
+    ],
+    [
+      "gnn_lstm_ppo",
+      "gnn_ppo"
+    ],
+    [
+      "gnn_lstm_ppo",
+      "max_pressure"
+    ]
+  ],
+  "statistics_unit": "Evaluation seed averaged over the crossed scenarios and, for PPO, three training seeds",
+  "max_pressure": "Unit saturation rates, one straight successor per lane, zero downstream queue at exits, ties hold"
+}

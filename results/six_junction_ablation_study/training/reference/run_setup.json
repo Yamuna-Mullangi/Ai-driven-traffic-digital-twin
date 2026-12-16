@@ -1,0 +1,81 @@
+{
+  "network": "synthetic_2x3",
+  "junctions": [
+    "J0",
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5"
+  ],
+  "source_sha256": {
+    "backend/marl_sumo_env.py": "25f7331f893d0aafe0b7a5a11dd0e956385929390a732b3933b86eab822a506d",
+    "models/gnn_encoder.py": "8a9c85474b19adb8102bd01e98ba2a32ae7e88e07914c64737504d3a7ec5bbe2",
+    "models/lstm_predictor.py": "a9b8d6779e7f94ef61f33fb2f6f6f435f36eeb4f15697d5b41510a04fded3880",
+    "models/rl_agents.py": "93ea4ee24256057d5a6f4511261012641ce4d54e7e05557c709971b6bad23670",
+    "sumo/grid_2x2.sumocfg": "baeaf91e518178eea6045046947a8c7e0e637e5b500e63dea24d7bd375ad7fbe",
+    "sumo/grid_2x2.net.xml": "793cee69faeecd2be7ce6993fee1acea79bdd32f9a2aa580d2d80f8d61d4f5f3",
+    "sumo/grid_2x2.rou.xml": "eecaeb9aa8371d48af5302e5206e2653812b8d81d3cfd1b85c1b14ba69981280"
+  },
+  "network_sha256": {
+    "grid_2x3.con.xml": "168b0b4894b20e1664829774172ba401161f97930bd41f50e1af92e07c082819",
+    "grid_2x3.edg.xml": "e5304a19caa9d167a53fdb556804e1fe95bb6691033aadef3e96513d0d98a73a",
+    "grid_2x3.net.xml": "b64851fc5bacd7937cfe7a0b96e1804f37ba1f6ab9d55bbe11ce19f1edce18a5",
+    "grid_2x3.nod.xml": "a24e6db2b4c38d4ae8d47df7e95f7d95619c2e6fae97260b4faee0c62ec8d692",
+    "grid_2x3.rou.xml": "37437f50b6b79ea1a9ec712458d3a61c1023b32453b30c112d79fadff3d27d2c",
+    "grid_2x3.sumocfg": "c3a648b4243324ad4053238b619749835c54f9a7236ecc7a3ea4e3a6e2c79404",
+    "topology.json": "812eab8baceed514488dad0502c0880a5c424587682d84495e9158d24356b0c0"
+  },
+  "sumo": "Eclipse SUMO sumo 1.27.1",
+  "torch": "2.11.0+cpu",
+  "forecast_training_device": "cpu",
+  "numpy": "2.1.3",
+  "duration_sec": 240,
+  "decision_sec": 5.0,
+  "training_seeds": [
+    42
+  ],
+  "evaluation_seeds": [
+    7001,
+    7002,
+    7003,
+    7004,
+    7005
+  ],
+  "weather_demand_scenarios": [
+    [
+      "clear",
+      1.0
+    ],
+    [
+      "rain",
+      1.0
+    ],
+    [
+      "clear",
+      2.0
+    ],
+    [
+      "rain",
+      2.0
+    ]
+  ],
+  "ppo_training_episodes": 60,
+  "phase_timing_sec": {
+    "min_green": 8,
+    "max_green": 45,
+    "yellow": 3,
+    "all_red": 1
+  },
+  "weather": {
+    "clear": 1.0,
+    "rain": 0.78
+  },
+  "pip_dependencies": [
+    "torch-geometric==2.8.1",
+    "eclipse-sumo==1.27.1",
+    "sumo-data==1.29.0",
+    "traci==1.27.1",
+    "sumolib==1.27.1"
+  ]
+}

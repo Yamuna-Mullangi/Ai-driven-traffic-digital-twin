@@ -37,9 +37,13 @@ Thumbs.db
 # Local Backups, Tool Caches & Cloud Bundles
 .venv_old_mulla_py313/
 .doc_backup_20261213/
+.kaggle_integration_backup_20261216/
 .gmp_cache/
 results/*.bak_*
+results/research_dashboard/
+results/predictive_signal_study/_resco_source/
 nexustwin_its_cloud_bundle.zip
+kaggle/
 
 # Markdown Documentation (excluded per repository policy)
 *.md

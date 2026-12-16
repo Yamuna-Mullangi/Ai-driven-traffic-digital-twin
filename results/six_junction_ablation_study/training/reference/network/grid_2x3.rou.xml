@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<routes>
+  <vType id="passenger" accel="2.6" decel="4.5" sigma="0.5" length="5" minGap="2.5" maxSpeed="13.89" />
+  <route id="col0_forward" edges="N0_J0 J0_J3 J3_S0" />
+  <route id="col0_reverse" edges="S0_J3 J3_J0 J0_N0" />
+  <route id="col1_forward" edges="N1_J1 J1_J4 J4_S1" />
+  <route id="col1_reverse" edges="S1_J4 J4_J1 J1_N1" />
+  <route id="col2_forward" edges="N2_J2 J2_J5 J5_S2" />
+  <route id="col2_reverse" edges="S2_J5 J5_J2 J2_N2" />
+  <route id="row0_forward" edges="W0_J0 J0_J1 J1_J2 J2_E0" />
+  <route id="row0_reverse" edges="E0_J2 J2_J1 J1_J0 J0_W0" />
+  <route id="row1_forward" edges="W1_J3 J3_J4 J4_J5 J5_E1" />
+  <route id="row1_reverse" edges="E1_J5 J5_J4 J4_J3 J3_W1" />
+  <flow id="col0_forward_0" type="passenger" route="col0_forward" begin="0" end="80" period="exp(0.11241250)" departLane="best" departSpeed="max" />
+  <flow id="col0_reverse_0" type="passenger" route="col0_reverse" begin="0" end="80" period="exp(0.08308750)" departLane="best" departSpeed="max" />
+  <flow id="col1_forward_0" type="passenger" route="col1_forward" begin="0" end="80" period="exp(0.14173750)" departLane="best" departSpeed="max" />
+  <flow id="col1_reverse_0" type="passenger" route="col1_reverse" begin="0" end="80" period="exp(0.10476250)" departLane="best" departSpeed="max" />
+  <flow id="col2_forward_0" type="passenger" route="col2_forward" begin="0" end="80" period="exp(0.09286250)" departLane="best" departSpeed="max" />
+  <flow id="col2_reverse_0" type="passenger" route="col2_reverse" begin="0" end="80" period="exp(0.06863750)" departLane="best" departSpeed="max" />
+  <flow id="row0_forward_0" type="passenger" route="row0_forward" begin="0" end="80" period="exp(0.14173750)" departLane="best" departSpeed="max" />
+  <flow id="row0_reverse_0" type="passenger" route="row0_reverse" begin="0" end="80" period="exp(0.10476250)" departLane="best" departSpeed="max" />
+  <flow id="row1_forward_0" type="passenger" route="row1_forward" begin="0" end="80" period="exp(0.13196250)" departLane="best" departSpeed="max" />
+  <flow id="row1_reverse_0" type="passenger" route="row1_reverse" begin="0" end="80" period="exp(0.09753750)" departLane="best" departSpeed="max" />
+  <flow id="col0_forward_80" type="passenger" route="col0_forward" begin="80" end="160" period="exp(0.15870000)" departLane="best" departSpeed="max" />
+  <flow id="col0_reverse_80" type="passenger" route="col0_reverse" begin="80" end="160" period="exp(0.11730000)" departLane="best" departSpeed="max" />
+  <flow id="col1_forward_80" type="passenger" route="col1_forward" begin="80" end="160" period="exp(0.20010000)" departLane="best" departSpeed="max" />
+  <flow id="col1_reverse_80" type="passenger" route="col1_reverse" begin="80" end="160" period="exp(0.14790000)" departLane="best" departSpeed="max" />
+  <flow id="col2_forward_80" type="passenger" route="col2_forward" begin="80" end="160" period="exp(0.13110000)" departLane="best" departSpeed="max" />
+  <flow id="col2_reverse_80" type="passenger" route="col2_reverse" begin="80" end="160" period="exp(0.09690000)" departLane="best" departSpeed="max" />
+  <flow id="row0_forward_80" type="passenger" route="row0_forward" begin="80" end="160" period="exp(0.20010000)" departLane="best" departSpeed="max" />
+  <flow id="row0_reverse_80" type="passenger" route="row0_reverse" begin="80" end="160" period="exp(0.14790000)" departLane="best" departSpeed="max" />
+  <flow id="row1_forward_80" type="passenger" route="row1_forward" begin="80" end="160" period="exp(0.18630000)" departLane="best" departSpeed="max" />
+  <flow id="row1_reverse_80" type="passenger" route="row1_reverse" begin="80" end="160" period="exp(0.13770000)" departLane="best" departSpeed="max" />
+  <flow id="col0_forward_160" type="passenger" route="col0_forward" begin="160" end="240" period="exp(0.13225000)" departLane="best" departSpeed="max" />
+  <flow id="col0_reverse_160" type="passenger" route="col0_reverse" begin="160" end="240" period="exp(0.09775000)" departLane="best" departSpeed="max" />
+  <flow id="col1_forward_160" type="passenger" route="col1_forward" begin="160" end="240" period="exp(0.16675000)" departLane="best" departSpeed="max" />
+  <flow id="col1_reverse_160" type="passenger" route="col1_reverse" begin="160" end="240" period="exp(0.12325000)" departLane="best" departSpeed="max" />
+  <flow id="col2_forward_160" type="passenger" route="col2_forward" begin="160" end="240" period="exp(0.10925000)" departLane="best" departSpeed="max" />
+  <flow id="col2_reverse_160" type="passenger" route="col2_reverse" begin="160" end="240" period="exp(0.08075000)" departLane="best" departSpeed="max" />
+  <flow id="row0_forward_160" type="passenger" route="row0_forward" begin="160" end="240" period="exp(0.16675000)" departLane="best" departSpeed="max" />
+  <flow id="row0_reverse_160" type="passenger" route="row0_reverse" begin="160" end="240" period="exp(0.12325000)" departLane="best" departSpeed="max" />
+  <flow id="row1_forward_160" type="passenger" route="row1_forward" begin="160" end="240" period="exp(0.15525000)" departLane="best" departSpeed="max" />
+  <flow id="row1_reverse_160" type="passenger" route="row1_reverse" begin="160" end="240" period="exp(0.11475000)" departLane="best" departSpeed="max" />
+</routes>

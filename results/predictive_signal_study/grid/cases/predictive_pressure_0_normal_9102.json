@@ -1,0 +1,115 @@
+{
+  "protocol": {
+    "profile": "pilot",
+    "networks": {
+      "grid": {
+        "duration_s": 120,
+        "source_inputs": {
+          "grid_2x3.con.xml": "168b0b4894b20e1664829774172ba401161f97930bd41f50e1af92e07c082819",
+          "grid_2x3.edg.xml": "e5304a19caa9d167a53fdb556804e1fe95bb6691033aadef3e96513d0d98a73a",
+          "grid_2x3.net.xml": "16973f77ea868a2ccf424b4172553d342a5e7978b20ebb3647ca4637570ce377",
+          "grid_2x3.nod.xml": "a24e6db2b4c38d4ae8d47df7e95f7d95619c2e6fae97260b4faee0c62ec8d692",
+          "grid_2x3.rou.xml": "37437f50b6b79ea1a9ec712458d3a61c1023b32453b30c112d79fadff3d27d2c",
+          "grid_2x3.sumocfg": "c3a648b4243324ad4053238b619749835c54f9a7236ecc7a3ea4e3a6e2c79404",
+          "topology.json": "5f55e55ea3097769e1f9b536f1e9b1915131f999d21745848f67a404f0a93d32"
+        }
+      },
+      "cologne": {
+        "duration_s": 150,
+        "source_inputs": {
+          "LICENSE": "306b7b320c107562dd5d8a25494513f55a2f372dcbff7debac568f617785a9b6",
+          "cologne3.net.xml": "63784251ef0419b084a92870dd1ca1d7ff6a4e2e0ae925f4e854f46528f8b674",
+          "cologne3.rou.xml": "65b51b62aa1cfe101b43b0c2591158ae3ab613b7075af135414f96c7d06f87fc",
+          "cologne3.sumocfg": "cfd7bd050f991844ac4c569135526c7e1d6b568049eaf7d4992fb9aaf77c64f8"
+        }
+      }
+    },
+    "software": {
+      "sumo": "Eclipse SUMO sumo 1.27.1",
+      "torch": "2.11.0+cpu",
+      "interface": "libsumo"
+    },
+    "code": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "controllers.py": "935d7c26210551817387dfd95de01ffca6f580151a37b35d53ee98e44ade3ffc",
+      "learning.py": "400a8885e13b86e23d6c46c06124e65e6548f9dab466986cf338568f0f0c1969",
+      "pressure.py": "73acd05fcb727818982e4b637a31777fa4109e99e600a1b163c1813cb2b76b86",
+      "scenarios.py": "ce64d504e7b864d82301a086d82dc5d8110eb70313a82f1f07b40593e1a73320",
+      "service.py": "d826228b775595e1f3dc3816fca580dd04b13995f4781a1c9c3f67e1bf2dd60a",
+      "simulation.py": "f031b822a79ecfcf55b2b82a2216611412f437dd945c93b89cc578740c2c651f",
+      "study.py": "8235725d9c82f46b49c47f41c007b3af594a40ab3c8ee329eab27d930498ea8a",
+      "train.py": "b8285171a50e45cff55188be24d0314254d8a8ac2f6a0571db10958b998cd5e4"
+    },
+    "original_assets_sha256": "088d459e3696b9cddd4d7368c6bd27bc5145610e534a4fc94c98ac1d7d83e53e",
+    "resco_revision": "f1ed9a174f8de41fc9d8689373b836bc882570dc",
+    "decision_interval": 5,
+    "training_fit_seeds": [
+      42
+    ],
+    "training_sim_seed_range": [
+      8601,
+      8602
+    ],
+    "forecast_fit_seed_range": [
+      8101,
+      8104
+    ],
+    "forecast_calibration_seeds": [
+      8401,
+      8402,
+      8403,
+      8404
+    ],
+    "test_seeds": [
+      9101,
+      9102
+    ],
+    "episodes": 2,
+    "scenarios": [
+      "normal",
+      "surge",
+      "incident",
+      "rain"
+    ],
+    "primary_metric": "completed_travel_sec",
+    "guardrail": "completion_fraction",
+    "phase_green_s": [
+      8,
+      45
+    ],
+    "yellow_s": 3,
+    "all_red_s": 1,
+    "forecast_weight": 0.5,
+    "minimum_matured_errors": 3,
+    "queue_and_fuel_metrics_are_secondary": true,
+    "baseline_note": "MPLight-style phase competition is an adaptation, not a reproduction of either team."
+  },
+  "row": {
+    "network": "grid",
+    "scenario": "normal",
+    "seed": 9102,
+    "controller": "predictive_pressure",
+    "training_seed": 0,
+    "controller_checkpoint": null,
+    "forecast_checkpoint": "1151beb32563c1f748252a82459139b7e67f5f14d96c84613a331a7e2880939c",
+    "mean_queue": 6.458333333333333,
+    "p95_inference_ms": 1.582689950043914,
+    "closed_loop_forecast_mae": 0.2769506275653839,
+    "closed_loop_persistence_mae": 0.2024221420288086,
+    "decision_intervals": 24,
+    "decisions_differing_from_measured_pressure": 8,
+    "completed_travel_sec": 55.67118644067796,
+    "p95_completed_travel_sec": 75.44,
+    "completed_wait_sec": 7.257627118644067,
+    "finished": 59,
+    "departed": 153,
+    "departed_unfinished": 94,
+    "waiting_to_enter": 0,
+    "completion_fraction": 0.38562091503267976,
+    "switches": 35,
+    "co2_kg": 12.996639040000002,
+    "fuel_kg": 4.213340860000001,
+    "collisions": 0,
+    "teleports": 0
+  }
+}

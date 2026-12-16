@@ -1,0 +1,20 @@
+{
+  "strict_cpu_load": true,
+  "actor_shape": [
+    4,
+    2
+  ],
+  "critic_shape": [
+    4
+  ],
+  "separate_centralized_critic_verified": true,
+  "checkpoints": {
+    "marl_grid_centralized_mappo.pt": "a8f73452a2eadd9b700c2f23eff1aafb3946c2cf396500c27fa82239a78bd9ed",
+    "marl_grid_centralized_mappo_best.pt": "b78fbfb834161dfb34107c962ee609656e5ba54533a3ba0312af1b44b6195d15",
+    "marl_grid_gnn.pt": "04812cf652266e5ad55986c6dd736d0881f223d1120abebc04c8fc8ae1504971",
+    "marl_grid_gnn_best.pt": "6612a9e23efd62e5581797d76edaebbfeda35c980a05fe35e9c983608f4b7aa5",
+    "marl_grid_independent_ppo.pt": "309336f7ad845638d53a7e4eb1c0d759258091834f568f1620e16fc310c65c05",
+    "marl_grid_independent_ppo_best.pt": "fe84d48f1f272503471321b40efa22a64d9f842958588b133d0114d8751aa082",
+    "marl_grid_mappo_actor_only.pt": "94ce382b686cf7686d6fceaaf00730041fe1bf11dd4232ab5f42da08b6dcc586"
+  }
+}

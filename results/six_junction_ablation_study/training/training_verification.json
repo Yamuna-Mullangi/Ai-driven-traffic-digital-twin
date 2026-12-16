@@ -1,0 +1,77 @@
+{
+  "fits": [
+    {
+      "controller": "local_ppo",
+      "training_seed": 42,
+      "episodes": 60,
+      "cpu_strict_load": true,
+      "checkpoint": "policies/seed_42/local_ppo/policy.pt",
+      "sha256": "ae8b0c49d43c51712d639a46fef906fbd1c3750ca46b45cafc14b5154d83c9f0"
+    },
+    {
+      "controller": "gnn_ppo",
+      "training_seed": 42,
+      "episodes": 60,
+      "cpu_strict_load": true,
+      "checkpoint": "policies/seed_42/gnn_ppo/policy.pt",
+      "sha256": "e0a5e6c2012688e0b822573a5bdfb00b25eb39127b55fe59989007bb67cae524"
+    },
+    {
+      "controller": "gnn_lstm_ppo",
+      "training_seed": 42,
+      "episodes": 60,
+      "cpu_strict_load": true,
+      "checkpoint": "policies/seed_42/gnn_lstm_ppo/policy.pt",
+      "sha256": "289c6d1d04632d8f817cf34019c63f2fdf90131b81bd6d42cc2cfd18cdf6f513"
+    },
+    {
+      "controller": "local_ppo",
+      "training_seed": 108,
+      "episodes": 60,
+      "cpu_strict_load": true,
+      "checkpoint": "policies/seed_108/local_ppo/policy.pt",
+      "sha256": "b61b7ec736bc68c316478857530f1608a4ab26cd67cbdc40e9015c5459f4dbc7"
+    },
+    {
+      "controller": "gnn_ppo",
+      "training_seed": 108,
+      "episodes": 60,
+      "cpu_strict_load": true,
+      "checkpoint": "policies/seed_108/gnn_ppo/policy.pt",
+      "sha256": "df2f07bf27c14af670b7c86e12297bae7e8df270bd4dce5c8a8f8e80212763cf"
+    },
+    {
+      "controller": "gnn_lstm_ppo",
+      "training_seed": 108,
+      "episodes": 60,
+      "cpu_strict_load": true,
+      "checkpoint": "policies/seed_108/gnn_lstm_ppo/policy.pt",
+      "sha256": "a030c5f4f1299c9ef7a0075dece0090c52edf1a071eef1f92e20fe667cafab0b"
+    },
+    {
+      "controller": "local_ppo",
+      "training_seed": 256,
+      "episodes": 60,
+      "cpu_strict_load": true,
+      "checkpoint": "policies/seed_256/local_ppo/policy.pt",
+      "sha256": "821ce8c962d5a06dde42a75a87329a597b0e46f235f134b2d757686d99c3a235"
+    },
+    {
+      "controller": "gnn_ppo",
+      "training_seed": 256,
+      "episodes": 60,
+      "cpu_strict_load": true,
+      "checkpoint": "policies/seed_256/gnn_ppo/policy.pt",
+      "sha256": "e1c9d447fdf538e7a03d1f6d5344d97f41adb68b60a4d91e215fd6e2bf3fdddf"
+    },
+    {
+      "controller": "gnn_lstm_ppo",
+      "training_seed": 256,
+      "episodes": 60,
+      "cpu_strict_load": true,
+      "checkpoint": "policies/seed_256/gnn_lstm_ppo/policy.pt",
+      "sha256": "2c34f0dde3370940f336bbe50334c2dc8ad09abc62a4a832c74ec5898a42135c"
+    }
+  ],
+  "total_training_episodes": 540
+}

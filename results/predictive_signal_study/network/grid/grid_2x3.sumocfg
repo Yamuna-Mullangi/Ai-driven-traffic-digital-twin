@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<configuration>
+  <input>
+    <net-file value="grid_2x3.net.xml" />
+    <route-files value="grid_2x3.rou.xml" />
+  </input>
+  <time>
+    <step-length value="0.2" />
+  </time>
+</configuration>

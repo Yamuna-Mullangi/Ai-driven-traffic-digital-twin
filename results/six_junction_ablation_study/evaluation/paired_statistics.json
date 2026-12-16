@@ -1,0 +1,176 @@
+[
+  {
+    "metric": "mean_queue",
+    "candidate": "gnn_ppo",
+    "baseline": "local_ppo",
+    "n_evaluation_seed_blocks": 5,
+    "evaluation_seeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005
+    ],
+    "candidate_minus_baseline_by_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_difference": 0.0,
+    "sd_difference": 0.0,
+    "p_value": null,
+    "p_holm": null,
+    "cohens_d_z": null,
+    "conditional_ci95": null,
+    "zero_variance": true
+  },
+  {
+    "metric": "mean_queue",
+    "candidate": "gnn_lstm_ppo",
+    "baseline": "gnn_ppo",
+    "n_evaluation_seed_blocks": 5,
+    "evaluation_seeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005
+    ],
+    "candidate_minus_baseline_by_seed": [
+      -0.12152777777777857,
+      0.10069444444444464,
+      -0.03645833333333215,
+      -0.2517361111111125,
+      -0.7899305555555536
+    ],
+    "mean_difference": -0.21979166666666644,
+    "sd_difference": 0.3435320401869823,
+    "p_value": 0.22577320158557082,
+    "p_holm": 0.9572513378375302,
+    "cohens_d_z": -0.6397996138789128,
+    "conditional_ci95": [
+      -0.6463430331963319,
+      0.20675969986299902
+    ],
+    "zero_variance": false
+  },
+  {
+    "metric": "mean_queue",
+    "candidate": "gnn_lstm_ppo",
+    "baseline": "max_pressure",
+    "n_evaluation_seed_blocks": 5,
+    "evaluation_seeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005
+    ],
+    "candidate_minus_baseline_by_seed": [
+      -2.725694444444443,
+      -1.8524305555555554,
+      0.17708333333333215,
+      -0.9913194444444446,
+      0.5694444444444464
+    ],
+    "mean_difference": -0.9645833333333329,
+    "sd_difference": 1.3736032775237248,
+    "p_value": 0.19145026756750605,
+    "p_holm": 0.9572513378375302,
+    "cohens_d_z": -0.7022284739100535,
+    "conditional_ci95": [
+      -2.670137070849239,
+      0.7409704041825731
+    ],
+    "zero_variance": false
+  },
+  {
+    "metric": "mean_completed_trip_wait_sec",
+    "candidate": "gnn_ppo",
+    "baseline": "local_ppo",
+    "n_evaluation_seed_blocks": 5,
+    "evaluation_seeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005
+    ],
+    "candidate_minus_baseline_by_seed": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_difference": 0.0,
+    "sd_difference": 0.0,
+    "p_value": null,
+    "p_holm": null,
+    "cohens_d_z": null,
+    "conditional_ci95": null,
+    "zero_variance": true
+  },
+  {
+    "metric": "mean_completed_trip_wait_sec",
+    "candidate": "gnn_lstm_ppo",
+    "baseline": "gnn_ppo",
+    "n_evaluation_seed_blocks": 5,
+    "evaluation_seeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005
+    ],
+    "candidate_minus_baseline_by_seed": [
+      -0.6684253481505724,
+      -0.40918532543428654,
+      -0.4921536488779168,
+      -0.6409875551964603,
+      -0.9038247247717628
+    ],
+    "mean_difference": -0.6229153204861998,
+    "sd_difference": 0.18979395883970326,
+    "p_value": 0.0018352417321889358,
+    "p_holm": 0.011011450393133615,
+    "cohens_d_z": -3.2820608426862705,
+    "conditional_ci95": [
+      -0.8585756462540268,
+      -0.3872549947183727
+    ],
+    "zero_variance": false
+  },
+  {
+    "metric": "mean_completed_trip_wait_sec",
+    "candidate": "gnn_lstm_ppo",
+    "baseline": "max_pressure",
+    "n_evaluation_seed_blocks": 5,
+    "evaluation_seeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005
+    ],
+    "candidate_minus_baseline_by_seed": [
+      -0.7004872701100737,
+      0.032766509480065764,
+      1.4648007447241067,
+      -0.15584579186098324,
+      1.7004364281516295
+    ],
+    "mean_difference": 0.468334124076949,
+    "sd_difference": 1.0555194194832824,
+    "p_value": 0.37728713765538413,
+    "p_holm": 1.0,
+    "cohens_d_z": 0.44370014935984475,
+    "conditional_ci95": [
+      -0.8422663385003821,
+      1.77893458665428
+    ],
+    "zero_variance": false
+  }
+]

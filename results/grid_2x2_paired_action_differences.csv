@@ -1,0 +1,11 @@
+weather,seed,decisions,requested_actions_different_fixed_time,masks_different_fixed_time,requested_actions_different_actuated,masks_different_actuated,requested_actions_different_independent_ppo,masks_different_independent_ppo
+clear,42,192,72,104,124,120,0,0
+clear,108,192,72,104,124,120,0,0
+clear,256,192,72,104,124,120,0,0
+clear,512,192,72,104,124,120,0,0
+clear,1024,192,72,104,124,120,0,0
+rain,42,192,72,104,124,120,0,0
+rain,108,192,72,104,124,120,0,0
+rain,256,192,72,104,124,120,0,0
+rain,512,192,72,104,124,120,0,0
+rain,1024,192,72,104,124,120,0,0

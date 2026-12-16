@@ -1,0 +1,141 @@
+{
+  "archive": {
+    "original": {
+      "present": true,
+      "input_path": "/kaggle/input/datasets/yamunamullangi/nexustwin-its-original-kaggle-version-1-recovery/nexustwin_results"
+    },
+    "nexustwin_kaggle_results.zip": {
+      "present": true,
+      "sha256": "fd8153a7a89f728f98d06101c3e2bb253d789925e293c22a98a1432131eb933a",
+      "member_count": 23,
+      "experiment": "2x2 forecast-conditioned PPO and held-out benchmark"
+    },
+    "nexustwin_six_junction_results.zip": {
+      "present": true,
+      "sha256": "088d459e3696b9cddd4d7368c6bd27bc5145610e534a4fc94c98ac1d7d83e53e",
+      "member_count": 29,
+      "experiment": "six four-way intersections with GNN and queue forecast"
+    }
+  },
+  "strict_cpu_load": {
+    "pems_bay_phase2_lstm_cloud.pt": {
+      "passed": true,
+      "sha256": "66e30a8e6b9d66cde7cc1e00732fd3449a7752ea77bbb71aed6525a4fde5e49f",
+      "bytes": 238965,
+      "input_shape": [
+        2,
+        12,
+        16
+      ],
+      "output_shapes": [
+        [
+          2,
+          16,
+          4
+        ]
+      ]
+    },
+    "sumo_lstm_forecaster_cloud.pt": {
+      "passed": true,
+      "sha256": "a1676891f1f9644e61a72dce77df9ae69eae27f3020f13774b169c19695b0f2d",
+      "bytes": 220053,
+      "input_shape": [
+        2,
+        6,
+        7
+      ],
+      "output_shapes": [
+        [
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    "pems_bay_phase3_gcn_cloud.pt": {
+      "passed": true,
+      "sha256": "ed6e877f2e46b82c9b7545bd891dff1c09c7854da8ff416f88f3d0187e78262f",
+      "bytes": 31374,
+      "input_shape": [
+        2,
+        16,
+        4
+      ],
+      "output_shapes": [
+        [
+          2,
+          16,
+          4
+        ]
+      ]
+    },
+    "pems_bay_phase3_lstm_gcn_cloud.pt": {
+      "passed": true,
+      "sha256": "04657e30bcc5aaa2a1fb468d0b1b0b247e8677fdea8de085d734c5fb60ed1e0e",
+      "bytes": 250103,
+      "input_shape": [
+        2,
+        12,
+        16
+      ],
+      "output_shapes": [
+        [
+          2,
+          16,
+          4
+        ]
+      ]
+    },
+    "sumo_gnn_encoder_cloud.pt": {
+      "passed": true,
+      "sha256": "9aa61185b085bf2c7bacc4ba3652b853d92da0f181e90d9a2e8795751d4d59f3",
+      "bytes": 11093,
+      "input_shape": [
+        2,
+        5,
+        5
+      ],
+      "output_shapes": [
+        [
+          2,
+          5,
+          8
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    "sumo_non_gnn_mlp_cloud.pt": {
+      "passed": true,
+      "sha256": "28f22849e59f5ef7a14cbd296a27bd1f9d7994c915b41723b77a77e0796ddd26",
+      "bytes": 10187,
+      "input_shape": [
+        2,
+        5,
+        5
+      ],
+      "output_shapes": [
+        [
+          2,
+          5,
+          8
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    }
+  },
+  "required_inputs_complete": true
+}

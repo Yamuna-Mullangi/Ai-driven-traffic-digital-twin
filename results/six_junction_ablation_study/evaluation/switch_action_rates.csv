@@ -1,0 +1,5 @@
+controller,switch_allowed,action,switch_rate_when_allowed
+gnn_lstm_ppo,6075,5480,0.9020576131687242
+gnn_ppo,5760,5760,1.0
+local_ppo,5760,5760,1.0
+max_pressure,2495,1532,0.6140280561122244

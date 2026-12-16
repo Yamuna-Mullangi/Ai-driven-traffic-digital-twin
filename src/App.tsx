@@ -10,6 +10,7 @@ import {
   GitBranch,
   History,
   Menu,
+  Network,
   Pause,
   Play,
   RefreshCw,
@@ -19,6 +20,7 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
+import SixJunctionResearchPage from './pages/SixJunctionResearchPage.tsx';
 import { DEFAULT_FASTAPI_WS_URL, useTrafficTwin } from './hooks/useTrafficTwin.ts';
 import {
   ExperimentHistoryPage,
@@ -42,6 +44,7 @@ import {
 type PageId =
   | 'overview'
   | 'twin'
+  | 'research'
   | 'prediction'
   | 'whatif'
   | 'ai'
@@ -54,6 +57,7 @@ type PageId =
 const NAV_ITEMS: { id: PageId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'overview', label: 'Dashboard', icon: Activity },
   { id: 'twin', label: '3D Digital Twin', icon: Box },
+  { id: 'research', label: 'Six-Junction Research', icon: Network },
   { id: 'prediction', label: 'Traffic Prediction', icon: TrendingUp },
   { id: 'whatif', label: 'What-If Analysis', icon: GitBranch },
   { id: 'ai', label: 'Adaptive Optimization', icon: Cpu },
@@ -416,6 +420,7 @@ export default function App() {
                 onResetSimulation={() => resetSimulation()}
               />
             )}
+            {page === 'research' && <SixJunctionResearchPage />}
             {page === 'prediction' && (
               <TrafficPredictionPage
                 frame={frame}
